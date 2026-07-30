@@ -1,0 +1,36 @@
+# ==========================================================
+# AI-Lab Professional .gitattributes
+# ==========================================================
+
+# Auto detect text files
+* text=auto
+
+# Source code
+*.py          text eol=lf
+*.sh          text eol=lf
+*.yml         text eol=lf
+*.yaml        text eol=lf
+*.json        text eol=lf
+*.toml        text eol=lf
+*.md          text eol=lf
+Dockerfile    text eol=lf
+
+# Windows scripts
+*.ps1         text eol=crlf
+*.bat         text eol=crlf
+*.cmd         text eol=crlf
+
+# Binary files
+*.png         binary
+*.jpg         binary
+*.jpeg        binary
+*.gif         binary
+*.pdf         binary
+*.zip         binary
+*.7z          binary
+*.tar         binary
+*.gz          binary
+*.exe         binary
+*.dll         binary
+*.so          binary
+*.bin         binary
