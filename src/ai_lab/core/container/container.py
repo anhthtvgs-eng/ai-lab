@@ -15,7 +15,11 @@ class Container:
 
     def resolve(self, name: str) -> Any:
         """Resolve a registered service."""
-        return self._services.get(name)
+
+        if name not in self._services:
+            raise KeyError(f"Service '{name}' is not registered.")
+
+        return self._services[name]
 
     def has(self, name: str) -> bool:
         """Check whether a service exists."""
