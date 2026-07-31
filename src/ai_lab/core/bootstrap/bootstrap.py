@@ -1,6 +1,20 @@
-from ai_lab.core.application.application import Application
+"""Application bootstrap."""
+
+from ai_lab.core.container.container import Container
+from ai_lab.core.registry.providers import Providers
+from ai_lab.core.registry.registrar import Registrar
 
 
-def create_application() -> Application:
-    """Create and configure the AI-Lab application."""
-    return Application()
+def create_container() -> Container:
+    """Create and initialize the application container."""
+
+    container = Container()
+
+    registrar = Registrar(container)
+    providers = Providers(container)
+
+    providers.register_defaults()
+
+    registrar.register("container", container)
+
+    return container

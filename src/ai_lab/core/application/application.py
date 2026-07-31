@@ -1,24 +1,22 @@
-"""Application core."""
+"""Enterprise application."""
 
 from ai_lab.core.application.lifecycle import ApplicationState
-from ai_lab.core.container.container import Container
+from ai_lab.core.bootstrap.bootstrap import create_container
 
 
 class Application:
-    """Application root object."""
+    """Main application object."""
 
     def __init__(self) -> None:
+        self.container = create_container()
         self.state = ApplicationState.CREATED
-        self.container = Container()
-
-    def initialize(self) -> None:
-        """Initialize the application."""
-        self.state = ApplicationState.INITIALIZED
 
     def start(self) -> None:
         """Start the application."""
+
         self.state = ApplicationState.RUNNING
 
     def stop(self) -> None:
         """Stop the application."""
+
         self.state = ApplicationState.STOPPED
