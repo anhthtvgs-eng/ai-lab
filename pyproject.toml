@@ -1,0 +1,109 @@
+[project]
+name = "ai-lab"
+version = "0.1.0"
+description = "Professional AI Engineering Workspace"
+readme = "README.md"
+requires-python = ">=3.14"
+license = { file = "LICENSE" }
+
+authors = [
+    { name = "TRUONG HAI ANH" }
+]
+
+keywords = [
+    "ai",
+    "engineering",
+    "mcp",
+    "docker",
+    "bim",
+    "civil-engineering",
+    "llm",
+    "automation"
+]
+
+dependencies = []
+
+[dependency-groups]
+
+dev = [
+    "black>=26.5.1",
+    "isort>=8.0.1",
+    "mypy>=2.3.0",
+    "pre-commit>=4.6.1",
+    "pytest>=9.1.1",
+    "ruff>=0.16.1",
+]
+
+#################################################
+# Ruff
+#################################################
+
+[tool.ruff]
+
+line-length = 88
+target-version = "py314"
+
+exclude = [
+    ".venv",
+    "build",
+    "dist",
+    "__pycache__",
+]
+
+[tool.ruff.lint]
+
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+]
+
+#################################################
+# Black
+#################################################
+
+[tool.black]
+
+line-length = 88
+
+target-version = [
+    "py314",
+]
+
+#################################################
+# isort
+#################################################
+
+[tool.isort]
+
+profile = "black"
+
+line_length = 88
+
+#################################################
+# pytest
+#################################################
+
+[tool.pytest.ini_options]
+
+testpaths = [
+    "tests",
+]
+
+#################################################
+# mypy
+#################################################
+
+[tool.mypy]
+
+python_version = "3.14"
+
+ignore_missing_imports = true
+
+pretty = true
+
+show_error_codes = true
+
+strict_optional = true
