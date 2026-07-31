@@ -13,4 +13,3 @@ This project adopts a professional and respectful collaboration policy.
 - Encourage learning
 
 Harassment or abusive behavior is not tolerated.
-

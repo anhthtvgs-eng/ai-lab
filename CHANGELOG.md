@@ -31,4 +31,3 @@ The format follows Keep a Changelog.
 - Docker Standardization
 
 - AI-Lab Repository
-

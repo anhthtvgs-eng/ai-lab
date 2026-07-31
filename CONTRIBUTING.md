@@ -39,4 +39,3 @@ chore:
 ```
 
 Follow Conventional Commits.
-

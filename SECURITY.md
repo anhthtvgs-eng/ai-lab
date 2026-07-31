@@ -11,4 +11,3 @@ Current development version:
 Please report security issues privately before public disclosure.
 
 Never publish exploits without responsible disclosure.
-
