@@ -1,0 +1,13 @@
+# ==========================================================
+# Testing Environment
+# ==========================================================
+
+[application]
+environment = "testing"
+debug = false
+
+[logging]
+level = "INFO"
+
+[ai]
+mock = true

@@ -1,0 +1,13 @@
+# ==========================================================
+# Production Environment
+# ==========================================================
+
+[application]
+environment = "production"
+debug = false
+
+[logging]
+level = "WARNING"
+
+[ai]
+mock = false

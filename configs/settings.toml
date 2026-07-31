@@ -1,0 +1,29 @@
+# ==========================================================
+# AI-Lab Enterprise Configuration
+# ==========================================================
+
+[application]
+name = "AI-Lab Enterprise Assistant"
+version = "0.1.0"
+environment = "development"
+
+[logging]
+level = "INFO"
+
+[ai]
+default_provider = "openai"
+
+[storage]
+workspace = "workspace"
+
+[mcp]
+enabled = true
+
+[plugins]
+enabled = true
+
+[workflow]
+enabled = true
+
+[telemetry]
+enabled = false

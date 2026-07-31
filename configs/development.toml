@@ -1,0 +1,13 @@
+# ==========================================================
+# Development Environment
+# ==========================================================
+
+[application]
+environment = "development"
+debug = true
+
+[logging]
+level = "DEBUG"
+
+[ai]
+mock = false

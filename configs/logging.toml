@@ -1,0 +1,22 @@
+# ==========================================================
+# AI-Lab Logging Configuration
+# ==========================================================
+
+[console]
+enabled = true
+level = "INFO"
+
+[file]
+enabled = true
+level = "DEBUG"
+directory = "logs"
+
+[rotation]
+enabled = true
+max_size_mb = 10
+backup_count = 5
+
+[format]
+timestamp = true
+level = true
+module = true
