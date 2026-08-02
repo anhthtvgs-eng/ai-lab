@@ -2,6 +2,8 @@
 
 from ai_lab.core.application.lifecycle import ApplicationState
 from ai_lab.core.bootstrap.bootstrap import create_container
+from ai_lab.core.events.base_event import BaseEvent
+from ai_lab.core.events.event_types import EventType
 from ai_lab.core.exceptions.failure_policy import FailurePolicy
 from ai_lab.core.exceptions.failure_policy_manager import (
     FailurePolicyManager,
@@ -17,6 +19,11 @@ class Application:
 
     def __init__(self) -> None:
         self.container = create_container()
+
+        self.event_bus = self.container.resolve(
+            "event_bus",
+        )
+
         self.state = ApplicationState.CREATED
 
     def start(self) -> None:
@@ -27,12 +34,23 @@ class Application:
 
             self.state = ApplicationState.RUNNING
 
+            self.event_bus.publish(
+                BaseEvent(
+                    event_type=EventType.APPLICATION_STARTED,
+                    payload={
+                        "state": self.state.name,
+                    },
+                ),
+            )
+
             logger.info("Application started.")
 
         except Exception as error:
             ExceptionHandler.handle(error)
 
-            decision = FailurePolicyManager.resolve(error)
+            decision = FailurePolicyManager.resolve(
+                error,
+            )
 
             if decision.policy == FailurePolicy.CONTINUE:
                 return
@@ -61,14 +79,14 @@ class Application:
         try:
             logger.info("Stopping AI-Lab...")
 
-            #
-            # Future cleanup operations
-            #
-            # - Plugins
-            # - MCP
-            # - Providers
-            # - Container
-            #
+            self.event_bus.publish(
+                BaseEvent(
+                    event_type=EventType.APPLICATION_STOPPED,
+                    payload={
+                        "state": self.state.name,
+                    },
+                ),
+            )
 
             self.state = ApplicationState.STOPPED
 
@@ -77,7 +95,9 @@ class Application:
         except Exception as error:
             ExceptionHandler.handle(error)
 
-            decision = FailurePolicyManager.resolve(error)
+            decision = FailurePolicyManager.resolve(
+                error,
+            )
 
             if decision.policy == FailurePolicy.CONTINUE:
                 return
