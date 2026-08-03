@@ -5,9 +5,9 @@ from ai_lab.core.container.container import Container
 from ai_lab.core.events.event_bus import EventBus
 from ai_lab.core.events.event_dispatcher import EventDispatcher
 from ai_lab.core.events.event_registry import EventRegistry
-from ai_lab.core.events.logging_event_handler import (
-    LoggingEventHandler,
-)
+from ai_lab.core.events.logging_event_handler import LoggingEventHandler
+from ai_lab.core.providers.mock_provider import MockProvider
+from ai_lab.core.providers.provider_manager import ProviderManager
 from ai_lab.core.registry.providers import Providers
 from ai_lab.core.registry.registrar import Registrar
 
@@ -22,28 +22,6 @@ def create_container() -> Container:
 
     providers.register_defaults()
 
-    #
-    # Event System
-    #
-
-    event_registry = EventRegistry()
-
-    event_registry.register(
-        LoggingEventHandler(),
-    )
-
-    event_dispatcher = EventDispatcher(
-        event_registry,
-    )
-
-    event_bus = EventBus(
-        event_dispatcher,
-    )
-
-    #
-    # Core Services
-    #
-
     registrar.register(
         "container",
         container,
@@ -54,19 +32,54 @@ def create_container() -> Container:
         settings,
     )
 
-    registrar.register(
-        "event_registry",
-        event_registry,
+    #
+    # Event Framework
+    #
+
+    registry = EventRegistry()
+
+    registry.register(
+        LoggingEventHandler(),
+    )
+
+    dispatcher = EventDispatcher(
+        registry,
+    )
+
+    event_bus = EventBus(
+        dispatcher,
     )
 
     registrar.register(
-        "event_dispatcher",
-        event_dispatcher,
+        "publisher",
+        event_bus,
     )
 
     registrar.register(
         "event_bus",
         event_bus,
+    )
+
+    #
+    # Provider Framework
+    #
+
+    provider = MockProvider()
+
+    provider_manager = ProviderManager()
+
+    provider_manager.register(
+        provider,
+    )
+
+    registrar.register(
+        "provider_manager",
+        provider_manager,
+    )
+
+    registrar.register(
+        "provider",
+        provider,
     )
 
     return container

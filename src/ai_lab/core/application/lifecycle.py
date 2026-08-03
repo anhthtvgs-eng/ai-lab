@@ -1,14 +1,17 @@
-"""Application lifecycle definitions."""
+"""Application lifecycle states."""
 
-from enum import Enum, auto
+from enum import StrEnum
 
 
-class ApplicationState(Enum):
-    """Represents the lifecycle state of the application."""
+class ApplicationState(StrEnum):
+    """Application lifecycle."""
 
-    CREATED = auto()
-    INITIALIZED = auto()
-    STARTING = auto()
-    RUNNING = auto()
-    STOPPING = auto()
-    STOPPED = auto()
+    CREATED = "CREATED"
+
+    STARTING = "STARTING"
+
+    RUNNING = "RUNNING"
+
+    STOPPING = "STOPPING"
+
+    STOPPED = "STOPPED"

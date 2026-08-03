@@ -19,11 +19,7 @@ class Application:
 
     def __init__(self) -> None:
         self.container = create_container()
-
-        self.event_bus = self.container.resolve(
-            "event_bus",
-        )
-
+        self.publisher = self.container.resolve("publisher")
         self.state = ApplicationState.CREATED
 
     def start(self) -> None:
@@ -31,14 +27,19 @@ class Application:
 
         try:
             logger.info("Starting AI-Lab...")
+            provider = self.container.resolve(
+                "provider",
+            )
+
+            provider.initialize()
 
             self.state = ApplicationState.RUNNING
 
-            self.event_bus.publish(
+            self.publisher.publish(
                 BaseEvent(
                     event_type=EventType.APPLICATION_STARTED,
                     payload={
-                        "state": self.state.name,
+                        "state": self.state.value,
                     },
                 ),
             )
@@ -48,9 +49,7 @@ class Application:
         except Exception as error:
             ExceptionHandler.handle(error)
 
-            decision = FailurePolicyManager.resolve(
-                error,
-            )
+            decision = FailurePolicyManager.resolve(error)
 
             if decision.policy == FailurePolicy.CONTINUE:
                 return
@@ -78,12 +77,17 @@ class Application:
 
         try:
             logger.info("Stopping AI-Lab...")
+            provider = self.container.resolve(
+                "provider",
+            )
 
-            self.event_bus.publish(
+            provider.shutdown()
+
+            self.publisher.publish(
                 BaseEvent(
                     event_type=EventType.APPLICATION_STOPPED,
                     payload={
-                        "state": self.state.name,
+                        "state": self.state.value,
                     },
                 ),
             )
@@ -95,9 +99,7 @@ class Application:
         except Exception as error:
             ExceptionHandler.handle(error)
 
-            decision = FailurePolicyManager.resolve(
-                error,
-            )
+            decision = FailurePolicyManager.resolve(error)
 
             if decision.policy == FailurePolicy.CONTINUE:
                 return
