@@ -2,6 +2,7 @@
 
 from abc import ABC, abstractmethod
 
+from ai_lab.core.events.base_event import BaseEvent
 from ai_lab.core.events.event_types import EventType
 
 
@@ -11,7 +12,7 @@ class EventHandler(ABC):
     @abstractmethod
     def handle(
         self,
-        event: EventType,
+        event: BaseEvent,
     ) -> None:
         """Handle an event."""
 

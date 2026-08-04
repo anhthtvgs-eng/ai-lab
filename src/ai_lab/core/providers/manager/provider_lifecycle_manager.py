@@ -1,7 +1,7 @@
 """Enterprise provider lifecycle manager."""
 
 from ai_lab.core.providers.lifecycle.provider_lifecycle import (
-    ProviderLifecycle,
+    ProviderLifecycleProvider,
 )
 
 
@@ -11,11 +11,11 @@ class ProviderLifecycleManager:
     def __init__(self) -> None:
         """Initialize lifecycle manager."""
 
-        self._providers: list[ProviderLifecycle] = []
+        self._providers: list[ProviderLifecycleProvider] = []
 
     def register(
         self,
-        provider: ProviderLifecycle,
+        provider: ProviderLifecycleProvider,
     ) -> None:
         """Register provider."""
 
@@ -23,14 +23,14 @@ class ProviderLifecycleManager:
 
     def providers(
         self,
-    ) -> list[ProviderLifecycle]:
+    ) -> list[ProviderLifecycleProvider]:
         """Return registered providers."""
 
         return self._providers
 
     def initialize(
         self,
-        provider: ProviderLifecycle,
+        provider: ProviderLifecycleProvider,
     ) -> None:
         """Initialize provider."""
 
@@ -38,7 +38,7 @@ class ProviderLifecycleManager:
 
     def start(
         self,
-        provider: ProviderLifecycle,
+        provider: ProviderLifecycleProvider,
     ) -> None:
         """Start provider."""
 
@@ -46,7 +46,7 @@ class ProviderLifecycleManager:
 
     def stop(
         self,
-        provider: ProviderLifecycle,
+        provider: ProviderLifecycleProvider,
     ) -> None:
         """Stop provider."""
 
@@ -54,7 +54,7 @@ class ProviderLifecycleManager:
 
     def shutdown(
         self,
-        provider: ProviderLifecycle,
+        provider: ProviderLifecycleProvider,
     ) -> None:
         """Shutdown provider."""
 
@@ -62,7 +62,7 @@ class ProviderLifecycleManager:
 
     def health(
         self,
-        provider: ProviderLifecycle,
+        provider: ProviderLifecycleProvider,
     ) -> bool:
         """Check provider health."""
 
