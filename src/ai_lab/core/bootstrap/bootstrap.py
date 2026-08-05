@@ -6,6 +6,9 @@ from ai_lab.core.events.event_bus import EventBus
 from ai_lab.core.events.event_dispatcher import EventDispatcher
 from ai_lab.core.events.event_registry import EventRegistry
 from ai_lab.core.events.logging_event_handler import LoggingEventHandler
+from ai_lab.core.providers.manager.provider_lifecycle_manager import (
+    ProviderLifecycleManager,
+)
 from ai_lab.core.providers.mock_provider import MockProvider
 from ai_lab.core.providers.provider_manager import ProviderManager
 from ai_lab.core.registry.providers import Providers
@@ -68,13 +71,24 @@ def create_container() -> Container:
 
     provider_manager = ProviderManager()
 
+    provider_lifecycle_manager = ProviderLifecycleManager()
+
     provider_manager.register(
+        provider,
+    )
+
+    provider_lifecycle_manager.register(
         provider,
     )
 
     registrar.register(
         "provider_manager",
         provider_manager,
+    )
+
+    registrar.register(
+        "provider_lifecycle_manager",
+        provider_lifecycle_manager,
     )
 
     registrar.register(

@@ -19,7 +19,15 @@ class Application:
 
     def __init__(self) -> None:
         self.container = create_container()
-        self.publisher = self.container.resolve("publisher")
+
+        self.publisher = self.container.resolve(
+            "publisher",
+        )
+
+        self.lifecycle_manager = self.container.resolve(
+            "provider_lifecycle_manager",
+        )
+
         self.state = ApplicationState.CREATED
 
     def start(self) -> None:
@@ -27,11 +35,18 @@ class Application:
 
         try:
             logger.info("Starting AI-Lab...")
-            provider = self.container.resolve(
-                "provider",
-            )
 
-            provider.initialize()
+            self.state = ApplicationState.STARTING
+
+            self.lifecycle_manager.initialize_all()
+            self.lifecycle_manager.start_all()
+
+            health = self.lifecycle_manager.health_all()
+
+            if not all(health.values()):
+                raise RuntimeError(
+                    f"Provider health check failed: {health}",
+                )
 
             self.state = ApplicationState.RUNNING
 
@@ -77,11 +92,13 @@ class Application:
 
         try:
             logger.info("Stopping AI-Lab...")
-            provider = self.container.resolve(
-                "provider",
-            )
 
-            provider.shutdown()
+            self.state = ApplicationState.STOPPING
+
+            self.lifecycle_manager.stop_all()
+            self.lifecycle_manager.shutdown_all()
+
+            self.state = ApplicationState.STOPPED
 
             self.publisher.publish(
                 BaseEvent(
@@ -91,8 +108,6 @@ class Application:
                     },
                 ),
             )
-
-            self.state = ApplicationState.STOPPED
 
             logger.info("Application stopped.")
 
