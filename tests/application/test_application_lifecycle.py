@@ -10,6 +10,8 @@ import pytest
 from ai_lab.core.application.application import Application
 from ai_lab.core.application.lifecycle import ApplicationState
 from ai_lab.core.events.event_types import EventType
+from ai_lab.core.exceptions.failure_decision import FailureDecision
+from ai_lab.core.exceptions.failure_policy import FailurePolicy
 
 
 @dataclass
@@ -292,4 +294,155 @@ def test_application_rejects_when_any_provider_is_unhealthy(
         "health_all",
     ]
 
+    assert publisher.events == []
+
+
+def test_application_continue_policy_does_not_raise(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Application continues when failure policy is CONTINUE."""
+
+    app, lifecycle_manager, publisher = create_test_application(
+        monkeypatch,
+    )
+
+    error = RuntimeError("simulated provider failure")
+
+    def fail_initialize_all() -> None:
+        raise error
+
+    monkeypatch.setattr(
+        lifecycle_manager,
+        "initialize_all",
+        fail_initialize_all,
+    )
+
+    monkeypatch.setattr(
+        "ai_lab.core.application.application.FailurePolicyManager.resolve",
+        lambda _: FailureDecision(
+            policy=FailurePolicy.CONTINUE,
+        ),
+    )
+
+    app.start()
+
+    assert app.state == ApplicationState.STARTING
+
+    assert lifecycle_manager.calls == []
+
+    assert publisher.events == []
+
+
+def test_application_retry_policy_reraises(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Application re-raises when failure policy is RETRY."""
+
+    app, lifecycle_manager, publisher = create_test_application(
+        monkeypatch,
+    )
+
+    error = RuntimeError("simulated retryable failure")
+
+    def fail_initialize_all() -> None:
+        raise error
+
+    monkeypatch.setattr(
+        lifecycle_manager,
+        "initialize_all",
+        fail_initialize_all,
+    )
+
+    monkeypatch.setattr(
+        "ai_lab.core.application.application.FailurePolicyManager.resolve",
+        lambda _: FailureDecision(
+            policy=FailurePolicy.RETRY,
+            retry=True,
+            retry_count=3,
+        ),
+    )
+
+    with pytest.raises(
+        RuntimeError,
+        match="simulated retryable failure",
+    ):
+        app.start()
+
+    assert app.state == ApplicationState.STARTING
+    assert publisher.events == []
+
+
+def test_application_shutdown_policy_stops_application(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Application transitions to STOPPED when shutdown is requested."""
+
+    app, lifecycle_manager, publisher = create_test_application(
+        monkeypatch,
+    )
+
+    error = RuntimeError("simulated shutdown failure")
+
+    def fail_initialize_all() -> None:
+        raise error
+
+    monkeypatch.setattr(
+        lifecycle_manager,
+        "initialize_all",
+        fail_initialize_all,
+    )
+
+    monkeypatch.setattr(
+        "ai_lab.core.application.application.FailurePolicyManager.resolve",
+        lambda _: FailureDecision(
+            policy=FailurePolicy.SHUTDOWN,
+            shutdown=True,
+        ),
+    )
+
+    with pytest.raises(
+        RuntimeError,
+        match="simulated shutdown failure",
+    ):
+        app.start()
+
+    assert app.state == ApplicationState.STOPPED
+    assert publisher.events == []
+
+
+def test_application_panic_policy_reraises(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Application re-raises unexpected failures under PANIC policy."""
+
+    app, lifecycle_manager, publisher = create_test_application(
+        monkeypatch,
+    )
+
+    error = RuntimeError("simulated panic failure")
+
+    def fail_initialize_all() -> None:
+        raise error
+
+    monkeypatch.setattr(
+        lifecycle_manager,
+        "initialize_all",
+        fail_initialize_all,
+    )
+
+    monkeypatch.setattr(
+        "ai_lab.core.application.application.FailurePolicyManager.resolve",
+        lambda _: FailureDecision(
+            policy=FailurePolicy.PANIC,
+            shutdown=True,
+        ),
+    )
+
+    with pytest.raises(
+        RuntimeError,
+        match="simulated panic failure",
+    ):
+        app.start()
+
+    assert app.state == ApplicationState.STARTING
     assert publisher.events == []
