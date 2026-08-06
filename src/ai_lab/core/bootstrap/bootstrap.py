@@ -6,11 +6,14 @@ from ai_lab.core.events.event_bus import EventBus
 from ai_lab.core.events.event_dispatcher import EventDispatcher
 from ai_lab.core.events.event_registry import EventRegistry
 from ai_lab.core.events.logging_event_handler import LoggingEventHandler
+from ai_lab.core.providers.factory.provider_factory import ProviderFactory
 from ai_lab.core.providers.manager.provider_lifecycle_manager import (
     ProviderLifecycleManager,
 )
-from ai_lab.core.providers.mock_provider import MockProvider
 from ai_lab.core.providers.provider_manager import ProviderManager
+from ai_lab.core.providers.runtime.provider_runtime_config_builder import (
+    ProviderRuntimeConfigBuilder,
+)
 from ai_lab.core.registry.providers import Providers
 from ai_lab.core.registry.registrar import Registrar
 
@@ -67,7 +70,13 @@ def create_container() -> Container:
     # Provider Framework
     #
 
-    provider = MockProvider()
+    runtime_config = ProviderRuntimeConfigBuilder.build(
+        "mock",
+    )
+
+    provider = ProviderFactory.create(
+        runtime_config,
+    )
 
     provider_manager = ProviderManager()
 
