@@ -14,6 +14,9 @@ from ai_lab.core.providers.provider_manager import ProviderManager
 from ai_lab.core.providers.runtime.provider_runtime_config_builder import (
     ProviderRuntimeConfigBuilder,
 )
+from ai_lab.core.providers.runtime.provider_runtime_metadata import (
+    ProviderRuntimeMetadata,
+)
 from ai_lab.core.registry.providers import Providers
 from ai_lab.core.registry.registrar import Registrar
 
@@ -74,6 +77,10 @@ def create_container() -> Container:
         "mock",
     )
 
+    runtime_metadata = ProviderRuntimeMetadata.from_config(
+        runtime_config.config,
+    )
+
     provider = ProviderFactory.create(
         runtime_config,
     )
@@ -98,6 +105,11 @@ def create_container() -> Container:
     registrar.register(
         "provider_lifecycle_manager",
         provider_lifecycle_manager,
+    )
+
+    registrar.register(
+        "provider_runtime_metadata",
+        runtime_metadata,
     )
 
     registrar.register(

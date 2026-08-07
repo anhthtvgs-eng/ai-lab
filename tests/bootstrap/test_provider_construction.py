@@ -2,21 +2,43 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
 
 from ai_lab.core.bootstrap.bootstrap import create_container
+from ai_lab.core.providers.config.provider_config import ProviderConfig
 from ai_lab.core.providers.mock_provider import MockProvider
+from ai_lab.core.providers.runtime.provider_runtime_metadata import (
+    ProviderRuntimeMetadata,
+)
 
 
 def test_bootstrap_uses_runtime_builder_and_factory(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Bootstrap constructs the provider through builder and factory."""
+    """Bootstrap constructs and registers the provider runtime contracts."""
 
     calls: list[tuple[str, Any]] = []
-    runtime_config = object()
+
+    config = ProviderConfig(
+        provider_name="Mock",
+        provider_type="LLM",
+        model="mock-model",
+        endpoint="http://localhost",
+        timeout=60,
+        retry_count=3,
+        temperature=0.0,
+        max_tokens=4096,
+        enabled=True,
+    )
+
+    runtime_config = SimpleNamespace(
+        config=config,
+        secret=object(),
+    )
+
     provider = MockProvider()
 
     def build(provider_name: str) -> object:
@@ -59,6 +81,23 @@ def test_bootstrap_uses_runtime_builder_and_factory(
             runtime_config,
         ),
     ]
+
+    metadata = container.resolve(
+        "provider_runtime_metadata",
+    )
+
+    assert metadata == ProviderRuntimeMetadata.from_config(
+        config,
+    )
+    assert metadata is not runtime_config
+    assert not hasattr(
+        metadata,
+        "secret",
+    )
+    assert not hasattr(
+        metadata,
+        "api_key",
+    )
 
     assert container.resolve("provider") is provider
     assert (
