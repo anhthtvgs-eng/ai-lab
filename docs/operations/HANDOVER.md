@@ -17,14 +17,21 @@ Test/CI → quality/regression.
 Git → stable checkpoint/history.
 Architecture Baseline/ADR → boundaries/direction.
 
-## LAST CONFIRMED CHECKPOINT
+## LAST TECHNICAL CHECKPOINT
 `1e77186 feat(bootstrap): register provider runtime metadata`
 
 Bootstrap/runtime/integration tests: 19 passed.
 Full regression: 67 passed.
 Pre-commit hooks: PASS.
+Provider runtime metadata registration acceptance criteria: PASS.
+
+## LAST GOVERNANCE / SHARED INHERITANCE CHECKPOINT
+`4a8a08c docs(governance): synchronize bootstrap metadata checkpoint`
+
+Local `main`, `origin/main` and `origin/HEAD` are synchronized at `4a8a08c`.
 Working tree: clean.
 `git diff --check`: PASS.
+Cached diff: clean.
 
 ## LAST CLOSED CAPABILITY
 Bootstrap Runtime Metadata Registration.
