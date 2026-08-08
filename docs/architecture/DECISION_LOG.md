@@ -1,8 +1,8 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.0
-updated: 2026-08-07
-status: Official inheritance baseline
+document_version: 1.1
+updated: 2026-08-08
+status: Official governance record
 ---
 
 # DECISION LOG
@@ -18,6 +18,7 @@ status: Official inheritance baseline
 - D-008: Secrets must not leak to domain/application/logs/events/shared metadata.
 - D-009: Testing → Observability → Diagnostics/RCA → Recommendation → Human Approval → Controlled Automation → Self-Healing.
 - D-010: Repository Markdown is operational documentation; Word/chat is historical evidence, not long-term Source of Truth.
+- D-011: Do not create a new chat for each small technical operation. Split a conversation only when there is an independent scope, deliverable, approved milestone/capability or architectural/technical responsibility boundary. Chat is execution context and historical evidence, not implementation Source of Truth. Before moving to a new chat, synchronize the authoritative Project Sources and confirm the repository/Git checkpoint. When a new chat is appropriate, the assistant must state the boundary reason, propose the chat name and provide the bootstrap/handover prompt.
 
 ## PROPOSED / NOT APPROVED
 Any proposed roadmap expansion, future module list or new numbering without explicit approval remains non-authoritative.

@@ -1,30 +1,39 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.0
-updated: 2026-08-07
-status: Official inheritance baseline
+document_version: 1.1
+updated: 2026-08-08
+status: Official operational status
 ---
 
 # CURRENT STATUS
 
 ## CONFIRMED REPOSITORY CHECKPOINT
 - Branch: `main`
-- HEAD: `2b796fb`
-- Commit: `feat(providers): add safe runtime metadata contract`
-- Provider tests: **38 passed**
+- HEAD: `1e77186`
+- Commit: `feat(bootstrap): register provider runtime metadata`
+- Bootstrap/runtime/integration tests: **19 passed**
 - Full regression: **67 passed**
 - `git diff --check`: **PASS**
 - Working tree: **clean**
 - Pre-commit quality hooks: **PASS**
 
 ## CLOSED
-**Provider Runtime Metadata Contract**:
-immutable (`frozen=True`), `slots=True`, created from `ProviderConfig`, independent of `ProviderSecret`, with nine approved non-secret fields:
-`provider_name`, `provider_type`, `model`, `endpoint`, `timeout`, `retry_count`, `temperature`, `max_tokens`, `enabled`.
+**Bootstrap Runtime Metadata Registration**:
 
-## NEXT APPROVED / NOT YET EVIDENCED AS IMPLEMENTED
-**Bootstrap Runtime Metadata Registration**.
+`ProviderRuntimeConfigBuilder.build("mock")`
+→ `ProviderRuntimeMetadata.from_config(runtime_config.config)`
+→ DI registration as `provider_runtime_metadata`.
 
-Required contract: metadata registered in DI container, matches config, contains no secret, is distinct from `ProviderRuntimeConfig`, and does not change provider lifecycle.
+Confirmed evidence:
+- metadata is resolvable from the DI container;
+- metadata matches `ProviderConfig`;
+- metadata contains no secret;
+- metadata is distinct from `ProviderRuntimeConfig`;
+- provider construction and lifecycle remain unchanged.
 
-Before continuing, audit the actual repository; repository/test/Git evidence controls implementation status.
+## NEXT APPROVED STEP
+**KHÔNG ĐỦ DỮ LIỆU / NOT RECORDED.**
+
+The official Roadmap does not currently record an approved successor after Bootstrap Runtime Metadata Registration.
+
+Do not infer the next capability from chat, Git history, open issues or proposed architecture. Confirm the official Roadmap and audit the repository before any further implementation.

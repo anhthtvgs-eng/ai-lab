@@ -26,13 +26,15 @@ Boundary:
 **Definition describes → Registry discovers → Factory creates → Lifecycle manages → Health observes → Metrics measures → Router orchestrates.**
 
 ## CURRENT POSITION
-Capability vừa đóng: **Provider Runtime Metadata Contract**.
+Capability vừa đóng: **Bootstrap Runtime Metadata Registration**.
 
-**Next approved step:** `Bootstrap Runtime Metadata Registration`.
+Technical checkpoint:
+`1e77186 feat(bootstrap): register provider runtime metadata`.
 
-Approved flow:
-`ProviderRuntimeConfigBuilder.build("mock")`
-→ `ProviderRuntimeMetadata.from_config(runtime_config.config)`
-→ `container.register("provider_runtime_metadata", metadata)`.
+**Next approved step: KHÔNG ĐỦ DỮ LIỆU / NOT RECORDED.**
+
+Roadmap hiện chưa ghi nhận successor được phê duyệt sau Bootstrap Runtime Metadata Registration.
+
+Không suy ra bước tiếp theo từ chat, Git history, open issues hoặc các architectural directions chưa được phê duyệt.
 
 Mọi nội dung từng mang nhãn “đề xuất” hoặc numbering chưa được phê duyệt rõ ràng vẫn là **PROPOSED / NOT APPROVED**.
