@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.1
-updated: 2026-08-08
+document_version: 1.2
+updated: 2026-08-09
 status: Official inheritance record
 ---
 
@@ -25,13 +25,18 @@ Full regression: 67 passed.
 Pre-commit hooks: PASS.
 Provider runtime metadata registration acceptance criteria: PASS.
 
-## LAST GOVERNANCE / SHARED INHERITANCE CHECKPOINT
-`4a8a08c docs(governance): synchronize bootstrap metadata checkpoint`
+## LAST CONFIRMED SHARED GOVERNANCE CHECKPOINT
 
-Local `main`, `origin/main` and `origin/HEAD` are synchronized at `4a8a08c`.
-Working tree: clean.
-`git diff --check`: PASS.
-Cached diff: clean.
+`19675d9 docs(governance): correct checkpoint consistency`
+
+At verification time:
+
+- local `main`, `origin/main` and `origin/HEAD` were synchronized;
+- working tree was clean;
+- `git diff --check` passed;
+- cached diff was clean.
+
+The live Git HEAD must be verified from the repository. This section records the predecessor shared checkpoint and does not attempt to contain the hash of its own future governance commit.
 
 ## LAST CLOSED CAPABILITY
 Bootstrap Runtime Metadata Registration.
@@ -44,9 +49,47 @@ Confirmed flow:
 Confirmed evidence: resolvable from DI container; matches config; no secret; distinct from `ProviderRuntimeConfig`; lifecycle unchanged.
 
 ## NEXT APPROVED STEP
-**KHÔNG ĐỦ DỮ LIỆU / NOT RECORDED.**
 
-The official Roadmap does not currently identify an approved successor. Do not infer one from chat, Git history, open issues or proposed architecture.
+**Provider Ownership / Instance Model Clarification — OI-001**
+
+### Confirmed evidence
+
+Application path:
+
+`ProviderRuntimeConfigBuilder`
+→ `ProviderFactory`
+→ one provider runtime instance
+→ Container + `ProviderManager` + `ProviderLifecycleManager`.
+
+Router path:
+
+`ProviderRegistry`
+→ provider class
+→ `ProviderRouter._create_provider()`
+→ new transient provider instance.
+
+### Required outcome
+
+Establish an explicit contract for:
+
+- creation authority;
+- runtime owner;
+- lifetime and reuse;
+- registration responsibilities;
+- lifecycle authority;
+- Router instance-acquisition boundary;
+- shutdown and deregistration semantics;
+- object-identity acceptance tests.
+
+### First approved action
+
+Read existing ownership, lifecycle, factory, registry, Router and bootstrap tests; then design the ownership contract and minimal test delta.
+
+Do not modify production code during the initial review.
+
+### Excluded scope
+
+No Router integration, capability routing, vendor adapters, Load Balancer/Failover redesign, MCP, RAG, Agents, Observability or AIOps.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.

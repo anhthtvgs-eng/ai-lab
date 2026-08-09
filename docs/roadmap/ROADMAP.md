@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.1
-updated: 2026-08-08
+document_version: 1.2
+updated: 2026-08-09
 status: Official roadmap record
 ---
 
@@ -26,15 +26,80 @@ Boundary:
 **Definition describes → Registry discovers → Factory creates → Lifecycle manages → Health observes → Metrics measures → Router orchestrates.**
 
 ## CURRENT POSITION
+
 Capability vừa đóng: **Bootstrap Runtime Metadata Registration**.
 
 Technical checkpoint:
 `1e77186 feat(bootstrap): register provider runtime metadata`.
 
-**Next approved step: KHÔNG ĐỦ DỮ LIỆU / NOT RECORDED.**
+## NEXT APPROVED STEP
 
-Roadmap hiện chưa ghi nhận successor được phê duyệt sau Bootstrap Runtime Metadata Registration.
+**Provider Ownership / Instance Model Clarification — OI-001**
 
-Không suy ra bước tiếp theo từ chat, Git history, open issues hoặc các architectural directions chưa được phê duyệt.
+### Repository evidence
+
+Application runtime path currently constructs one provider instance through:
+
+`ProviderRuntimeConfigBuilder`
+→ `ProviderFactory`
+→ provider runtime instance.
+
+The same instance is then referenced by:
+
+- DI Container;
+- `ProviderManager`;
+- `ProviderLifecycleManager`.
+
+The Router path currently uses a separate construction model:
+
+`ProviderRegistry`
+→ provider class
+→ `ProviderRouter._create_provider()`
+→ direct `provider_class()` instantiation.
+
+This creates an unresolved ownership and lifetime boundary before Router integration.
+
+### Approved objective
+
+Clarify and establish the provider runtime ownership and instance model before Router integration or further provider expansion.
+
+The approved work must determine:
+
+1. authoritative creation authority;
+2. authoritative runtime-instance owner;
+3. instance lifetime and reuse policy;
+4. relationship between Container, `ProviderManager` and `ProviderLifecycleManager`;
+5. lifecycle-management authority;
+6. Router restrictions or approved instance-acquisition mechanism;
+7. shutdown and deregistration semantics;
+8. instance-identity acceptance criteria.
+
+### Approved implementation flow
+
+Repository audit
+→ ownership and instance graph
+→ target ownership contract
+→ architecture rationale
+→ contract/test delta
+→ minimal implementation only if required
+→ targeted and full regression
+→ Architecture Review and Code Review
+→ Git checkpoint
+→ governance synchronization.
+
+### Boundaries
+
+This approved step does **not** authorize:
+
+- Router integration into Bootstrap or Application;
+- capability-aware routing;
+- Load Balancer or Failover redesign;
+- vendor adapters;
+- multi-provider orchestration;
+- MCP, RAG or Agents;
+- Observability or AIOps;
+- secret/config redesign.
+
+OI-002 through OI-006 remain open issues and are not automatically approved work.
 
 Mọi nội dung từng mang nhãn “đề xuất” hoặc numbering chưa được phê duyệt rõ ràng vẫn là **PROPOSED / NOT APPROVED**.
