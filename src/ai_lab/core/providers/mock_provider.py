@@ -21,6 +21,7 @@ class MockProvider(
         """Initialize provider instance."""
 
         self._state = ProviderState.CREATED
+        self._is_shutdown = False
 
     @property
     def state(self) -> ProviderState:
@@ -42,6 +43,11 @@ class MockProvider(
 
     def initialize(self) -> None:
         """Initialize provider."""
+
+        if self._is_shutdown:
+            raise RuntimeError(
+                "Provider is shut down.",
+            )
 
         self._state = ProviderState.INITIALIZING
 
@@ -68,6 +74,7 @@ class MockProvider(
         """Shutdown provider."""
 
         self._state = ProviderState.STOPPED
+        self._is_shutdown = True
 
     def health_check(self) -> bool:
         """Return provider health."""

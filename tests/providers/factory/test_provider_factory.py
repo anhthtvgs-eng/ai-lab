@@ -48,6 +48,33 @@ def test_factory_provider_supports_complete_lifecycle() -> None:
     assert provider.state == ProviderState.STOPPED
 
 
+def test_factory_created_provider_rejects_restart_after_shutdown() -> None:
+    """Factory-created provider cannot restart after shutdown."""
+
+    runtime = ProviderRuntimeConfigBuilder.build("mock")
+
+    provider = ProviderFactory.create(runtime)
+
+    provider.initialize()
+    provider.start()
+    provider.stop()
+    provider.shutdown()
+
+    assert provider.state == ProviderState.STOPPED
+
+    with pytest.raises(RuntimeError):
+        provider.initialize()
+
+    assert provider.state == ProviderState.STOPPED
+    assert provider.health_check() is False
+
+    with pytest.raises(RuntimeError):
+        provider.start()
+
+    assert provider.state == ProviderState.STOPPED
+    assert provider.health_check() is False
+
+
 def test_factory_rejects_unknown_runtime_provider() -> None:
     """Factory rejects unsupported provider implementations."""
 
