@@ -1,68 +1,37 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.3
+document_version: 1.4
 updated: 2026-08-09
 status: Official operational status
 ---
 
 # CURRENT STATUS
 
-## LAST CONFIRMED SHARED CHECKPOINT
+## CURRENT VERIFIED CHECKPOINT
 - Branch: `main`
-- Shared governance checkpoint: `19675d9`
-- Governance commit: `docs(governance): correct checkpoint consistency`
-- Technical implementation checkpoint: `1e77186`
-- Technical commit: `feat(bootstrap): register provider runtime metadata`
-- Bootstrap/runtime/integration tests: **19 passed**
-- Full regression: **67 passed**
+- Governance checkpoint: `89c1e29`
+- Governance commit: `docs(governance): approve application runtime ownership`
+- Technical implementation checkpoint: `00601a9`
+- Technical commit: `fix(providers): enforce terminal shutdown lifecycle`
+- Targeted provider-factory tests: **4 passed**
+- Full regression: **68 passed**
+- Architecture Gate: **PASS**
+- Test-Delta Design Gate: **PASS**
+- Corrective Implementation Review: **PASS**
 - `git diff --check`: **PASS**
 - Working tree at verification: **clean**
-- Local `main` and `origin/main` at verification: **synchronized**
+- Local `main` at verification: ahead of `origin/main` by 2, behind by 0
 - Pre-commit quality hooks: **PASS**
 
-The current Git HEAD must always be verified directly from the repository. This section records the last confirmed shared checkpoint preceding the current governance update and is not a self-referential commit identifier.
+The current Git HEAD and remote divergence must always be verified directly
+from the repository. Remote synchronization has not been performed.
 
 ## CLOSED
-**Bootstrap Runtime Metadata Registration**:
-
-`ProviderRuntimeConfigBuilder.build("mock")`
-→ `ProviderRuntimeMetadata.from_config(runtime_config.config)`
-→ DI registration as `provider_runtime_metadata`.
-
-Confirmed evidence:
-- metadata is resolvable from the DI container;
-- metadata matches `ProviderConfig`;
-- metadata contains no secret;
-- metadata is distinct from `ProviderRuntimeConfig`;
-- provider construction and lifecycle remain unchanged.
-
-## NEXT APPROVED STEP
 
 **Provider Ownership / Instance Model Clarification — OI-001**
 
-Approved purpose: establish the provider runtime creation, ownership, lifetime, reuse, lifecycle and deregistration contract before Router integration.
-
-Repository evidence confirms:
-
-- Bootstrap creates one runtime provider through `ProviderFactory`;
-- Container, `ProviderManager` and `ProviderLifecycleManager` reference that same instance;
-- `ProviderRegistry` stores provider classes;
-- `ProviderRouter` currently creates separate transient instances through direct `provider_class()` calls;
-- Router is not currently connected to the Application execution path.
-
-The initial read-only architecture review was completed and its independent
-correction identified governance decisions that required human approval. Do
-not modify Router, Factory, lifecycle components or runtime registration before
-the corrected Architecture Gate and Test-Delta Design Gate pass.
-
-OI-002 through OI-006 remain open issues, not automatically approved capabilities.
-
-## OI-001 GOVERNANCE INCORPORATION
-
-Human governance approval selected **Option A1 — Application Runtime-Scope
-Ownership with Router Deferral**. The approved contract is incorporated into
-the authoritative repository Sources by the governance-only change containing
-this document.
+OI-001 is complete at technical checkpoint `00601a9` under the governance
+contract approved at `89c1e29`.
 
 Confirmed contract:
 
@@ -86,10 +55,26 @@ Confirmed contract:
 - no deregistration, duplicate, replacement, hot-swap or versioning API or
   policy is approved.
 
-The Architecture Gate has **not** been rerun against this incorporation.
-Test-Delta Design Gate remains **NOT EVALUATED** and production implementation
-remains **NOT AUTHORIZED**.
+Confirmed implementation and validation:
 
-Next approved action: rerun the OI-001 Architecture Gate after this
-governance-only change is committed and verified as the authoritative
-checkpoint.
+- the same `MockProvider` instance cannot initialize or start again after
+  shutdown;
+- failed reinitialization preserves `ProviderState.STOPPED` and unhealthy
+  status;
+- the public `ProviderState` contract and component responsibilities remain
+  unchanged;
+- targeted tests: **4 passed**;
+- full regression: **68 passed**;
+- exact technical commit scope: `MockProvider` plus its factory lifecycle
+  contract test.
+
+Router acquisition/execution remains deferred. Application-object restart
+remains intentionally undecided. OI-001 introduced no disposal,
+deregistration, duplicate, replacement, hot-swap or versioning policy.
+
+## NEXT APPROVED STEP
+
+**KHÔNG ĐỦ DỮ LIỆU**.
+
+OI-002 through OI-006 remain open issues and are not automatically authorized
+capabilities.

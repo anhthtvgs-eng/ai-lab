@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.3
+document_version: 1.4
 updated: 2026-08-09
 status: Official inheritance record
 ---
@@ -18,37 +18,32 @@ Git → stable checkpoint/history.
 Architecture Baseline/ADR → boundaries/direction.
 
 ## LAST TECHNICAL CHECKPOINT
-`1e77186 feat(bootstrap): register provider runtime metadata`
+`00601a9 fix(providers): enforce terminal shutdown lifecycle`
 
-Bootstrap/runtime/integration tests: 19 passed.
-Full regression: 67 passed.
+Targeted provider-factory tests: 4 passed.
+Full regression: 68 passed.
 Pre-commit hooks: PASS.
-Provider runtime metadata registration acceptance criteria: PASS.
+Architecture Gate: PASS.
+Test-Delta Design Gate: PASS.
+Corrective Implementation Review: PASS.
+Working tree at verification: clean.
 
-## LAST CONFIRMED SHARED GOVERNANCE CHECKPOINT
+## GOVERNANCE CHECKPOINT
 
-`19675d9 docs(governance): correct checkpoint consistency`
+`89c1e29 docs(governance): approve application runtime ownership`
 
 At verification time:
 
-- local `main`, `origin/main` and `origin/HEAD` were synchronized;
 - working tree was clean;
 - `git diff --check` passed;
-- cached diff was clean.
+- cached diff was clean;
+- local `main` was ahead of `origin/main` by 2 and behind by 0;
+- remote synchronization had not been performed.
 
-The live Git HEAD must be verified from the repository. This section records the predecessor shared checkpoint and does not attempt to contain the hash of its own future governance commit.
+The live Git HEAD and remote divergence must be verified directly from the
+repository.
 
 ## LAST CLOSED CAPABILITY
-Bootstrap Runtime Metadata Registration.
-
-Confirmed flow:
-`ProviderRuntimeConfigBuilder.build("mock")`
-→ `ProviderRuntimeMetadata.from_config(runtime_config.config)`
-→ DI registration as `provider_runtime_metadata`.
-
-Confirmed evidence: resolvable from DI container; matches config; no secret; distinct from `ProviderRuntimeConfig`; lifecycle unchanged.
-
-## NEXT APPROVED STEP
 
 **Provider Ownership / Instance Model Clarification — OI-001**
 
@@ -67,27 +62,6 @@ Router path:
 → provider class
 → `ProviderRouter._create_provider()`
 → new transient provider instance.
-
-### Required outcome
-
-Establish an explicit contract for:
-
-- creation authority;
-- runtime owner;
-- lifetime and reuse;
-- registration responsibilities;
-- lifecycle authority;
-- Router instance-acquisition boundary;
-- shutdown and deregistration semantics;
-- object-identity acceptance tests.
-
-### Completed initial action
-
-Existing ownership, lifecycle, factory, registry, Router and bootstrap tests
-were read. Independent gate correction then required explicit human governance
-approval before the Architecture Gate could be rerun.
-
-Do not modify production code during the initial review.
 
 ### Approved governance clarification
 
@@ -116,16 +90,33 @@ Ownership with Router Deferral**:
 - no deregistration, duplicate, replacement, hot-swap or versioning API or
   policy is approved.
 
+### Closure evidence
+
+- technical checkpoint: `00601a9`;
+- terminal shutdown invariant implemented for the current `MockProvider`
+  instance;
+- same-instance initialize/start after shutdown is rejected;
+- Architecture Gate: **PASS**;
+- Test-Delta Design Gate: **PASS**;
+- Corrective Implementation Review: **PASS**;
+- targeted tests: **4 passed**;
+- full regression: **68 passed**;
+- Application-object restart remains intentionally undecided;
+- Router acquisition/execution remains deferred;
+- no disposal, deregistration, duplicate, replacement, hot-swap or versioning
+  policy was introduced.
+
 The official Roadmap does not currently define the exact name or scope of
 OI-002: **KHÔNG ĐỦ DỮ LIỆU**. Do not infer it from historical discussion.
 
-### Required next action
+## NEXT APPROVED STEP
 
-After the governance-only incorporation commit is verified, rerun the OI-001
-Architecture Gate against that checkpoint. Do not design the test delta or
-modify production code until the required gates pass.
+**KHÔNG ĐỦ DỮ LIỆU**.
 
-### Excluded scope
+No later capability, including OI-002 through OI-006, is automatically
+authorized by OI-001 closure.
+
+## OI-001 EXCLUDED SCOPE
 
 No Router integration, capability routing, vendor adapters, Load Balancer/Failover redesign, MCP, RAG, Agents, Observability or AIOps.
 

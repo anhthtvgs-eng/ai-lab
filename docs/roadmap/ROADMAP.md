@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.3
+document_version: 1.4
 updated: 2026-08-09
 status: Official roadmap record
 ---
@@ -27,12 +27,16 @@ Boundary:
 
 ## CURRENT POSITION
 
-Capability vừa đóng: **Bootstrap Runtime Metadata Registration**.
+Capability vừa đóng: **Provider Ownership / Instance Model Clarification —
+OI-001**.
 
 Technical checkpoint:
-`1e77186 feat(bootstrap): register provider runtime metadata`.
+`00601a9 fix(providers): enforce terminal shutdown lifecycle`.
 
-## NEXT APPROVED STEP
+Governance checkpoint:
+`89c1e29 docs(governance): approve application runtime ownership`.
+
+## CLOSED — PROVIDER OWNERSHIP / INSTANCE MODEL CLARIFICATION — OI-001
 
 **Provider Ownership / Instance Model Clarification — OI-001**
 
@@ -57,13 +61,14 @@ The Router path currently uses a separate construction model:
 → `ProviderRouter._create_provider()`
 → direct `provider_class()` instantiation.
 
-This creates an unresolved ownership and lifetime boundary before Router integration.
+This was the ownership and lifetime boundary addressed by OI-001. Concrete
+Router acquisition/execution remains deferred.
 
 ### Approved objective
 
 Clarify and establish the provider runtime ownership and instance model before Router integration or further provider expansion.
 
-The approved work must determine:
+The completed work determined:
 
 1. authoritative creation authority;
 2. authoritative runtime-instance owner;
@@ -110,9 +115,19 @@ approved for OI-001.
   definition/implementation registration, but does not approve deregistration
   APIs, ordering, duplicate handling, replacement, hot swap or versioning.
 
-The next required action is to rerun the OI-001 Architecture Gate against the
-committed governance checkpoint. Test-delta design and production
-implementation remain unauthorized until their required gates pass.
+Closure evidence:
+
+- Architecture Gate: **PASS**;
+- Test-Delta Design Gate: **PASS**;
+- Corrective Implementation Review: **PASS**;
+- targeted provider-factory tests: **4 passed**;
+- full regression: **68 passed**;
+- terminal shutdown of the current provider instance is enforced by technical
+  checkpoint `00601a9`;
+- Application-object restart remains intentionally undecided;
+- Router acquisition/execution remains deferred;
+- no disposal, deregistration, duplicate, replacement, hot-swap or versioning
+  policy was introduced.
 
 ### Approved implementation flow
 
@@ -143,3 +158,10 @@ This approved step does **not** authorize:
 OI-002 through OI-006 remain open issues and are not automatically approved work.
 
 Mọi nội dung từng mang nhãn “đề xuất” hoặc numbering chưa được phê duyệt rõ ràng vẫn là **PROPOSED / NOT APPROVED**.
+
+## NEXT APPROVED STEP
+
+**KHÔNG ĐỦ DỮ LIỆU**.
+
+No later capability, milestone or OI-002 through OI-006 work is authorized by
+the closure of OI-001.
