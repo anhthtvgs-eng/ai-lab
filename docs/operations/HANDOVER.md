@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.2
+document_version: 1.3
 updated: 2026-08-09
 status: Official inheritance record
 ---
@@ -81,11 +81,49 @@ Establish an explicit contract for:
 - shutdown and deregistration semantics;
 - object-identity acceptance tests.
 
-### First approved action
+### Completed initial action
 
-Read existing ownership, lifecycle, factory, registry, Router and bootstrap tests; then design the ownership contract and minimal test delta.
+Existing ownership, lifecycle, factory, registry, Router and bootstrap tests
+were read. Independent gate correction then required explicit human governance
+approval before the Architecture Gate could be rerun.
 
 Do not modify production code during the initial review.
+
+### Approved governance clarification
+
+Human governance approval selected **Option A1 — Application Runtime-Scope
+Ownership with Router Deferral**:
+
+- the composed Application runtime scope is semantic owner of the
+  Application-path provider instance;
+- Factory construction and reference retention do not imply lifetime
+  ownership;
+- Container, `ProviderManager` and `ProviderLifecycleManager` hold non-owning
+  service, catalog/lookup and lifecycle-delegation references respectively;
+- `Provider.shutdown()` terminates the lifecycle of the current instance, and
+  the same instance must not be initialized or started again under OI-001;
+- Application-object restart and construction of a new runtime scope remain
+  intentionally undecided and are not implementation objectives of OI-001;
+- `Application.stop()` is not complete reference disposal; final-release
+  authority belongs to the Application runtime scope, without an approved
+  concrete disposal API;
+- Router remains an orchestrator and does not gain Application-path ownership,
+  general lifecycle authority or final-release authority;
+- current Router direct construction remains an implementation fact and is not
+  an OI-001 mandate for rewrite;
+- concrete Router acquisition/execution and result-reference semantics are
+  deferred to a later explicitly approved Roadmap step;
+- no deregistration, duplicate, replacement, hot-swap or versioning API or
+  policy is approved.
+
+The official Roadmap does not currently define the exact name or scope of
+OI-002: **KHÔNG ĐỦ DỮ LIỆU**. Do not infer it from historical discussion.
+
+### Required next action
+
+After the governance-only incorporation commit is verified, rerun the OI-001
+Architecture Gate against that checkpoint. Do not design the test delta or
+modify production code until the required gates pass.
 
 ### Excluded scope
 
