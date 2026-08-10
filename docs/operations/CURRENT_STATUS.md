@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.5
+document_version: 1.6
 updated: 2026-08-10
 status: Official operational status
 ---
@@ -9,8 +9,8 @@ status: Official operational status
 
 ## CURRENT VERIFIED CHECKPOINT
 - Branch: `main`
-- Governance checkpoint: `89c1e29`
-- Governance commit: `docs(governance): approve application runtime ownership`
+- Governance checkpoint: `20c6b01`
+- Governance commit: `docs(governance): approve provider health metrics architecture`
 - Technical implementation checkpoint: `00601a9`
 - Technical commit: `fix(providers): enforce terminal shutdown lifecycle`
 - Targeted provider-factory tests: **4 passed**
@@ -20,11 +20,13 @@ status: Official operational status
 - Corrective Implementation Review: **PASS**
 - `git diff --check`: **PASS**
 - Working tree at verification: **clean**
-- Local `main` at verification: ahead of `origin/main` by 2, behind by 0
+- Local `main` at pre-write verification: ahead of `origin/main` by 1, behind
+  by 0
 - Pre-commit quality hooks: **PASS**
 
 The current Git HEAD and remote divergence must always be verified directly
-from the repository. Remote synchronization has not been performed.
+from the repository. Governance checkpoint `20c6b01` has not been synchronized
+to the remote.
 
 ## CLOSED
 
@@ -91,3 +93,36 @@ The approved boundary is Provider Runtime Instance → Lifecycle / Health /
 Metrics. Router/Failover and all other OI-001 exclusions remain outside scope.
 The next capability after this architecture-definition step is **NOT YET
 APPROVED**. OI-002 through OI-006 remain open issues.
+
+## CURRENT-STATE CONTRACT & BOUNDARY AUDIT
+
+Status: **PASS** at governance checkpoint `20c6b01`.
+
+Validation evidence:
+
+- targeted Health/Metrics-related baseline: **28 passed**;
+- full regression: **68 passed**.
+
+Current implementation facts:
+
+- the Application path exposes provider health through
+  `ProviderLifecycleManager` as `dict[str, bool]`;
+- the Router path separately uses `ProviderHealthMonitor` and
+  `ProviderHealth`;
+- `MockProvider` currently derives health directly from lifecycle state;
+- `ProviderMetricsCollector` currently identifies metrics by
+  `provider_name`; no runtime-instance metrics identity contract is approved;
+- Metrics are primarily exercised in the Router path and are not composed
+  into the Application runtime path;
+- `ProviderHealth` includes latency/performance-like information, while the
+  boundary between health observation and performance metrics is not yet
+  defined by approved target architecture;
+- dedicated independent contract tests are not established for
+  `ProviderHealthMonitor`, `ProviderHealth`, `ProviderMetrics` or
+  `ProviderMetricsCollector`; much current coverage is indirect through Router
+  tests.
+
+These findings describe current repository behavior, not approved target
+architecture. Architecture Design is the next authorized action. Architecture
+Gate is **NOT EVALUATED**; Test-Delta Design follows Architecture Design/Gate;
+implementation remains **NOT AUTHORIZED**.

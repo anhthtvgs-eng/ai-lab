@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.1
-updated: 2026-08-09
+document_version: 1.2
+updated: 2026-08-10
 status: Official architecture baseline
 ---
 
@@ -93,3 +93,33 @@ The governing distinctions are:
 OI-001 does not approve concrete deregistration APIs, duplicate/replacement
 policy, hot swap or versioning. Existing behavior remains implementation fact,
 not approved architecture policy.
+
+## CURRENT IMPLEMENTATION FACTS — PROVIDER HEALTH & METRICS
+
+The following findings describe repository state at governance checkpoint
+`20c6b01`. They are **not** the approved target Health/Metrics architecture.
+Target contracts remain subject to the upcoming Architecture Design and
+Architecture Gate.
+
+- The Application path exposes provider health through
+  `ProviderLifecycleManager` as `dict[str, bool]`.
+- The Router path separately uses `ProviderHealthMonitor` and
+  `ProviderHealth`.
+- `MockProvider` currently derives health directly from lifecycle state.
+- `ProviderMetricsCollector` currently identifies metrics using
+  `provider_name`; no approved runtime-instance identity contract exists.
+- Metrics are currently primarily exercised in the Router path and are not
+  composed into the Application runtime path.
+- `ProviderHealth` currently includes latency/performance-like information,
+  but approved architecture has not defined the boundary between health
+  observation and performance metrics.
+- Dedicated independent contract tests for `ProviderHealthMonitor`,
+  `ProviderHealth`, `ProviderMetrics` and `ProviderMetricsCollector` are not
+  established; much current coverage is indirect through Router tests.
+
+The audit baseline was **28 targeted tests passed** and **68 full-regression
+tests passed**.
+
+This section does not decide a unified Health model, unified Metrics model,
+runtime-instance metrics identity, Application/Router composition model,
+health/performance separation implementation, new abstraction or public API.
