@@ -10,6 +10,13 @@ from ai_lab.core.exceptions.failure_policy_manager import (
 )
 from ai_lab.core.exceptions.handlers import ExceptionHandler
 from ai_lab.core.logging.logger import EnterpriseLogger
+from ai_lab.core.providers.health import (
+    ProviderHealthMonitor,
+    ProviderHealthOutcome,
+)
+from ai_lab.core.providers.runtime.provider_runtime_binding import (
+    ProviderRuntimeBinding,
+)
 
 logger = EnterpriseLogger(__name__)
 
@@ -28,7 +35,53 @@ class Application:
             "provider_lifecycle_manager",
         )
 
+        self.runtime_bindings: tuple[ProviderRuntimeBinding, ...] = (
+            self.container.resolve(
+                "provider_runtime_bindings",
+            )
+        )
+
+        self.health_monitor: ProviderHealthMonitor = self.container.resolve(
+            "provider_health_monitor",
+        )
+
         self.state = ApplicationState.CREATED
+
+    def _require_canonical_readiness(self) -> None:
+        """Fail closed unless every bound provider is canonically healthy."""
+
+        if not self.runtime_bindings:
+            raise RuntimeError(
+                "Application readiness requires a provider runtime binding.",
+            )
+
+        for binding in self.runtime_bindings:
+            identity = binding.runtime_instance_identity
+
+            if not isinstance(identity, str) or not identity.strip():
+                raise RuntimeError(
+                    "Provider runtime binding has an invalid identity.",
+                )
+
+            observation = self.health_monitor.check(
+                binding.provider,
+                runtime_instance_identity=identity,
+            )
+
+            if observation.runtime_instance_identity != identity:
+                raise RuntimeError(
+                    "Provider Health runtime identity does not match its binding.",
+                )
+
+            if observation.provider_name != binding.provider.provider_name:
+                raise RuntimeError(
+                    "Provider Health logical identity does not match its binding.",
+                )
+
+            if observation.outcome is not ProviderHealthOutcome.HEALTHY:
+                raise RuntimeError(
+                    "Provider canonical readiness check failed.",
+                )
 
     def start(self) -> None:
         """Start the application."""
@@ -41,12 +94,7 @@ class Application:
             self.lifecycle_manager.initialize_all()
             self.lifecycle_manager.start_all()
 
-            health = self.lifecycle_manager.health_all()
-
-            if not all(health.values()):
-                raise RuntimeError(
-                    f"Provider health check failed: {health}",
-                )
+            self._require_canonical_readiness()
 
             self.state = ApplicationState.RUNNING
 

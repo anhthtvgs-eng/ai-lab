@@ -1,8 +1,11 @@
 """Application integration tests."""
 
+from typing import Any
+
 from ai_lab.core.application.application import Application
 from ai_lab.core.application.lifecycle import ApplicationState
 from ai_lab.core.events.event_bus import EventBus
+from ai_lab.core.providers.health import ProviderHealth
 from ai_lab.core.providers.manager.provider_lifecycle_manager import (
     ProviderLifecycleManager,
 )
@@ -21,20 +24,56 @@ def test_application_uses_real_bootstrap_dependencies() -> None:
     )
 
     provider = app.container.resolve("provider")
+    binding = app.container.resolve("provider_runtime_bindings")[0]
 
     assert isinstance(provider, MockProvider)
+    assert binding.provider is provider
+    assert binding.runtime_instance_identity
+    assert app.container.resolve("provider_manager").get_provider("Mock") is provider
+    assert app.lifecycle_manager.providers()[0] is provider
 
 
 def test_application_real_lifecycle_integration() -> None:
     """Application should execute the real provider lifecycle."""
 
     app = Application()
+    binding = app.runtime_bindings[0]
+    observations: list[tuple[Any, str, ProviderHealth]] = []
+    check = app.health_monitor.check
+
+    def record_check(
+        provider: Any,
+        *,
+        runtime_instance_identity: str | None = None,
+    ) -> ProviderHealth:
+        assert runtime_instance_identity is not None
+        observation = check(
+            provider,
+            runtime_instance_identity=runtime_instance_identity,
+        )
+        observations.append(
+            (
+                provider,
+                runtime_instance_identity,
+                observation,
+            ),
+        )
+        return observation
+
+    app.health_monitor.check = record_check  # type: ignore[method-assign]
 
     assert app.state == ApplicationState.CREATED
 
     app.start()
 
     assert app.state == ApplicationState.RUNNING
+
+    assert len(observations) == 1
+    observed_provider, observed_identity, observation = observations[0]
+    assert observed_provider is binding.provider
+    assert observed_identity == binding.runtime_instance_identity
+    assert observation.runtime_instance_identity == binding.runtime_instance_identity
+    assert observation.provider_name == binding.provider.provider_name
 
     provider = app.container.resolve("provider")
 
