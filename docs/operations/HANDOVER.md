@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.8
+document_version: 1.9
 updated: 2026-08-10
 status: Official inheritance record
 ---
@@ -18,15 +18,19 @@ Git → stable checkpoint/history.
 Architecture Baseline/ADR → boundaries/direction.
 
 ## LAST TECHNICAL CHECKPOINT
-`00601a9 fix(providers): enforce terminal shutdown lifecycle`
+`bf97438969c331a5eb359e87f671bfa8f80b05f8 feat(providers): define runtime
+health metrics contracts`
 
-Targeted provider-factory tests: 4 passed.
-Full regression: 68 passed.
+Direct Health/Metrics tests: 19 passed.
+Previous full-regression baseline: 68 passed.
+Full regression: 87 passed.
+Regression delta: +19 tests, 0 regressions.
 Pre-commit hooks: PASS.
 Architecture Gate: PASS.
 Test-Delta Design Gate: PASS.
-Corrective Implementation Review: PASS.
-Working tree at verification: clean.
+Implementation Review: PASS.
+Approved contract satisfaction: PASS.
+Worktree/index at technical checkpoint: CLEAN.
 
 ## GOVERNANCE CHECKPOINT
 
@@ -36,19 +40,25 @@ Audit-incorporation checkpoint:
 
 `27cd712 docs(governance): record provider health metrics audit`
 
+Architecture checkpoint:
+
+`294d8a5 docs(architecture): define provider health metrics contracts`
+
+D-014 identity clarification checkpoint:
+
+`52475ea docs(architecture): clarify provider runtime identity contract`
+
 At verification time:
 
 - working tree was clean;
 - `git diff --check` passed;
 - cached diff was clean;
-- local `main` was ahead of `origin/main` by 2 and behind by 0;
-- governance checkpoint `20c6b01` and audit-incorporation checkpoint
-  `27cd712` had not been synchronized to the remote.
+- local `main` was ahead of `origin/main` by 5 and behind by 0.
 
-The live Git HEAD and remote divergence must be verified directly from the
-repository.
+Remote synchronization: **NOT YET PERFORMED / NOT SYNCHRONIZED**. The live Git
+HEAD and remote divergence must be verified directly from the repository.
 
-## LAST CLOSED CAPABILITY
+## PRIOR CLOSED CAPABILITY
 
 **Provider Ownership / Instance Model Clarification — OI-001**
 
@@ -114,13 +124,14 @@ Ownership with Router Deferral**:
 The official Roadmap does not currently define the exact name or scope of
 OI-002: **KHÔNG ĐỦ DỮ LIỆU**. Do not infer it from historical discussion.
 
-## NEXT APPROVED STEP
+## LAST COMPLETED / CLOSED CAPABILITY
 
 **Provider Runtime Health & Metrics Architecture Definition**.
 
-This capability is approved immediately after OI-001 without a Milestone/OI
-identifier. Do not call it OI-002 or create new numbering without a separate
-human governance decision.
+Status: **CLOSED / COMPLETE** at technical checkpoint
+`bf97438969c331a5eb359e87f671bfa8f80b05f8`.
+
+This capability has no Milestone/OI identifier and is not OI-002.
 
 Approved sequence:
 
@@ -128,25 +139,35 @@ Provider Runtime Instance / OI-001 ownership clarification
 → Provider Runtime Health & Metrics Architecture Definition
 → future Roadmap step — **NOT YET APPROVED**.
 
-Approved work is limited to:
+Completed work was limited to:
 
 - read-only repository audit and current-state Health/Metrics contract review;
 - target architecture at contract and responsibility level;
 - test-delta design;
 - the required Architecture and Test-Delta Design gates.
 
-Authorization order:
+Completed governance and technical evidence:
 
-1. governance incorporation;
-2. repository audit/analysis;
-3. architecture design/review;
-4. test-delta design;
-5. separate human approval before any implementation.
+- Architecture Design: **COMPLETE**;
+- Architecture Design Review: **PASS**;
+- Architecture Gate: **PASS**;
+- D-014 identity clarification: **APPROVED / INCORPORATED**;
+- Test-Delta Design Review: **PASS**;
+- Test-Delta Design Gate: **PASS**;
+- implementation: **COMPLETE**;
+- Implementation Review: **PASS**;
+- approved contract satisfaction: **PASS**;
+- direct Health/Metrics tests: **19 passed**;
+- previous regression baseline: **68 passed**;
+- full regression: **87 passed**;
+- regression delta: **+19 tests, 0 regressions**;
+- worktree/index at technical checkpoint: **CLEAN**.
 
-Implementation is **NOT AUTHORIZED**. Router/Failover, Application restart,
-disposal/deregistration, replacement/hot swap/versioning, vendor integration,
-MCP, RAG, Agents, Self-Healing and controlled automation remain outside scope.
-OI-002 through OI-006 remain open issues.
+No further implementation is authorized by this closure update. Router/Failover,
+Application canonical composition/restart, disposal/deregistration,
+replacement/hot swap/versioning, identity generation/persistence, vendor
+integration, MCP, RAG, Agents, Observability/AIOps/Self-Healing and controlled
+automation remain deferred or outside scope.
 
 ## PROVIDER HEALTH & METRICS CURRENT-STATE AUDIT
 
@@ -178,9 +199,8 @@ Current implementation facts needed for the next action:
 These are current implementation facts only. They must not be treated as the
 target Health/Metrics architecture.
 
-These findings were the input to the Architecture Design and Gate recorded
-below. Router/Failover remains out of scope and implementation remains **NOT
-AUTHORIZED**.
+These findings were the historical input to the completed Architecture Design
+and Gate recorded below. Router/Failover remains out of scope.
 
 ## PROVIDER HEALTH & METRICS ARCHITECTURE DESIGN
 
@@ -207,7 +227,8 @@ Key invariants:
 - Application retains OI-001 runtime-scope ownership;
 - `ProviderLifecycleManager` remains lifecycle-delegation authority;
 - contract unification does not authorize Application/Router composition;
-- Router/Failover and production implementation remain out of scope;
+- Router/Failover remains out of scope; the minimal contract implementation
+  was separately authorized and is complete at `bf97438`;
 - Health/Metrics data must exclude secrets and sensitive payloads, and
   diagnostic information must be sanitized.
 
@@ -218,10 +239,11 @@ mutability, concrete Application/Router composition, Router
 acquisition/execution/result ownership, Observability/AIOps/Self-Healing,
 disposal, deregistration, replacement, hot swap and versioning.
 
-The initial Test-Delta Design Review was **PASS**, but its Gate was **FAIL**
-because the runtime-instance identity attachment/correlation contract was not
-yet precise enough for executable tests. The clarification below addresses
-that sole blocker; implementation remains **NOT AUTHORIZED**.
+The initial Test-Delta Design Review was **PASS**, but its initial Gate was
+**FAIL** because the runtime-instance identity attachment/correlation contract
+was not yet precise enough for executable tests. The clarification below
+resolved that sole blocker. The reevaluated Test-Delta Design Gate is **PASS**,
+and the authorized implementation is complete at `bf97438`.
 
 ## D-014 RUNTIME-INSTANCE IDENTITY CLARIFICATION
 
@@ -248,22 +270,30 @@ Contract:
   and ambiguous resolution must fail explicitly;
 - deterministic opaque fake identities may be used in contract testing.
 
-Concrete identity encoding, generator and implementation location, API,
-exception type, persistence, serialization, cross-process uniqueness,
-reconstructed-scope identity, Application restart and Router-side binding
-remain deferred. Router/Application integration, Router acquisition/execution,
-Failover, Load Balancer, disposal, deregistration, replacement, hot swap,
-versioning, Observability/AIOps/Self-Healing and implementation remain outside
-scope.
+Concrete identity encoding, generator and implementation location, persistence,
+serialization, cross-process uniqueness, reconstructed-scope identity,
+Application restart and Router-side binding remain deferred. Router/Application
+integration, Router acquisition/execution, Failover, Load Balancer, disposal,
+deregistration, replacement, hot swap, versioning and
+Observability/AIOps/Self-Healing remain outside scope. The separately authorized
+minimal Health/Metrics contract implementation is complete at `bf97438`.
 
-After this clarification is reviewed and committed as a stable checkpoint,
-runtime-instance identity Test-Delta Design readiness is **READY**. Test-Delta
-Design Gate reevaluation is **NOT STARTED / NOT YET AUTHORIZED**, and
-implementation is **NOT AUTHORIZED**.
+The clarification is incorporated at `52475ea`. Test-Delta Design Review and
+the reevaluated Test-Delta Design Gate are **PASS**. Implementation Review is
+**PASS**, direct Health/Metrics tests are **19 passed**, and full regression is
+**87 passed** at technical checkpoint `bf97438`.
 
 ## OI-001 EXCLUDED SCOPE
 
 No Router integration, capability routing, vendor adapters, Load Balancer/Failover redesign, MCP, RAG, Agents, Observability or AIOps.
+
+## NEXT APPROVED CAPABILITY
+
+**KHÔNG ĐỦ DỮ LIỆU**.
+
+Do not infer Router, Failover, Load Balancer, OI-002, another OI, new milestone
+numbering or another implementation capability. A separate human governance
+decision is required.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.
