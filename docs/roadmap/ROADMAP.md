@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.4
-updated: 2026-08-09
+document_version: 1.5
+updated: 2026-08-10
 status: Official roadmap record
 ---
 
@@ -161,7 +161,82 @@ Mọi nội dung từng mang nhãn “đề xuất” hoặc numbering chưa đ�
 
 ## NEXT APPROVED STEP
 
-**KHÔNG ĐỦ DỮ LIỆU**.
+**Provider Runtime Health & Metrics Architecture Definition**.
 
-No later capability, milestone or OI-002 through OI-006 work is authorized by
-the closure of OI-001.
+This capability is the approved step immediately after OI-001. It has no
+Milestone/OI identifier and must not be called OI-002 without a separate human
+governance decision.
+
+Approved sequence:
+
+Provider Runtime Instance / OI-001 ownership clarification
+→ Provider Runtime Health & Metrics Architecture Definition
+→ future Roadmap step — **NOT YET APPROVED**.
+
+### Approved objective
+
+Define and lock the provider-runtime Health and Metrics architecture contract
+after OI-001 clarified runtime-instance ownership and lifecycle, establishing
+the observability boundary that precedes any future Router/Failover decision.
+
+The governing sequence and responsibility chain remain:
+
+Runtime Instance → Lifecycle / Health / Metrics → Router / Failover
+
+Lifecycle manages → Health observes → Metrics measures → Router orchestrates.
+
+### Approved scope
+
+- read-only repository audit of current provider Health and Metrics behavior;
+- current-state Health and Metrics contracts and responsibility boundaries;
+- lifecycle-state relationship to health observation;
+- provider identity/runtime-instance relationship to metrics;
+- Provider, Lifecycle, Health and Metrics responsibility boundaries;
+- implementation/test-protected contracts and remaining gaps;
+- target Health/Metrics architecture at contract and responsibility level;
+- test-delta design without implementation;
+- Architecture Gate evaluation before implementation is considered.
+
+### Explicit exclusions
+
+This approval does not authorize:
+
+- an OI-002 identifier or any new OI numbering;
+- Router integration or acquisition/execution redesign;
+- Failover or Load Balancer implementation/redesign;
+- capability-aware routing or provider-selection policy;
+- Application restart or new-runtime-scope semantics;
+- disposal/reference-clearing or deregistration APIs;
+- duplicate, replacement, hot-swap or versioning policy;
+- vendor SDK/API integration;
+- MCP, RAG, Agents or engineering-domain plugins;
+- Self-Healing, automatic restart/provider switching or controlled automation;
+- production implementation.
+
+### Prerequisites and gates
+
+- OI-001 is CLOSED;
+- `89c1e29` and `00601a9` are ancestors of synchronized stable checkpoint
+  `a99db88`;
+- worktree/index is clean before repository audit;
+- this governance decision is incorporated into the official Roadmap;
+- OI-001 ownership/lifecycle boundaries remain unchanged unless a separate
+  governance decision explicitly changes them;
+- repository audit precedes architecture design;
+- architecture design/review precedes Test-Delta Design Gate;
+- Roadmap Incorporation Verification, Repository Baseline Verification,
+  Current-State Contract & Boundary Audit, Architecture Design Review,
+  Architecture Gate and Test-Delta Design Gate must pass in order;
+- implementation requires separate human authorization.
+
+### Authorization
+
+- Governance documentation: **APPROVED**.
+- Repository audit/analysis: **APPROVED after Roadmap incorporation**.
+- Architecture design: **APPROVED after repository audit**.
+- Test-delta design: **APPROVED after architecture design/review**.
+- Implementation: **NOT AUTHORIZED**.
+
+OI-002 through OI-006 remain open issues and are not automatically approved
+work. The capability after this architecture-definition step remains
+**NOT YET APPROVED**.

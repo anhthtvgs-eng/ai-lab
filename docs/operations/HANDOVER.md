@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.4
-updated: 2026-08-09
+document_version: 1.5
+updated: 2026-08-10
 status: Official inheritance record
 ---
 
@@ -111,10 +111,37 @@ OI-002: **KHÔNG ĐỦ DỮ LIỆU**. Do not infer it from historical discussion
 
 ## NEXT APPROVED STEP
 
-**KHÔNG ĐỦ DỮ LIỆU**.
+**Provider Runtime Health & Metrics Architecture Definition**.
 
-No later capability, including OI-002 through OI-006, is automatically
-authorized by OI-001 closure.
+This capability is approved immediately after OI-001 without a Milestone/OI
+identifier. Do not call it OI-002 or create new numbering without a separate
+human governance decision.
+
+Approved sequence:
+
+Provider Runtime Instance / OI-001 ownership clarification
+→ Provider Runtime Health & Metrics Architecture Definition
+→ future Roadmap step — **NOT YET APPROVED**.
+
+Approved work is limited to:
+
+- read-only repository audit and current-state Health/Metrics contract review;
+- target architecture at contract and responsibility level;
+- test-delta design;
+- the required Architecture and Test-Delta Design gates.
+
+Authorization order:
+
+1. governance incorporation;
+2. repository audit/analysis;
+3. architecture design/review;
+4. test-delta design;
+5. separate human approval before any implementation.
+
+Implementation is **NOT AUTHORIZED**. Router/Failover, Application restart,
+disposal/deregistration, replacement/hot swap/versioning, vendor integration,
+MCP, RAG, Agents, Self-Healing and controlled automation remain outside scope.
+OI-002 through OI-006 remain open issues.
 
 ## OI-001 EXCLUDED SCOPE
 

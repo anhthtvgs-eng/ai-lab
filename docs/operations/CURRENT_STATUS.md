@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.4
-updated: 2026-08-09
+document_version: 1.5
+updated: 2026-08-10
 status: Official operational status
 ---
 
@@ -74,7 +74,20 @@ deregistration, duplicate, replacement, hot-swap or versioning policy.
 
 ## NEXT APPROVED STEP
 
-**KHÔNG ĐỦ DỮ LIỆU**.
+**Provider Runtime Health & Metrics Architecture Definition**.
 
-OI-002 through OI-006 remain open issues and are not automatically authorized
-capabilities.
+This is the approved capability immediately after OI-001. It has no
+Milestone/OI identifier and is not OI-002.
+
+Current authorization:
+
+- governance documentation: **APPROVED**;
+- repository audit/analysis: **APPROVED after Roadmap incorporation**;
+- architecture design: **APPROVED after repository audit**;
+- test-delta design: **APPROVED after architecture design/review**;
+- implementation: **NOT AUTHORIZED**.
+
+The approved boundary is Provider Runtime Instance → Lifecycle / Health /
+Metrics. Router/Failover and all other OI-001 exclusions remain outside scope.
+The next capability after this architecture-definition step is **NOT YET
+APPROVED**. OI-002 through OI-006 remain open issues.

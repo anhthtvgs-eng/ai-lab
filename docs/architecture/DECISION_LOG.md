@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.2
-updated: 2026-08-09
+document_version: 1.3
+updated: 2026-08-10
 status: Official governance record
 ---
 
@@ -20,6 +20,15 @@ status: Official governance record
 - D-010: Repository Markdown is operational documentation; Word/chat is historical evidence, not long-term Source of Truth.
 - D-011: Do not create a new chat for each small technical operation. Split a conversation only when there is an independent scope, deliverable, approved milestone/capability or architectural/technical responsibility boundary. Chat is execution context and historical evidence, not implementation Source of Truth. Before moving to a new chat, synchronize the authoritative Project Sources and confirm the repository/Git checkpoint. When a new chat is appropriate, the assistant must state the boundary reason, propose the chat name and provide the bootstrap/handover prompt.
 - D-012: OI-001 adopts **Option A1 — Application Runtime-Scope Ownership with Router Deferral**. The composed Application runtime scope is semantic owner of the Application-path provider instance; Factory construction, Container service retention, ProviderManager catalog/lookup retention and ProviderLifecycleManager lifecycle delegation are distinct from lifetime ownership. `Provider.shutdown()` terminates the current instance lifecycle, and the same instance is not restartable without a future Roadmap decision; Application-object restart and new-runtime-scope reconstruction remain undecided. `Application.stop()` is distinct from complete reference disposal, whose authority belongs to the Application runtime scope without an approved concrete API. Router remains an orchestrator rather than owner, general lifecycle authority or final-release authority; its current direct construction is an implementation fact, while concrete acquisition/execution semantics are deferred to a later explicitly approved Roadmap step. Runtime lifetime remains separate from Registry registration, and OI-001 approves no general deregistration, duplicate, replacement, hot-swap or versioning policy.
+- D-013: **Provider Runtime Health & Metrics Architecture Definition** is the
+  approved capability immediately after OI-001, without a Milestone/OI
+  identifier. It defines the Health and Metrics contract and responsibility
+  boundary before any future Router/Failover decision, preserving `Lifecycle
+  manages → Health observes → Metrics measures → Router orchestrates`.
+  Governance incorporation, repository audit/analysis, architecture design and
+  test-delta design are authorized in that order. Production implementation
+  requires separate human authorization. This decision does not approve
+  Router/Failover work, OI-002 numbering or any capability after this step.
 
 ## PROPOSED / NOT APPROVED
 Any proposed roadmap expansion, future module list or new numbering without explicit approval remains non-authoritative.
