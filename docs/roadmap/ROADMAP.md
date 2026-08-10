@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.8
+document_version: 1.9
 updated: 2026-08-10
 status: Official roadmap record
 ---
@@ -340,14 +340,22 @@ terminal same-instance shutdown, D-014 identity correlation, D-015 Application
 runtime identity binding, canonical Application Health readiness and the
 synchronized predecessor closure at `2c608cb`.
 
-Remaining prerequisites before technical work are a stable reviewed governance
-incorporation checkpoint and separate human authorization for repository audit
-and Architecture Design under the Project Quality Gates.
+The governance incorporation checkpoint is stable at
+`91408e61b7b9b7322106b1bfbd4027ec0b225599`. Architecture Design has been
+human-approved and incorporated locally, but its stable checkpoint has not yet
+been created.
 
-- Architecture Design: **NOT STARTED / REQUIRES SEPARATE HUMAN AUTHORIZATION**.
+- Architecture Design: **COMPLETE / HUMAN APPROVED**.
+- Architecture Design Review: **PASS**.
+- Architecture Gate: **PASS**.
+- Selected architecture: **Option D1 — Neutral Runtime Acquisition Boundary
+  with Operation-Scoped Borrowed Runtime Access**.
+- Architecture decision: **D-017**.
+- Architecture incorporation: **IN PROGRESS / NOT YET CHECKPOINTED**.
+- Architecture checkpoint: **NOT YET CREATED**.
 - Test-Delta Design: **NOT AUTHORIZED**.
 - Implementation: **NOT AUTHORIZED**.
-- Selected Router acquisition model: **NONE**.
+- Selected concrete acquisition API: **NONE**.
 
 Router remains an orchestrator, not automatically the Application-path
 semantic owner, general provider owner, lifecycle authority, final-release
@@ -360,6 +368,6 @@ than authorization; avoid exposing `ProviderSecret`, raw secret-bearing runtime
 configuration, prompts, responses or request payloads as acquisition metadata;
 and avoid leaking secret-bearing provider internals through result references.
 
-Required next workflow: review and create the stable governance incorporation
-checkpoint, then obtain separate human authorization before repository audit or
-Architecture Design. No successor after this capability is approved.
+Required next workflow: review and create the stable architecture checkpoint,
+then obtain separate human authorization before Test-Delta Design. No
+successor after this capability is approved.

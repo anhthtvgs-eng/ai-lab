@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.6
+document_version: 1.7
 updated: 2026-08-10
 status: Official governance record
 ---
@@ -127,6 +127,38 @@ status: Official governance record
   capability has no OI or milestone identifier. Architecture Design is not
   started and requires separate human authorization; Test-Delta Design and
   implementation are not authorized.
+- D-017: **Neutral Router Runtime Acquisition with Operation-Scoped
+  Borrowing** selects Option D1 for Router runtime acquisition and execution
+  ownership. The semantic owner remains the runtime-composition scope that
+  constructs, identity-binds, registers and lifecycle-manages the provider;
+  for the current path this is the Application runtime scope. A neutral
+  acquisition boundary exposes already-composed, already-identity-bound and
+  lifecycle-eligible restricted execution access without making Router depend
+  directly on Application internals. Router remains an orchestrator and
+  operation-scoped borrower for one synchronous execution; it does not own the
+  runtime, generate or replace identity, invoke lifecycle transitions, transfer
+  ownership or perform final release. The semantic acquisition result carries
+  logical identity, opaque runtime-instance identity, restricted execution
+  access and established lifecycle eligibility, without selecting a concrete
+  API. The borrowed runtime reference remains internal to the operation and is
+  dropped at completion. The target returns an eager execution value; current
+  `route() -> BaseProvider` must migrate and direct Router construction is
+  rejected as target, with no direct-construction fallback after acquisition
+  failure. `ProviderRegistry` remains a definition catalog;
+  `ProviderManager` remains non-owning and is not automatically acquisition
+  authority. Final release remains with the owning scope, so synchronous
+  borrowing requires no general disposal mechanism. Acquisition fails closed
+  for unavailable, terminal, uninitialized, unstarted, inactive-scope or
+  missing/blank/mismatched-identity candidates, and boundary errors are
+  sanitized. Acquisition metadata excludes credentials, secret-bearing
+  configuration and request content; identity is correlation metadata rather
+  than authorization. Router canonical Health/Metrics, selection, Failover,
+  Load Balancer, disposal/deregistration, restart/reconstruction, replacement,
+  long-lived or concurrent leases, lazy/streaming/async result lifetime,
+  Observability/AIOps/Self-Healing, MCP/RAG/Agents and vendor integration remain
+  deferred. This decision defines no class, protocol, method signature,
+  exception hierarchy, compatibility adapter or implementation authorization.
+  D-016 remains the distinct governance sequencing and authorization decision.
 
 ## PROPOSED / NOT APPROVED
 Any proposed roadmap expansion, future module list or new numbering without explicit approval remains non-authoritative.

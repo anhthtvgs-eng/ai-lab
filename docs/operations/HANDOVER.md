@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.1
+document_version: 2.2
 updated: 2026-08-10
 status: Official inheritance record
 ---
@@ -480,11 +480,40 @@ start eligibility; result/reference ownership and lifetime; unavailable-runtime
 failure behavior; shutdown/final release; security boundaries; and future
 executable/testable Architecture and Test-Delta contracts.
 
-No acquisition model is selected. Router remains an orchestrator and is not
-automatically provider owner, Application-path semantic owner, lifecycle
-authority, final-release authority or identity authority. Current Router direct
-construction is an implementation fact whose compatibility treatment awaits
-Architecture Design.
+Governance checkpoint:
+`91408e61b7b9b7322106b1bfbd4027ec0b225599`.
+
+Architecture Design: **COMPLETE / HUMAN APPROVED**.
+
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+Selected architecture: **Option D1 — Neutral Runtime Acquisition Boundary
+with Operation-Scoped Borrowed Runtime Access**.
+
+Architecture decision: **D-017**.
+
+Architecture incorporation: **IN PROGRESS / NOT YET CHECKPOINTED**.
+
+Architecture checkpoint: **NOT YET CREATED**.
+
+Router remains an orchestrator and operation-scoped borrower. The owning
+runtime scope remains semantic owner and retains lifecycle and final-release
+authority. A neutral boundary supplies already-composed, already-identity-bound
+and lifecycle-eligible restricted execution access without coupling Router to
+the Application object or its Container/manager internals.
+
+Borrow lifetime is one synchronous acquisition/execution operation. Router
+drops its local access at completion and returns an eager execution value. No
+general disposal or explicit release API is required. Current direct
+construction is **REJECT AS TARGET**, `route() -> BaseProvider` is **MIGRATE**,
+and no target-path direct-construction fallback is permitted after acquisition
+failure. Registry remains a definition catalog and ProviderManager is not
+promoted to acquisition authority.
+
+No concrete acquisition class, protocol, module, method, exception hierarchy
+or compatibility adapter is selected.
 
 Explicitly deferred are Router rewrite and production wiring; canonical Router
 Health/Metrics; Application Metrics; selection, Failover, Load Balancing and
@@ -498,16 +527,25 @@ configuration within approved boundaries. Acquisition metadata must be
 non-secret; runtime identity is correlation metadata rather than authorization;
 and prompts, responses and request payloads must not be included.
 
-Current authorization is **GOVERNANCE INCORPORATION ONLY**.
+Current authorization is **ARCHITECTURE INCORPORATION ONLY**.
 
-- Architecture Design: **NOT STARTED / NOT AUTHORIZED**;
-- Test-Delta Design: **NOT AUTHORIZED**;
+- Test-Delta Design readiness: **READY AFTER REVIEWED AND COMMITTED
+  ARCHITECTURE CHECKPOINT**;
+- Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**;
 - implementation: **NOT AUTHORIZED**;
-- selected Router acquisition model: **NONE**.
+- selected concrete API: **NONE**.
 
-Next permissible action after the exact governance diff is reviewed and a
-stable governance checkpoint is committed: separate human authorization for
-repository audit and Architecture Design. No successor capability is approved.
+Router canonical Health/Metrics and Application Metrics remain deferred. If
+Router Health is approved later, it must observe the exact acquired runtime and
+bound identity, not a second transient object. Selection, Failover, Load
+Balancing, disposal/deregistration, restart/reconstruction, replacement/hot
+swap, concurrent or long-lived leases, lazy/streaming/async lifetime,
+Observability/telemetry, AIOps/Self-Healing, MCP/RAG/Agents, provider expansion
+and persistent/global identity remain deferred.
+
+Next permissible action after the exact architecture diff is reviewed and a
+stable architecture checkpoint is committed: separate human authorization for
+Test-Delta Design. No successor capability is approved.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.

@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.4
+document_version: 1.5
 updated: 2026-08-10
 status: Official architecture baseline
 ---
@@ -451,3 +451,260 @@ Diagnostics/AIOps or Self-Healing; vendor adapters; MCP; RAG; or Agents.
 
 Test-Delta Design, production implementation and test modification remain
 separately controlled and are not authorized by this architecture approval.
+
+## ROUTER RUNTIME ACQUISITION AND EXECUTION OWNERSHIP
+
+Architecture Design: **COMPLETE / HUMAN APPROVED**.
+
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+Selected architecture: **Option D1 — Neutral Runtime Acquisition Boundary
+with Operation-Scoped Borrowed Runtime Access**.
+
+Architecture decision: **D-017**.
+
+Architecture incorporation: **IN PROGRESS / NOT YET CHECKPOINTED**.
+
+Test-Delta Design remains **NOT STARTED / NOT AUTHORIZED**. Production and test
+implementation remain **NOT AUTHORIZED**. No concrete acquisition API is
+selected.
+
+### Current implementation fact
+
+The current Router path is:
+
+`ProviderRegistry implementation class`
+→ `ProviderRouter._create_provider()`
+→ direct `provider_class()` construction
+→ transient unmanaged provider.
+
+Each Router operation may construct new provider objects. These objects do not
+participate in the Application `ProviderRuntimeBinding`, `ProviderManager` or
+`ProviderLifecycleManager` graph, receive no bound runtime-instance identity,
+and are not initialized, started, stopped or shut down by an approved owning
+scope. Router Health passes no runtime identity, Router Metrics use name-only
+compatibility, and `route()` returns a raw provider reference whose ownership
+and lifetime are implicit.
+
+This behavior is a repository implementation fact. Direct Router construction
+is **REJECT AS TARGET** and may only be temporarily tolerated or migrated by a
+future separately authorized implementation transition. Target-path
+acquisition failure must not silently fall back to direct construction.
+
+### Approved target flow
+
+The approved semantic flow is:
+
+`owning runtime scope`
+→ approved provider construction and composition
+→ runtime identity binding
+→ lifecycle management
+→ neutral runtime acquisition boundary
+→ operation-scoped borrowed runtime access
+→ one synchronous Router execution
+→ eager execution result
+→ borrowed access ends
+→ owning scope retains lifecycle and final-release authority.
+
+This is a semantic architecture boundary, not approval of a concrete class,
+module, protocol, method signature, exception hierarchy or dependency-injection
+API. It is not a general lease manager, runtime registry, Router-owned pool,
+ownership transfer, disposal framework, Failover design, Load Balancer design
+or Metrics design.
+
+### Semantic ownership and Router role
+
+For the current Application path, the Application runtime scope remains the
+semantic owner. Generally, the runtime-composition scope that constructs,
+identity-binds, registers and lifecycle-manages a runtime remains its semantic
+owner.
+
+The neutral acquisition boundary is not an owner. Router remains an
+orchestrator and temporary execution consumer. Acquisition does not transfer
+semantic ownership, lifecycle authority, identity authority or final-release
+authority to Router or its caller.
+
+Router may request eligible access, receive safe correlation metadata, use the
+restricted execution surface and produce an execution result. Router must not
+construct target-path runtimes, generate or replace identity, perform lifecycle
+transitions, transfer ownership, perform final release or expose secret-bearing
+configuration.
+
+### Neutral acquisition boundary and borrow semantics
+
+The owning runtime scope delegates mechanical access through a neutral
+acquisition boundary so Router does not depend directly on Application or its
+composition internals. The semantic acquisition result contains at least the
+equivalent of:
+
+`(logical_provider_identity, runtime_instance_identity, execution_access)`
+
+plus evidence that lifecycle eligibility has been established. This notation
+does not define a public API. Execution access is restricted and cannot grant
+lifecycle or final-release authority.
+
+Borrow lifetime is one synchronous acquisition/execution operation. The
+runtime remains owned by its owning scope, cannot be transferred, and must not
+escape as the authoritative result. At operation completion Router drops its
+local borrowed access. No explicit release API, lease token, reference count or
+general disposal mechanism is required for this synchronous model.
+
+Sequential acquisition may return the same concrete runtime while its owning
+scope remains active and the runtime remains eligible. Its identity remains
+unchanged. Every newly constructed concrete runtime receives a distinct
+identity. Pooling, locking, concurrent acquisition and lazy, streaming or
+asynchronous results that retain runtime dependency remain deferred.
+
+### Acquisition and failure semantics
+
+Acquisition fails closed and returns no access when:
+
+- no eligible runtime is available;
+- the candidate runtime is terminal;
+- required initialization or start has not completed;
+- runtime identity is missing or blank;
+- logical/runtime identity correlation is inconsistent;
+- the owning runtime scope is inactive; or
+- the acquisition authority cannot safely attest eligibility.
+
+No direct-construction fallback is permitted. Errors crossing the boundary are
+sanitized. Exact exception classes, result types, messages and retry behavior
+remain implementation and Test-Delta matters.
+
+### Lifecycle and execution eligibility
+
+The owning runtime scope and its approved lifecycle authority remain
+responsible for initialization, start, stop and shutdown. Router receives only
+already-lifecycle-eligible access and must not perform lazy initialization or
+any lifecycle transition.
+
+Minimum acquisition eligibility is a valid owning-scope binding, a
+non-terminal runtime, completed required initialization and start, an active
+owning scope that permits use, and valid runtime identity.
+
+Lifecycle eligibility is distinct from canonical Health eligibility and from
+provider-selection policy. Canonical `HEALTHY` is not part of this acquisition
+boundary. Router canonical Health composition remains deferred. If approved
+later, Health must observe the exact acquired runtime with its bound identity,
+not a second transient instance.
+
+### Runtime identity boundary
+
+Router receives already-bound opaque runtime-instance identity as operational
+correlation metadata. Router does not generate identity, infer it from logical
+name or object address, replace it, recycle it or treat it as authorization.
+Missing, blank or mismatched identity rejects acquisition before access is
+returned.
+
+### Result and reference lifetime
+
+The target Router operation does not return a raw `BaseProvider` as its
+authoritative execution result. Borrowed runtime access remains internal to the
+synchronous operation. Router returns an eager execution value, which may
+outlive the call under its own result contract. The caller receives no provider
+ownership, lifecycle authority or final-release authority.
+
+Current `route() -> BaseProvider` is **MIGRATE / REJECT AS TARGET**. Temporary
+compatibility treatment may be evaluated by a future authorized Test-Delta
+Design, but no adapter or migration API is selected here. Lazy, streaming or
+asynchronous results require a future explicit lifetime contract.
+
+### Final release and disposal boundary
+
+Final-release authority remains with the owning runtime scope. Router does not
+dispose, deregister, clear runtime references or terminate runtime ownership.
+Ending a synchronous borrow means only dropping Router's operation-local
+reference.
+
+General disposal/deregistration is not a prerequisite for Option D1 because
+Router owns no runtime and creates no long-lived acquisition resource. General
+disposal, unregister ordering, restart, reconstruction, replacement, hot swap
+and versioning remain deferred.
+
+### Registry, manager and Application boundaries
+
+`ProviderRegistry` remains the provider implementation definition catalog. It
+may register, look up and enumerate implementation definitions. It does not
+instantiate target runtimes, own runtimes, bind identity, manage lifecycle or
+become runtime acquisition authority.
+
+`ProviderManager` remains a non-owning runtime reference/catalog holder and is
+not automatically promoted into Router acquisition authority.
+
+Application runtime scope is the initial implemented owner source. The neutral
+boundary may later be backed by Application composition, but Router must not
+depend directly on the Application object, Container internals,
+`ProviderManager` internals, `ProviderLifecycleManager` internals or
+secret-bearing runtime configuration. Another approved owning runtime scope
+may support the same acquisition semantics without changing Router.
+
+### Health, Metrics, Failover and Load Balancer boundaries
+
+Acquisition supplies only logical identity, runtime identity, restricted
+execution access and lifecycle eligibility for future canonical correlation.
+It does not authorize Router canonical Health, Health freshness/expiry or
+`DEGRADED`; Metrics recording/ranking/composition; telemetry export; or
+Observability.
+
+Failover and Load Balancer remain deferred and out of scope. They may later rely
+on stable identity, acquisition semantics and same-instance observation and
+execution, but this decision defines no retry/fallback order, recovery,
+threshold, ranking or provider-selection algorithm.
+
+### Security boundary
+
+Acquisition metadata contains no credentials. `ProviderSecret` and raw
+secret-bearing runtime configuration are not exposed to Router. Runtime
+identity is correlation metadata, not authorization. Acquisition access cannot
+be forged into ownership, execution access grants no lifecycle authority, and
+result handling must not expose provider internals. Prompts, responses and
+request payloads are not acquisition metadata. Boundary errors are sanitized.
+No security, authorization, lease or telemetry token is introduced.
+
+### Compatibility classification
+
+- ProviderRegistry class registration/lookup: **PRESERVE**;
+- ProviderFactory construction: **PRESERVE**;
+- Application ownership and binding: **PRESERVE**;
+- ProviderManager: **PRESERVE / NOT PROMOTED AUTOMATICALLY**;
+- ProviderLifecycleManager: **PRESERVE**;
+- canonical ProviderHealth and ProviderMetrics contracts: **PRESERVE**;
+- Router direct provider construction: **REJECT AS TARGET / DEPRECATE OR
+  MIGRATE LATER**;
+- `route() -> BaseProvider`: **MIGRATE**;
+- Router name-only Health/Metrics: **COMPATIBILITY BEHAVIOR / NOT CANONICAL
+  TARGET**;
+- existing Router tests: **MIGRATION IMPACT EXPECTED / TEST-DELTA NOT YET
+  DESIGNED**;
+- Application, Health/Metrics and lifecycle tests: **PRESERVE**;
+- Failover and Load Balancer: **OUT OF SCOPE**.
+
+### Future testable architecture invariants
+
+Future Test-Delta Design must be able to prove that Router never becomes owner;
+the target path does not directly construct providers; Registry remains a
+definition catalog; acquisition returns already-composed, identity-bound and
+lifecycle-eligible access; Router never generates identity or invokes lifecycle
+transitions; invalid identity or ineligible runtime fails closed; sequential
+borrows preserve instance identity; distinct runtimes do not share identity;
+no direct-construction fallback occurs; raw provider access does not escape the
+target operation; execution results grant no lifecycle authority; final release
+remains with the owner; synchronous borrowing requires no general disposal API;
+metadata excludes secrets; errors are sanitized; D-015 Application invariants
+remain unchanged; and Failover, Load Balancer and Metrics behavior is not
+expanded.
+
+These are architecture-level invariants only. Exact test files, fixtures,
+RED/GREEN sequence and Test-Delta Gate remain unauthorized.
+
+### Explicitly deferred and non-decisions
+
+No concrete acquisition API, compatibility adapter, exception type, retry
+behavior, selection policy, Router canonical Health/Metrics composition,
+Metrics recording, Failover, Load Balancer, disposal/deregistration API,
+restart/reconstruction, replacement/hot swap/versioning, concurrent acquisition,
+long-lived lease, lazy/streaming/async result contract, identity persistence or
+global semantics, Observability, AIOps, Self-Healing, MCP, RAG, Agents or vendor
+integration is selected or authorized.

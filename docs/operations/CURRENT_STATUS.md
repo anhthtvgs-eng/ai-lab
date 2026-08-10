@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.1
+document_version: 2.2
 updated: 2026-08-10
 status: Official operational status
 ---
@@ -215,12 +215,31 @@ Composition**.
 Previous capability status: **CLOSED / COMPLETE / SYNCHRONIZED** at
 `2c608cb269403121d02c45108024d13a13fdeca0`.
 
-Current authorization: **GOVERNANCE INCORPORATION ONLY**.
+Governance checkpoint:
+`91408e61b7b9b7322106b1bfbd4027ec0b225599`.
 
-- Architecture Design: **NOT STARTED / NOT YET AUTHORIZED**;
-- Test-Delta Design: **NOT AUTHORIZED**;
+Architecture Design: **COMPLETE / HUMAN APPROVED**.
+
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+Selected architecture: **Option D1 — Neutral Runtime Acquisition Boundary
+with Operation-Scoped Borrowed Runtime Access**.
+
+Architecture decision: **D-017**.
+
+Architecture incorporation: **IN PROGRESS / NOT YET CHECKPOINTED**.
+
+Architecture checkpoint: **NOT YET CREATED**.
+
+Current authorization: **ARCHITECTURE INCORPORATION ONLY**.
+
+- Test-Delta Design readiness: **READY AFTER REVIEWED AND COMMITTED
+  ARCHITECTURE CHECKPOINT**;
+- Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**;
 - implementation: **NOT AUTHORIZED**;
-- selected Router acquisition model: **NONE**.
+- selected concrete acquisition API: **NONE**.
 
 The approved capability will define Router runtime acquisition versus
 construction, semantic ownership, lifecycle authority, runtime identity
@@ -228,11 +247,19 @@ availability, initialization/start eligibility, route/execution result
 borrowing and lifetime, final-release authority, unavailable-runtime failure
 behavior and non-secret acquisition boundaries.
 
-Router remains an orchestrator. Current direct provider construction is a
-repository implementation fact and is not approved target architecture.
-Borrowing an Application-managed runtime, acquiring a separately managed
-runtime scope and any other architecture option remain unselected pending a
-separately authorized Architecture Design.
+Router remains an orchestrator. Under Option D1, the owning runtime scope
+retains semantic ownership, lifecycle and final-release authority. A neutral
+boundary supplies already-composed, identity-bound and lifecycle-eligible
+restricted access for one synchronous execution. Router borrows access only
+for that operation, performs no lifecycle transition and returns an eager
+execution value rather than a raw provider as the target contract.
+
+Current direct provider construction is **REJECT AS TARGET** and
+`route() -> BaseProvider` is **MIGRATE**. Compatibility treatment is not yet
+designed, and acquisition failure has no target-path direct-construction
+fallback. Registry remains a definition catalog; ProviderManager remains
+non-owning and is not automatically acquisition authority. No concrete API is
+selected.
 
 Application/Router production wiring, Router canonical Health/Metrics,
 Application Metrics, selection, Failover, Load Balancing, retry redesign,
@@ -244,6 +271,13 @@ Acquisition metadata must remain non-secret; runtime identity is correlation
 metadata, not authorization; and secret-bearing configuration, prompts,
 responses and request payloads must not be exposed for acquisition.
 
-Next permissible phase after a stable reviewed governance checkpoint: separate
-human authorization for repository audit and Architecture Design under the
-Project Quality Gates.
+General disposal is not required for the synchronous borrow and remains
+deferred with restart/reconstruction. Router canonical Health/Metrics,
+Application Metrics, selection, Failover, Load Balancing, retry redesign,
+replacement/hot swap, Observability/telemetry, AIOps/Self-Healing,
+MCP/RAG/Agents, provider expansion and persistent/global identity semantics
+remain deferred and unapproved.
+
+Next permissible action after a stable reviewed architecture checkpoint:
+separate human authorization for Test-Delta Design. Test-Delta and
+implementation are not authorized by this incorporation.
