@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.9
+document_version: 2.0
 updated: 2026-08-10
 status: Official operational status
 ---
@@ -9,23 +9,33 @@ status: Official operational status
 
 ## CURRENT VERIFIED CHECKPOINT
 - Branch: `main`
-- Governance checkpoint: `20c6b01`
-- Governance commit: `docs(governance): approve provider health metrics architecture`
-- Audit-incorporation checkpoint: `27cd712`
-- Audit-incorporation commit: `docs(governance): record provider health metrics audit`
-- Architecture checkpoint: `294d8a5`
-- D-014 identity clarification checkpoint: `52475ea`
-- Technical implementation checkpoint: `bf97438969c331a5eb359e87f671bfa8f80b05f8`
-- Technical commit: `feat(providers): define runtime health metrics contracts`
-- Direct Health/Metrics tests: **19 passed**
-- Previous full-regression baseline: **68 passed**
-- Full regression: **87 passed**
-- Regression delta: **+19 tests, 0 regressions**
+- Governance checkpoint: `db0a614487ce126bd49b5b978be0a2002f44a1b3`
+- Architecture checkpoint: `3cfab4977feff263da4c7fe66d507324d9e1343d`
+- Architecture-status checkpoint: `855182a7d20114964700d2ec82cb6035a51bbbca`
+- Architecture-clarification checkpoint:
+  `b632c09bac2c91ce52082591539fea2ed3eb3d8d`
+- Technical implementation checkpoint:
+  `feb89bbcdcf47370f0063f1e72a6820d3e92716e`
+- Technical commit: `feat(application): bind runtime identity to canonical health`
+- Target-contract tests: **29 passed**
+- Relevant compatibility regression: **52 passed**
+- Full regression: **102 passed**
+- Failures/skips/xfails/errors: **0 / 0 / 0 / 0**
+- Regression delta: **+15 tests, 0 regressions**
+- Architecture Design: **COMPLETE**
 - Architecture Gate: **PASS**
+- Architecture clarification: **COMPLETE**
+- Architecture Clarification Gate: **PASS**
 - Test-Delta Design Gate: **PASS**
+- Implementation: **COMPLETE**
+- Post-Implementation Architecture Gate: **PASS**
 - Implementation Review: **PASS**
 - Approved contract satisfaction: **PASS**
-- `git diff --check`: **PASS**
+- py_compile: **PASS**
+- Ruff lint and format: **PASS**
+- Black: **PASS**
+- isort: **PASS**
+- `git diff HEAD^ HEAD --check`: **PASS**
 - Worktree/index at technical checkpoint: **CLEAN**
 - Local `main` at pre-write verification: ahead of `origin/main` by 5, behind by 0
 - Pre-commit quality hooks: **PASS**
@@ -123,63 +133,76 @@ swap/versioning or Observability/AIOps/Self-Healing decision was introduced.
 
 No further implementation is authorized by this closure update.
 
-## NEXT APPROVED CAPABILITY
+## CLOSED — APPLICATION RUNTIME IDENTITY BINDING & CANONICAL HEALTH COMPOSITION
 
 **Application Runtime Identity Binding & Canonical Health Composition**.
 
-Governance status: **APPROVED FOR ROADMAP INCORPORATION**.
-
-Current capability governance checkpoint:
-`db0a614487ce126bd49b5b978be0a2002f44a1b3`.
-
-Stable architecture checkpoint:
-`3cfab4977feff263da4c7fe66d507324d9e1343d`
-`docs(architecture): define application identity health composition`.
-
-The approved objective is to bind one immutable opaque runtime-instance
-identity to each Application-owned provider instance before composition
-exposure, then use that same identified instance for canonical Health
-observation and the Application readiness decision.
+Capability status: **CLOSED / COMPLETE**.
 
 No Milestone/OI identifier is assigned. This capability is not OI-002.
 
-Architecture status:
+Checkpoint chain:
 
-- Architecture Design: **APPROVED / COMPLETE**;
-- Architecture Design Review: **PASS**;
+- governance: `db0a614487ce126bd49b5b978be0a2002f44a1b3`;
+- architecture: `3cfab4977feff263da4c7fe66d507324d9e1343d`;
+- architecture status synchronization:
+  `855182a7d20114964700d2ec82cb6035a51bbbca`;
+- architecture clarification: `b632c09bac2c91ce52082591539fea2ed3eb3d8d`;
+- technical: `feb89bbcdcf47370f0063f1e72a6820d3e92716e`.
+
+Closure status:
+
+- Architecture Design: **COMPLETE**;
 - Architecture Gate: **PASS**;
-- Architecture incorporation: **COMPLETE**;
-- D-015: **COMMITTED / AUTHORITATIVE**;
-- D-015 pre-exposure duplicate-identity clarification: **APPROVED**;
-- clarification incorporation: **IN PROGRESS**;
-- duplicate-identity Test-Delta blocker: **RESOLVED AT ARCHITECTURE LEVEL**;
-- selected composition: immutable external `ProviderRuntimeBinding`;
-- Application runtime scope remains semantic owner and identity authority;
-- UUID4 through the opaque `str` carrier is approved only as the default
-  mechanical generator for the current Application path;
-- canonical `ProviderHealth` is the authoritative Application readiness input;
-- at least one binding is required and every observation must be `HEALTHY`;
-- `UNHEALTHY`, `UNKNOWN`, empty composition and missing/invalid identity fail
-  closed.
+- D-015: **COMMITTED / AUTHORITATIVE / CLARIFIED**;
+- Architecture clarification: **COMPLETE**;
+- Architecture Clarification Gate: **PASS**;
+- Test-Delta Design Gate: **PASS**;
+- implementation: **COMPLETE**;
+- Post-Implementation Architecture Gate: **PASS**;
+- Implementation Review: **PASS**;
+- approved contract satisfaction: **PASS**.
 
-UUID4 is not the platform semantic identity type and creates no authorization,
-persistence, global/cross-process, reconstructed-scope or Router-side identity
-contract. Consumers must remain independent of UUID semantics.
+Implemented contract:
 
-Test-Delta Design readiness: **READY FOR GATE REEVALUATION AFTER A STABLE
-CLARIFICATION CHECKPOINT**.
+- the Application runtime scope remains semantic provider owner and
+  identity-binding authority;
+- immutable `ProviderRuntimeBinding` values associate the exact provider
+  reference with an opaque runtime-instance identity;
+- UUID4 through the opaque `str` carrier is only the default mechanical
+  identity generator for the current Application path;
+- complete candidate-set validation rejects invalid or duplicate identities
+  before manager registration, Container exposure or Health composition;
+- the same provider object is used throughout binding, Container, manager,
+  lifecycle and canonical Health composition;
+- canonical `ProviderHealth` is authoritative for readiness, with non-healthy,
+  empty and identity-mismatched compositions rejected fail-closed.
 
-Test-Delta Design: **COMPLETE (DESIGN-ONLY)**.
+Technical evidence:
 
-Previous Test-Delta Design Review: **PASS**.
+- target-contract tests: **29 passed**;
+- relevant compatibility regression: **52 passed**;
+- full regression: **102 passed**;
+- failures/skips/xfails/errors: **0 / 0 / 0 / 0**;
+- regression delta: **+15 tests, 0 regressions**;
+- py_compile, Ruff lint/format, Black and isort: **PASS**;
+- technical commit diff check: **PASS**;
+- worktree/index at technical checkpoint: **CLEAN**.
 
-Previous Test-Delta Design Gate: **FAIL** on the duplicate-identity
-pre-exposure validation boundary. The clarification resolves that architecture
-blocker, but the Test-Delta Design Gate is **NOT REEVALUATED**.
+Application Metrics composition, Router acquisition/execution and canonical
+composition, Router-side identity binding, Failover, Load Balancer and provider
+selection, restart/reconstruction, disposal/deregistration, replacement/hot
+swap/versioning, identity persistence/global semantics, Health freshness,
+liveness/history, Observability/AIOps/Self-Healing, MCP/RAG/Agents and vendor
+expansion remain deferred and unapproved.
 
-Implementation: **NOT AUTHORIZED**.
+Remote synchronization: **NOT YET PERFORMED / NOT SYNCHRONIZED**.
 
-Router, Metrics composition, restart/reconstruction, disposal/deregistration,
-identity persistence, Health freshness/liveness/history and
-Observability/AIOps/Self-Healing remain deferred. Remote synchronization is not
-authorized.
+No further implementation is authorized by this closure update.
+
+## NEXT APPROVED CAPABILITY
+
+**KHÔNG ĐỦ DỮ LIỆU**.
+
+No successor capability, Router/Failover work or OI-002 scope is approved by
+this closure update.

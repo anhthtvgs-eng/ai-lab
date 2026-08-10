@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.6
+document_version: 1.7
 updated: 2026-08-10
 status: Official roadmap record
 ---
@@ -27,12 +27,12 @@ Boundary:
 
 ## CURRENT POSITION
 
-Capability vừa đóng: **Provider Runtime Health & Metrics Architecture
-Definition**.
+Capability vừa đóng: **Application Runtime Identity Binding & Canonical Health
+Composition**.
 
 Technical checkpoint:
-`bf97438969c331a5eb359e87f671bfa8f80b05f8 feat(providers): define runtime
-health metrics contracts`.
+`feb89bbcdcf47370f0063f1e72a6820d3e92716e feat(application): bind runtime
+identity to canonical health`.
 
 This capability has no Milestone/OI identifier and is not OI-002.
 
@@ -201,58 +201,76 @@ Observability/AIOps/Self-Healing decision was introduced.
 
 Remote synchronization: **NOT YET PERFORMED / NOT SYNCHRONIZED**.
 
-## NEXT APPROVED CAPABILITY
+## CLOSED — APPLICATION RUNTIME IDENTITY BINDING & CANONICAL HEALTH COMPOSITION
 
 **Application Runtime Identity Binding & Canonical Health Composition**.
 
-Governance status: **APPROVED FOR ROADMAP INCORPORATION**.
+Status: **CLOSED / COMPLETE**.
 
 This capability has no Milestone/OI identifier and is not OI-002.
 
-Approved objective:
+Checkpoint chain:
 
-Bind one immutable opaque runtime-instance identity to each Application-owned
-provider instance before composition exposure, then use that same identified
-instance for canonical Health observation and the Application readiness
-decision.
+- governance: `db0a614487ce126bd49b5b978be0a2002f44a1b3`;
+- architecture: `3cfab4977feff263da4c7fe66d507324d9e1343d`;
+- architecture status synchronization:
+  `855182a7d20114964700d2ec82cb6035a51bbbca`;
+- architecture clarification: `b632c09bac2c91ce52082591539fea2ed3eb3d8d`;
+- technical: `feb89bbcdcf47370f0063f1e72a6820d3e92716e`.
 
-Approved scope is limited to:
+Closure evidence:
 
-- production identity binding within one Application runtime scope;
-- binding after Factory construction and before runtime reference registration,
-  composition exposure or canonical Health observation;
-- propagation of the bound identity into canonical `ProviderHealth`;
-- canonical Application Health composition and readiness evaluation;
-- explicit Boolean compatibility where required;
-- deterministic contract and integration evidence for the same constructed,
-  identity-bound, Application-owned provider instance.
+- Architecture Gate: **PASS**;
+- Architecture Clarification Gate: **PASS**;
+- Test-Delta Design Gate: **PASS**;
+- Post-Implementation Architecture Gate: **PASS**;
+- Implementation Review: **PASS**;
+- targeted tests: **29 passed**;
+- relevant compatibility regression: **52 passed**;
+- full regression: **102 passed**;
+- regression delta: **+15 tests, 0 regressions**;
+- worktree/index at technical checkpoint: **CLEAN**.
 
-Explicitly excluded and deferred:
+Completed contract:
 
-- Application Metrics composition;
-- Router acquisition/execution, Router composition, Failover and Load Balancer;
+- the Application runtime scope remains semantic owner and identity-binding
+  authority for its provider instance;
+- the immutable external `ProviderRuntimeBinding` carries the exact provider
+  reference and its opaque runtime-instance identity;
+- UUID4 through the opaque `str` carrier is only the default mechanical
+  generator for the current Application path;
+- complete candidate-set identity validation occurs before manager
+  registration, Container exposure or canonical Health composition;
+- the same provider object is retained across the binding, Container,
+  `ProviderManager`, `ProviderLifecycleManager` and canonical Health path;
+- canonical `ProviderHealth` is authoritative for Application readiness, and
+  readiness fails closed for non-`HEALTHY`, empty or identity-mismatched
+  composition.
+
+The completed capability introduced no public multi-provider configuration or
+long-lived identity registry/manager.
+
+The following remain explicitly deferred and unapproved:
+
+- Application Metrics composition and identity integration;
+- Router acquisition/execution and canonical composition;
 - Router-side identity binding;
+- Failover, Load Balancer and provider-selection policy;
 - restart, runtime-scope reconstruction and restartable-instance semantics;
-- disposal, reference clearing, deregistration, replacement, hot swap and
-  versioning;
-- identity persistence, serialization, cross-process or global uniqueness;
+- disposal, reference clearing and deregistration;
+- replacement, hot swap and versioning;
+- identity persistence, serialization, cross-process or global semantics;
 - Health freshness, liveness, history, expiry and `DEGRADED` semantics;
 - telemetry export, Observability, AIOps and Self-Healing;
 - vendor integration, MCP, RAG and Agents.
 
-This incorporation authorizes no Architecture Design, Test-Delta Design,
-implementation, staging beyond the governance update or remote synchronization.
-Those actions remain separately controlled. No OI/milestone identifier is
-assigned.
+Remote synchronization: **NOT YET PERFORMED / NOT SYNCHRONIZED**.
 
-Subsequent human governance approval authorized and approved the Architecture
-Design for this capability. Architecture Design Review and Architecture Gate
-are **PASS**. The approved clarification keeps opaque immutable identity as the
-semantic contract while allowing UUID4 through the opaque string carrier only
-as the default mechanical generator for the current Application path. This
-does not establish UUID as a platform-wide identity type or create persistence,
-global/cross-process, reconstructed-scope or Router-side identity semantics.
+No further implementation is authorized by this closure update.
 
-Test-Delta Design, implementation, test modification, staging, commit, push
-and remote synchronization remain separately controlled and are not authorized
-by the Architecture approval.
+## NEXT APPROVED CAPABILITY
+
+**KHÔNG ĐỦ DỮ LIỆU**.
+
+No successor capability, Router/Failover work or OI-002 scope is approved by
+this closure update.

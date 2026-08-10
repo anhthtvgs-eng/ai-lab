@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.9
+document_version: 2.0
 updated: 2026-08-10
 status: Official inheritance record
 ---
@@ -18,35 +18,47 @@ Git → stable checkpoint/history.
 Architecture Baseline/ADR → boundaries/direction.
 
 ## LAST TECHNICAL CHECKPOINT
-`bf97438969c331a5eb359e87f671bfa8f80b05f8 feat(providers): define runtime
-health metrics contracts`
+`feb89bbcdcf47370f0063f1e72a6820d3e92716e feat(application): bind runtime
+identity to canonical health`
 
-Direct Health/Metrics tests: 19 passed.
-Previous full-regression baseline: 68 passed.
-Full regression: 87 passed.
-Regression delta: +19 tests, 0 regressions.
+Target-contract tests: 29 passed.
+Relevant compatibility regression: 52 passed.
+Full regression: 102 passed.
+Failures/skips/xfails/errors: 0 / 0 / 0 / 0.
+Regression delta: +15 tests, 0 regressions.
 Pre-commit hooks: PASS.
 Architecture Gate: PASS.
+Architecture Clarification Gate: PASS.
 Test-Delta Design Gate: PASS.
+Post-Implementation Architecture Gate: PASS.
 Implementation Review: PASS.
 Approved contract satisfaction: PASS.
 Worktree/index at technical checkpoint: CLEAN.
 
 ## GOVERNANCE CHECKPOINT
 
-`20c6b01 docs(governance): approve provider health metrics architecture`
-
-Audit-incorporation checkpoint:
-
-`27cd712 docs(governance): record provider health metrics audit`
+`db0a614487ce126bd49b5b978be0a2002f44a1b3 docs(governance): approve
+application identity health composition`
 
 Architecture checkpoint:
 
-`294d8a5 docs(architecture): define provider health metrics contracts`
+`3cfab4977feff263da4c7fe66d507324d9e1343d docs(architecture): define
+application identity health composition`
 
-D-014 identity clarification checkpoint:
+Architecture status checkpoint:
 
-`52475ea docs(architecture): clarify provider runtime identity contract`
+`855182a7d20114964700d2ec82cb6035a51bbbca docs(governance): synchronize
+architecture checkpoint status`
+
+Architecture clarification checkpoint:
+
+`b632c09bac2c91ce52082591539fea2ed3eb3d8d docs(architecture): clarify
+pre-exposure identity validation`
+
+Technical checkpoint:
+
+`feb89bbcdcf47370f0063f1e72a6820d3e92716e feat(application): bind runtime
+identity to canonical health`
 
 At verification time:
 
@@ -124,7 +136,7 @@ Ownership with Router Deferral**:
 The official Roadmap does not currently define the exact name or scope of
 OI-002: **KHÔNG ĐỦ DỮ LIỆU**. Do not infer it from historical discussion.
 
-## LAST COMPLETED / CLOSED CAPABILITY
+## CLOSED — PROVIDER RUNTIME HEALTH & METRICS ARCHITECTURE DEFINITION
 
 **Provider Runtime Health & Metrics Architecture Definition**.
 
@@ -287,11 +299,11 @@ the reevaluated Test-Delta Design Gate are **PASS**. Implementation Review is
 
 No Router integration, capability routing, vendor adapters, Load Balancer/Failover redesign, MCP, RAG, Agents, Observability or AIOps.
 
-## NEXT APPROVED CAPABILITY
+## LAST COMPLETED / CLOSED CAPABILITY
 
 **Application Runtime Identity Binding & Canonical Health Composition**.
 
-Governance status: **APPROVED FOR ROADMAP INCORPORATION**.
+Status: **CLOSED / COMPLETE**.
 
 Current capability governance checkpoint:
 `db0a614487ce126bd49b5b978be0a2002f44a1b3`.
@@ -300,7 +312,17 @@ Stable architecture checkpoint:
 `3cfab4977feff263da4c7fe66d507324d9e1343d`
 `docs(architecture): define application identity health composition`.
 
-Approved objective:
+Architecture status checkpoint:
+`855182a7d20114964700d2ec82cb6035a51bbbca`.
+
+Architecture clarification checkpoint:
+`b632c09bac2c91ce52082591539fea2ed3eb3d8d`.
+
+Technical checkpoint:
+`feb89bbcdcf47370f0063f1e72a6820d3e92716e`
+`feat(application): bind runtime identity to canonical health`.
+
+Completed objective:
 
 Bind one immutable opaque runtime-instance identity to each Application-owned
 provider instance before composition exposure, then use that same identified
@@ -314,14 +336,16 @@ Application-owned provider instance across the existing non-owning reference
 holders; and retain explicit Boolean compatibility where required.
 
 No Milestone/OI identifier is assigned, and this capability is not OI-002.
-Application Metrics composition, Router acquisition/composition, Failover,
-Load Balancer, restart/reconstruction, disposal/deregistration, replacement,
-identity persistence/global uniqueness, Health freshness/liveness/history,
-telemetry, Observability, AIOps and Self-Healing remain deferred.
+Application Metrics composition; Router acquisition/execution and canonical
+composition; Router-side identity binding; Failover; Load Balancer and
+provider-selection policy; disposal/deregistration; restart/reconstruction;
+replacement, hot swap and versioning; identity persistence/global semantics;
+Health freshness/liveness/history; telemetry; Observability/AIOps/Self-Healing;
+MCP/RAG/Agents; and vendor expansion remain deferred and unapproved.
 
-## APPROVED ARCHITECTURE DESIGN
+## IMPLEMENTED ARCHITECTURE AND CLOSURE
 
-Architecture Design: **APPROVED / COMPLETE**.
+Architecture Design: **COMPLETE**.
 
 Architecture Design Review: **PASS**.
 
@@ -329,11 +353,11 @@ Architecture Gate: **PASS**.
 
 Architecture incorporation: **COMPLETE**.
 
-D-015: **COMMITTED / AUTHORITATIVE**.
+D-015: **COMMITTED / AUTHORITATIVE / CLARIFIED**.
 
 ### D-015 pre-exposure duplicate-identity validation clarification
 
-Clarification status: **APPROVED / INCORPORATION IN PROGRESS**.
+Clarification status: **COMPLETE / INCORPORATED**.
 
 Application composition constructs the complete local candidate
 `ProviderRuntimeBinding` set and validates every identity as non-empty and
@@ -364,12 +388,11 @@ Architecture Clarification Review: **PASS**.
 
 Architecture Clarification Gate: **PASS**.
 
-Duplicate-identity Test-Delta blocker: **RESOLVED AT ARCHITECTURE LEVEL**.
+Duplicate-identity Test-Delta blocker: **RESOLVED**.
 
-Previous Test-Delta Design Review: **PASS**.
+Test-Delta Design Review: **PASS**.
 
-Previous Test-Delta Design Gate: **FAIL**. The Gate is **NOT REEVALUATED** by
-this incorporation.
+Test-Delta Design Gate: **PASS**.
 
 The selected target is an immutable external `ProviderRuntimeBinding` created
 after Factory construction and before Application-path registration, exposure
@@ -401,21 +424,44 @@ compatibility behavior. Probe failures remain sanitized and normalized to
 Identity/Health data must exclude credentials, secret-bearing configuration,
 prompts, responses and sensitive payloads.
 
-Application Metrics composition, Router acquisition/composition and
-Router-side binding, Failover, Load Balancer, restart/reconstruction,
-disposal/deregistration, replacement, identity persistence, Health
-freshness/liveness/history, telemetry, Observability, AIOps and Self-Healing
-remain deferred.
+Application Metrics composition; Router acquisition/execution and canonical
+composition; Router-side identity binding; Failover; Load Balancer and
+provider-selection policy; disposal/deregistration; restart/reconstruction;
+replacement, hot swap and versioning; identity persistence/global semantics;
+Health freshness/liveness/history; telemetry; Observability/AIOps/Self-Healing;
+MCP/RAG/Agents; and vendor expansion remain deferred and unapproved.
 
-Test-Delta Design readiness: **READY FOR GATE REEVALUATION AFTER A STABLE
-CLARIFICATION CHECKPOINT**.
+Test-Delta Design: **COMPLETE**.
 
-Test-Delta Design: **COMPLETE (DESIGN-ONLY)**.
+Production implementation: **COMPLETE**.
 
-Production implementation and test modification are **NOT AUTHORIZED**. Push
-and remote synchronization remain separately controlled. The next permissible
-action after a stable clarification checkpoint is a separately authorized
-Test-Delta Design Gate reevaluation against the clarified D-015 architecture.
+Post-Implementation Architecture Gate: **PASS**.
+
+Implementation Review: **PASS**.
+
+Technical evidence:
+
+- target-contract tests: **29 passed**;
+- relevant compatibility regression: **52 passed**;
+- full regression: **102 passed**;
+- failures/skips/xfails/errors: **0 / 0 / 0 / 0**;
+- regression delta: **+15 tests, 0 regressions**;
+- py_compile, Ruff lint/format, Black and isort: **PASS**;
+- technical commit diff check: **PASS**;
+- worktree/index at technical checkpoint: **CLEAN**.
+
+Remote synchronization: **NOT YET PERFORMED / NOT SYNCHRONIZED**.
+
+No further implementation is authorized by this closure update.
+
+## NEXT APPROVED CAPABILITY
+
+**KHÔNG ĐỦ DỮ LIỆU**.
+
+No successor capability, Router/Failover work or OI-002 scope is approved by
+this closure update. The next permissible action after local closure is a
+separate human decision on the governance closure checkpoint and remote
+synchronization.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.
