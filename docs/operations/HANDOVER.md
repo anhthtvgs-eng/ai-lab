@@ -293,6 +293,11 @@ No Router integration, capability routing, vendor adapters, Load Balancer/Failov
 
 Governance status: **APPROVED FOR ROADMAP INCORPORATION**.
 
+Current capability governance checkpoint:
+`db0a614487ce126bd49b5b978be0a2002f44a1b3`.
+
+Stable architecture checkpoint: **NOT YET CREATED**.
+
 Approved objective:
 
 Bind one immutable opaque runtime-instance identity to each Application-owned
@@ -312,10 +317,54 @@ Load Balancer, restart/reconstruction, disposal/deregistration, replacement,
 identity persistence/global uniqueness, Health freshness/liveness/history,
 telemetry, Observability, AIOps and Self-Healing remain deferred.
 
-This Roadmap incorporation does not authorize Architecture Design, Test-Delta
-Design, implementation, staging beyond the authorized governance update or
-remote synchronization. The next permissible technical action requires
-separate human authorization.
+## APPROVED ARCHITECTURE DESIGN
+
+Architecture Design: **APPROVED / COMPLETE**.
+
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+The selected target is an immutable external `ProviderRuntimeBinding` created
+after Factory construction and before Application-path registration, exposure
+or canonical Health observation. It associates one concrete provider reference
+with its opaque immutable runtime-instance identity. Application runtime scope
+remains semantic owner and identity-binding authority; composition performs
+mechanical binding; Factory and non-owning reference holders gain no identity
+or lifetime authority.
+
+The same provider object referenced by the binding is registered with the
+Container, `ProviderManager` and `ProviderLifecycleManager` and is observed by
+`ProviderHealthMonitor` using its already-bound identity.
+
+The semantic and public contract remains opaque `str`. UUID4 rendered through
+that carrier is approved only as the default mechanical generation mechanism
+for the current Application-path implementation. It is not a platform-wide
+identity type or authorization identifier and creates no persistence,
+global/cross-process, reconstructed-scope or Router-side identity contract.
+Consumers must not depend on UUID-specific semantics. Deterministic identity
+factory injection remains permitted for tests.
+
+Application readiness is authoritative from canonical `ProviderHealth`: at
+least one binding must exist and every current observation must be `HEALTHY`.
+`UNHEALTHY`, `UNKNOWN`, empty composition and missing/invalid identity fail
+closed. Boolean Health and provider `health_check()` remain subordinate
+compatibility behavior. Probe failures remain sanitized and normalized to
+`UNKNOWN`.
+
+Identity/Health data must exclude credentials, secret-bearing configuration,
+prompts, responses and sensitive payloads.
+
+Application Metrics composition, Router acquisition/composition and
+Router-side binding, Failover, Load Balancer, restart/reconstruction,
+disposal/deregistration, replacement, identity persistence, Health
+freshness/liveness/history, telemetry, Observability, AIOps and Self-Healing
+remain deferred.
+
+Test-Delta Design, production implementation and test modification are **NOT
+AUTHORIZED**. No staging, commit, push or remote synchronization is authorized
+by this incorporation step. The next permissible action is human review of the
+exact documentation diff.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.

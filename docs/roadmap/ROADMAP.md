@@ -244,3 +244,15 @@ This incorporation authorizes no Architecture Design, Test-Delta Design,
 implementation, staging beyond the governance update or remote synchronization.
 Those actions remain separately controlled. No OI/milestone identifier is
 assigned.
+
+Subsequent human governance approval authorized and approved the Architecture
+Design for this capability. Architecture Design Review and Architecture Gate
+are **PASS**. The approved clarification keeps opaque immutable identity as the
+semantic contract while allowing UUID4 through the opaque string carrier only
+as the default mechanical generator for the current Application path. This
+does not establish UUID as a platform-wide identity type or create persistence,
+global/cross-process, reconstructed-scope or Router-side identity semantics.
+
+Test-Delta Design, implementation, test modification, staging, commit, push
+and remote synchronization remain separately controlled and are not authorized
+by the Architecture approval.

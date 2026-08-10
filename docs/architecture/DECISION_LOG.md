@@ -64,6 +64,31 @@ status: Official governance record
   permitted for contract testing. No concrete identity encoding, generator,
   API, exception type, persistence, restart or Router-side binding mechanism
   is approved by this clarification.
+- D-015: **Application Runtime Identity Binding & Canonical Health
+  Composition** adopts an immutable external `ProviderRuntimeBinding` created
+  by Application composition after Factory construction and before runtime
+  registration, exposure or canonical Health observation. The Application
+  runtime scope remains semantic owner and identity-binding authority;
+  composition performs mechanical binding; Factory remains construction-only;
+  reference holders remain non-owning; and `ProviderHealthMonitor` consumes
+  the already-bound provider and identity without generating or discovering
+  identity. The same provider object is referenced by the binding, Container,
+  `ProviderManager` and `ProviderLifecycleManager`. Application readiness is
+  authoritative from canonical `ProviderHealth`: at least one binding must
+  exist and every observation must be `HEALTHY`; `UNHEALTHY`, `UNKNOWN`, empty
+  composition and missing/invalid identity fail closed. Boolean Health remains
+  compatibility behavior. The semantic identity contract remains an opaque
+  immutable string. UUID4 rendered through that opaque carrier is approved
+  only as the default mechanical generator for the current Application-path
+  implementation; consumers must not depend on UUID semantics, and this
+  creates no platform-wide type, authorization, persistence, global,
+  cross-process, reconstructed-scope or Router-side identity contract.
+  Identity and Health remain non-secret, sanitized correlation data. Metrics,
+  Router/Failover, restart, disposal/deregistration, replacement, Health
+  freshness/liveness/history, telemetry, Observability/AIOps/Self-Healing and
+  other Roadmap-deferred matters remain outside scope. Architecture Design is
+  approved and its Gate is PASS; Test-Delta Design and implementation remain
+  separately controlled.
 
 ## PROPOSED / NOT APPROVED
 Any proposed roadmap expansion, future module list or new numbering without explicit approval remains non-authoritative.

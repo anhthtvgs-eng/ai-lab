@@ -292,3 +292,105 @@ Router/Failover integration or redesign, Load Balancer policy,
 capability-aware routing, provider-selection policy, vendor integration, MCP,
 RAG, Agents, controlled automation, production APIs and implementation remain
 outside this architecture-incorporation step.
+
+## APPLICATION RUNTIME IDENTITY BINDING AND CANONICAL HEALTH COMPOSITION
+
+Architecture status: **APPROVED**.
+
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+### Selected architecture
+
+The selected architecture is an immutable external Application-runtime binding
+created by composition after `ProviderFactory` construction and before any
+Application-path runtime registration, exposure or canonical Health
+observation.
+
+`ProviderRuntimeBinding` associates:
+
+- the concrete provider reference; and
+- its opaque runtime-instance identity.
+
+The binding is composition-owned and immutable. It is not a lifecycle manager,
+Registry, runtime metadata object, routing handle or disposal token. It does
+not transfer semantic ownership or identity authority away from the
+Application runtime scope.
+
+The exact provider object referenced by the binding is the object registered
+with the Container, `ProviderManager` and `ProviderLifecycleManager`.
+`ProviderFactory` remains construction-only. `ProviderLifecycleManager`
+remains lifecycle-delegation authority only.
+
+### Application-path identity generation clarification
+
+The authoritative semantic contract remains **opaque immutable
+runtime-instance identity**. The public and architectural carrier remains
+`str`; consumers must not depend on UUID-specific parsing, layout, version or
+other UUID semantics.
+
+For this capability's current Application-path implementation, UUID4 rendered
+through the opaque string carrier is approved as the default mechanical
+production generation mechanism. This approval is implementation-path
+specific and does not make UUID4 the platform-wide semantic identity type.
+
+UUID4 is not an authorization or security identifier. This selection creates
+no persistence, serialization, global-uniqueness, cross-process or
+reconstructed-runtime-scope contract. Router-side identity generation remains
+deferred. A future architecture may replace the mechanical generator while
+preserving the opaque identity semantic contract. Deterministic injected
+identity factories remain permitted for tests.
+
+Every concrete Application-path provider instance receives exactly one
+non-empty identity for its instance lifetime. Different concrete instances
+within the relevant Application runtime scope receive different identities.
+Identity is never transferred or recycled, and terminal shutdown does not
+mutate it.
+
+### Canonical Health and readiness composition
+
+`ProviderHealthMonitor` receives the provider from the binding and its
+already-bound runtime-instance identity. It does not generate, discover or own
+identity. The resulting `ProviderHealth` logical identity and runtime identity
+must match the bound provider and binding.
+
+Application readiness is based on canonical `ProviderHealth` observations,
+not `ProviderLifecycleManager.health_all()` as the authoritative source. The
+approved readiness policy is:
+
+- at least one composed provider binding exists; and
+- every current canonical observation is `HEALTHY`.
+
+`UNHEALTHY`, `UNKNOWN`, an empty binding collection, or a missing/invalid
+runtime identity rejects readiness. Missing identity is a composition-contract
+failure and must not silently fall back to canonical observation with
+`runtime_instance_identity=None`.
+
+Boolean Health compatibility and provider `health_check()` may remain, but
+they are subordinate compatibility contracts. Application remains the
+readiness-policy authority. Probe failures remain normalized to `UNKNOWN` with
+sanitized diagnostics, and no successful `APPLICATION_STARTED` state or event
+may be produced when readiness fails.
+
+### Security boundary
+
+Runtime identity is correlation metadata only. It conveys no ownership,
+authorization or trust. Identity and Health data must exclude credentials,
+secret-bearing configuration, prompts, responses and sensitive payloads.
+Production identity generation must not derive values from secrets or user
+content, and raw probe failure content must not enter canonical diagnostics.
+
+### Explicitly deferred
+
+This architecture does not authorize or decide Application Metrics
+composition; Router acquisition/execution or canonical composition;
+Router-side identity binding; Failover; Load Balancer/provider-selection
+policy; restart or runtime reconstruction; disposal or reference clearing;
+deregistration; replacement, hot swap or versioning; identity persistence or
+serialization; global/cross-process identity semantics; Health freshness,
+expiry, history, liveness or `DEGRADED`; telemetry export; Observability,
+Diagnostics/AIOps or Self-Healing; vendor adapters; MCP; RAG; or Agents.
+
+Test-Delta Design, production implementation and test modification remain
+separately controlled and are not authorized by this architecture approval.
