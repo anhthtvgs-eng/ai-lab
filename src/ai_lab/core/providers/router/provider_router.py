@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from ai_lab.core.providers.analyzer.provider_performance_analyzer import (
     ProviderPerformanceAnalyzer,
 )
@@ -17,6 +19,10 @@ from ai_lab.core.providers.load_balancer.provider_load_balancer import (
 )
 from ai_lab.core.providers.metrics.provider_metrics import ProviderMetrics
 from ai_lab.core.providers.registry.provider_registry import ProviderRegistry
+from ai_lab.core.providers.runtime.provider_runtime_access import (
+    ProviderRuntimeAccess,
+    ProviderRuntimeAcquirer,
+)
 from ai_lab.core.providers.telemetry.provider_metrics_collector import (
     ProviderMetricsCollector,
 )
@@ -32,6 +38,7 @@ class ProviderRouter:
         metrics: ProviderMetricsCollector,
         load_balancer: ProviderLoadBalancer,
         failover: ProviderFailoverManager,
+        acquire_runtime: ProviderRuntimeAcquirer,
     ) -> None:
         """Initialize the provider router."""
 
@@ -40,6 +47,7 @@ class ProviderRouter:
         self._metrics = metrics
         self._load_balancer = load_balancer
         self._failover = failover
+        self._acquire_runtime = acquire_runtime
 
     @property
     def registry(self) -> ProviderRegistry:
@@ -146,40 +154,25 @@ class ProviderRouter:
 
         return metrics
 
-    def route(self) -> BaseProvider:
-        """Select and return an available provider."""
+    def route(
+        self,
+        prompt: str,
+        **kwargs: Any,
+    ) -> Any:
+        """Execute synchronously through operation-scoped runtime access."""
 
-        providers = self._healthy_provider_instances()
+        try:
+            access = self._acquire_runtime()
+        except Exception:
+            raise RuntimeError("Provider runtime acquisition failed.") from None
 
-        if not providers:
-            raise RuntimeError(
-                "No healthy providers are available.",
-            )
+        if not isinstance(access, ProviderRuntimeAccess):
+            raise RuntimeError("Provider runtime acquisition failed.")
 
-        metrics = self._available_metrics(
-            providers,
-        )
-
-        if not metrics:
-            raise RuntimeError(
-                "No provider metrics are available for routing.",
-            )
-
-        selected_metrics = self._load_balancer.select(
-            metrics,
-        )
-
-        selected_provider = providers.get(
-            selected_metrics.provider_name,
-        )
-
-        if selected_provider is None:
-            raise RuntimeError(
-                "Load balancer selected an unknown provider: "
-                f"{selected_metrics.provider_name}",
-            )
-
-        return selected_provider
+        try:
+            return access.execute(prompt, **kwargs)
+        except Exception:
+            raise RuntimeError("Provider runtime execution failed.") from None
 
     def health(self) -> dict[str, bool]:
         """Return the current health state of registered providers."""

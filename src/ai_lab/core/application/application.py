@@ -14,6 +14,7 @@ from ai_lab.core.providers.health import (
     ProviderHealthMonitor,
     ProviderHealthOutcome,
 )
+from ai_lab.core.providers.router.provider_router import ProviderRouter
 from ai_lab.core.providers.runtime.provider_runtime_binding import (
     ProviderRuntimeBinding,
 )
@@ -43,6 +44,10 @@ class Application:
 
         self.health_monitor: ProviderHealthMonitor = self.container.resolve(
             "provider_health_monitor",
+        )
+
+        self.router: ProviderRouter = self.container.resolve(
+            "provider_router",
         )
 
         self.state = ApplicationState.CREATED

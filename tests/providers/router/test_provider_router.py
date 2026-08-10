@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from ai_lab.core.providers.analyzer.provider_performance_analyzer import (
@@ -20,6 +21,9 @@ from ai_lab.core.providers.load_balancer.provider_load_balancer import (
 from ai_lab.core.providers.metrics.provider_metrics import ProviderMetrics
 from ai_lab.core.providers.registry.provider_registry import ProviderRegistry
 from ai_lab.core.providers.router.provider_router import ProviderRouter
+from ai_lab.core.providers.runtime.provider_runtime_access import (
+    ProviderRuntimeAccess,
+)
 from ai_lab.core.providers.telemetry.provider_metrics_collector import (
     ProviderMetricsCollector,
 )
@@ -118,6 +122,8 @@ class UnhealthyClaudeProvider(TestProvider):
 
 def create_router(
     providers: list[type[BaseProvider]],
+    *,
+    acquire_runtime: Callable[[], ProviderRuntimeAccess] | None = None,
 ) -> ProviderRouter:
     """Create a router using the enterprise provider components."""
 
@@ -131,17 +137,27 @@ def create_router(
             provider_class,
         )
 
+    execution_provider = providers[0]()
+
+    acquire = acquire_runtime or (
+        lambda: ProviderRuntimeAccess(
+            runtime_instance_identity="router-test-runtime",
+            execute_operation=execution_provider.generate,
+        )
+    )
+
     return ProviderRouter(
         registry=registry,
         health_monitor=ProviderHealthMonitor(),
         metrics=ProviderMetricsCollector(),
         load_balancer=ProviderLoadBalancer(),
         failover=ProviderFailoverManager(),
+        acquire_runtime=acquire,
     )
 
 
-def test_router_returns_healthy_provider() -> None:
-    """Router should return a healthy provider."""
+def test_router_returns_eager_execution_result() -> None:
+    """Router should return only the synchronous execution result."""
 
     router = create_router(
         [
@@ -150,16 +166,13 @@ def test_router_returns_healthy_provider() -> None:
         ],
     )
 
-    selected = router.route()
+    result = router.route("bridge")
 
-    assert selected.provider_name in {
-        "OpenAI",
-        "Claude",
-    }
+    assert result == "OpenAI: bridge"
 
 
-def test_router_excludes_unhealthy_provider() -> None:
-    """Router should exclude an unhealthy provider."""
+def test_router_health_remains_compatibility_behavior() -> None:
+    """Legacy Boolean Health remains separate from target execution."""
 
     router = create_router(
         [
@@ -168,38 +181,31 @@ def test_router_excludes_unhealthy_provider() -> None:
         ],
     )
 
-    selected = router.route()
+    health = router.health()
 
-    assert selected.provider_name == "OpenAI"
+    assert health == {
+        "openai": True,
+        "claude": False,
+    }
 
 
-def test_router_raises_when_no_provider_is_healthy() -> None:
-    """Router should fail when no provider is healthy."""
+def test_router_raises_when_acquisition_fails() -> None:
+    """Router should fail closed when runtime acquisition fails."""
 
-    class UnhealthyOpenAIProvider(TestProvider):
-        """Unhealthy OpenAI test provider."""
-
-        def __init__(self) -> None:
-            super().__init__(
-                name="OpenAI",
-                healthy=False,
-            )
+    def fail_acquisition() -> ProviderRuntimeAccess:
+        raise RuntimeError("unavailable")
 
     router = create_router(
-        [
-            UnhealthyOpenAIProvider,
-            UnhealthyClaudeProvider,
-        ],
+        [OpenAIProvider],
+        acquire_runtime=fail_acquisition,
     )
 
     try:
-        router.route()
+        router.route("bridge")
     except RuntimeError as exc:
-        assert str(exc) == "No healthy providers are available."
+        assert str(exc) == "Provider runtime acquisition failed."
     else:
-        raise AssertionError(
-            "Router should raise RuntimeError when no provider is healthy",
-        )
+        raise AssertionError("Router should fail when acquisition fails")
 
 
 def test_router_uses_performance_metrics() -> None:
@@ -212,17 +218,12 @@ def test_router_uses_performance_metrics() -> None:
         ],
     )
 
-    selected = router.route()
-
-    assert selected.provider_name in {
-        "OpenAI",
-        "Claude",
-    }
+    router.performance()
 
     metrics = router.metrics.summary()
 
-    assert "OpenAI" in metrics
-    assert "Claude" in metrics
+    assert "openai" in metrics
+    assert "claude" in metrics
 
 
 def test_provider_performance_analyzer_ranks_metrics() -> None:

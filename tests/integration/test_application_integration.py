@@ -10,6 +10,7 @@ from ai_lab.core.providers.manager.provider_lifecycle_manager import (
     ProviderLifecycleManager,
 )
 from ai_lab.core.providers.mock_provider import MockProvider
+from ai_lab.core.providers.router.provider_router import ProviderRouter
 
 
 def test_application_uses_real_bootstrap_dependencies() -> None:
@@ -83,3 +84,36 @@ def test_application_real_lifecycle_integration() -> None:
 
     assert app.state == ApplicationState.STOPPED
     assert provider.state.value == "STOPPED"
+
+
+def test_application_owns_runtime_borrowed_by_router() -> None:
+    """Router borrows the bound runtime only while the owner keeps it eligible."""
+
+    app = Application()
+    binding = app.runtime_bindings[0]
+
+    assert isinstance(app.router, ProviderRouter)
+    assert app.container.resolve("provider_router") is app.router
+
+    try:
+        app.router.route("before-start")
+    except RuntimeError as exc:
+        assert str(exc) == "Provider runtime acquisition failed."
+    else:
+        raise AssertionError("Unstarted runtime must not be acquired")
+
+    app.start()
+
+    result = app.router.route("bridge")
+
+    assert result == "Mock Provider Response\nPrompt: bridge"
+    assert result is not binding.provider
+
+    app.stop()
+
+    try:
+        app.router.route("after-stop")
+    except RuntimeError as exc:
+        assert str(exc) == "Provider runtime acquisition failed."
+    else:
+        raise AssertionError("Terminal runtime must not be acquired")

@@ -149,6 +149,7 @@ class FakeContainer:
         self._lifecycle_manager = lifecycle_manager
         self._runtime_bindings = runtime_bindings
         self._health_monitor = health_monitor
+        self._router = object()
 
     def resolve(self, name: str) -> Any:
         """Resolve fake application dependencies."""
@@ -163,6 +164,9 @@ class FakeContainer:
 
         if name == "provider_health_monitor":
             return self._health_monitor
+
+        if name == "provider_router":
+            return self._router
 
         raise ValueError(f"Unknown dependency: {name}")
 

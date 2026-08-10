@@ -10,11 +10,22 @@ from ai_lab.core.events.event_dispatcher import EventDispatcher
 from ai_lab.core.events.event_registry import EventRegistry
 from ai_lab.core.events.logging_event_handler import LoggingEventHandler
 from ai_lab.core.providers.factory.provider_factory import ProviderFactory
+from ai_lab.core.providers.failover.provider_failover_manager import (
+    ProviderFailoverManager,
+)
 from ai_lab.core.providers.health import ProviderHealthMonitor
+from ai_lab.core.providers.load_balancer.provider_load_balancer import (
+    ProviderLoadBalancer,
+)
 from ai_lab.core.providers.manager.provider_lifecycle_manager import (
     ProviderLifecycleManager,
 )
 from ai_lab.core.providers.provider_manager import ProviderManager
+from ai_lab.core.providers.registry.provider_registry import ProviderRegistry
+from ai_lab.core.providers.router.provider_router import ProviderRouter
+from ai_lab.core.providers.runtime.provider_runtime_access import (
+    create_provider_runtime_acquirer,
+)
 from ai_lab.core.providers.runtime.provider_runtime_binding import (
     ProviderRuntimeBinding,
     validate_provider_runtime_bindings,
@@ -24,6 +35,10 @@ from ai_lab.core.providers.runtime.provider_runtime_config_builder import (
 )
 from ai_lab.core.providers.runtime.provider_runtime_metadata import (
     ProviderRuntimeMetadata,
+)
+from ai_lab.core.providers.state.provider_state import ProviderState
+from ai_lab.core.providers.telemetry.provider_metrics_collector import (
+    ProviderMetricsCollector,
 )
 from ai_lab.core.registry.providers import Providers
 from ai_lab.core.registry.registrar import Registrar
@@ -157,6 +172,31 @@ def create_container(
     registrar.register(
         "provider_health_monitor",
         provider_health_monitor,
+    )
+
+    provider_registry = ProviderRegistry()
+    provider_registry.register(
+        provider.provider_name,
+        type(provider),
+    )
+
+    acquire_runtime = create_provider_runtime_acquirer(
+        runtime_bindings[0],
+        is_eligible=lambda: provider.state is ProviderState.RUNNING,
+    )
+
+    provider_router = ProviderRouter(
+        registry=provider_registry,
+        health_monitor=provider_health_monitor,
+        metrics=ProviderMetricsCollector(),
+        load_balancer=ProviderLoadBalancer(),
+        failover=ProviderFailoverManager(),
+        acquire_runtime=acquire_runtime,
+    )
+
+    registrar.register(
+        "provider_router",
+        provider_router,
     )
 
     return container
