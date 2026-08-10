@@ -12,22 +12,27 @@ class ProviderMetricsCollector:
         """Initialize collector."""
 
         self._metrics: dict[
-            str,
+            tuple[str, str | None],
             ProviderMetrics,
         ] = {}
 
     def metrics(
         self,
         provider_name: str,
+        *,
+        runtime_instance_identity: str | None = None,
     ) -> ProviderMetrics:
         """Return metrics for provider."""
 
-        if provider_name not in self._metrics:
-            self._metrics[provider_name] = ProviderMetrics.create(
+        key = (provider_name, runtime_instance_identity)
+
+        if key not in self._metrics:
+            self._metrics[key] = ProviderMetrics.create(
                 provider_name,
+                runtime_instance_identity=runtime_instance_identity,
             )
 
-        return self._metrics[provider_name]
+        return self._metrics[key]
 
     def providers(
         self,
@@ -35,7 +40,7 @@ class ProviderMetricsCollector:
         """Return registered providers."""
 
         return sorted(
-            self._metrics.keys(),
+            {provider_name for provider_name, _ in self._metrics},
         )
 
     def record_success(
@@ -43,11 +48,14 @@ class ProviderMetricsCollector:
         provider_name: str,
         latency_ms: float,
         tokens: int,
+        *,
+        runtime_instance_identity: str | None = None,
     ) -> None:
         """Record successful request."""
 
         self.metrics(
             provider_name,
+            runtime_instance_identity=runtime_instance_identity,
         ).record_success(
             latency_ms=latency_ms,
             tokens=tokens,
@@ -57,11 +65,14 @@ class ProviderMetricsCollector:
         self,
         provider_name: str,
         latency_ms: float,
+        *,
+        runtime_instance_identity: str | None = None,
     ) -> None:
         """Record failed request."""
 
         self.metrics(
             provider_name,
+            runtime_instance_identity=runtime_instance_identity,
         ).record_failure(
             latency_ms=latency_ms,
         )
@@ -76,10 +87,18 @@ class ProviderMetricsCollector:
     def summary(
         self,
     ) -> dict[str, ProviderMetrics]:
-        """Return metrics summary."""
+        """Return the name-only compatibility metrics summary."""
 
         return dict(
             sorted(
-                self._metrics.items(),
+                (
+                    provider_name,
+                    metrics,
+                )
+                for (
+                    provider_name,
+                    runtime_instance_identity,
+                ), metrics in self._metrics.items()
+                if runtime_instance_identity is None
             ),
         )

@@ -12,6 +12,8 @@ class ProviderMetrics:
 
     provider_name: str
 
+    runtime_instance_identity: str | None = None
+
     total_requests: int = 0
 
     successful_requests: int = 0
@@ -29,11 +31,14 @@ class ProviderMetrics:
     @staticmethod
     def create(
         provider_name: str,
+        *,
+        runtime_instance_identity: str | None = None,
     ) -> ProviderMetrics:
         """Create metrics object."""
 
         return ProviderMetrics(
             provider_name=provider_name,
+            runtime_instance_identity=runtime_instance_identity,
             last_updated=datetime.now(UTC),
         )
 

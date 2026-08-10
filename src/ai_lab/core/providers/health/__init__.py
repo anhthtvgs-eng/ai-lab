@@ -2,6 +2,7 @@
 
 from ai_lab.core.providers.health.provider_health import (
     ProviderHealth,
+    ProviderHealthOutcome,
 )
 from ai_lab.core.providers.health.provider_health_monitor import (
     ProviderHealthMonitor,
@@ -10,4 +11,5 @@ from ai_lab.core.providers.health.provider_health_monitor import (
 __all__ = [
     "ProviderHealth",
     "ProviderHealthMonitor",
+    "ProviderHealthOutcome",
 ]
