@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.7
+document_version: 1.8
 updated: 2026-08-10
 status: Official inheritance record
 ---
@@ -218,8 +218,47 @@ mutability, concrete Application/Router composition, Router
 acquisition/execution/result ownership, Observability/AIOps/Self-Healing,
 disposal, deregistration, replacement, hot swap and versioning.
 
-The exact next authorized action after a reviewed and committed architecture
-checkpoint is **Test-Delta Design**. Test-Delta Design is **NOT STARTED** and
+The initial Test-Delta Design Review was **PASS**, but its Gate was **FAIL**
+because the runtime-instance identity attachment/correlation contract was not
+yet precise enough for executable tests. The clarification below addresses
+that sole blocker; implementation remains **NOT AUTHORIZED**.
+
+## D-014 RUNTIME-INSTANCE IDENTITY CLARIFICATION
+
+The approved clarification is **runtime-scope-bound, externally propagated
+opaque runtime-instance identity**.
+
+Contract:
+
+- one immutable opaque identity belongs to one concrete provider instance
+  lifetime;
+- the Application runtime scope is the semantic binding authority;
+- mechanical binding by a future composition mechanism does not transfer
+  semantic ownership or identity authority;
+- binding occurs after construction and before composition exposure, runtime
+  registration or canonical Health/Metrics observation;
+- terminal shutdown does not mutate, recycle or transfer identity;
+- every new instance receives a distinct identity even with the same logical
+  provider identity;
+- canonical Health and Metrics consume/carry already-bound identity;
+- the semantic correlation key is
+  `(logical_provider_identity, runtime_instance_identity)`;
+- same-name distinct instances must not be silently merged;
+- name-only compatibility is valid only in a guaranteed single-instance scope
+  and ambiguous resolution must fail explicitly;
+- deterministic opaque fake identities may be used in contract testing.
+
+Concrete identity encoding, generator and implementation location, API,
+exception type, persistence, serialization, cross-process uniqueness,
+reconstructed-scope identity, Application restart and Router-side binding
+remain deferred. Router/Application integration, Router acquisition/execution,
+Failover, Load Balancer, disposal, deregistration, replacement, hot swap,
+versioning, Observability/AIOps/Self-Healing and implementation remain outside
+scope.
+
+After this clarification is reviewed and committed as a stable checkpoint,
+runtime-instance identity Test-Delta Design readiness is **READY**. Test-Delta
+Design Gate reevaluation is **NOT STARTED / NOT YET AUTHORIZED**, and
 implementation is **NOT AUTHORIZED**.
 
 ## OI-001 EXCLUDED SCOPE

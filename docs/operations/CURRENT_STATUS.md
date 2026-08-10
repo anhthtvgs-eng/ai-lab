@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.7
+document_version: 1.8
 updated: 2026-08-10
 status: Official operational status
 ---
@@ -151,9 +151,43 @@ The architecture contract is incorporated by the governance-only change
 containing this document. Its stable Git checkpoint must be verified after
 review and commit.
 
-Test-Delta Design readiness: **READY after committed architecture
-checkpoint**.
+Initial Test-Delta Design Review: **PASS**.
 
-Test-Delta Design: **NOT STARTED**.
+Initial Test-Delta Design Gate: **FAIL** because the runtime-instance identity
+attachment/correlation contract was not yet precise enough for executable
+tests. The approved clarification below addresses that sole blocker; Gate
+reevaluation is not authorized by this incorporation step.
+
+Implementation: **NOT AUTHORIZED**.
+
+## D-014 RUNTIME-INSTANCE IDENTITY CLARIFICATION
+
+Architecture clarification: **APPROVED**.
+
+Approved model: **runtime-scope-bound, externally propagated opaque
+runtime-instance identity**.
+
+- the Application runtime scope is the semantic binding authority;
+- binding occurs after construction and before composition exposure, runtime
+  registration or canonical Health/Metrics observation;
+- identity is immutable and non-recyclable for one terminal instance
+  lifetime;
+- each new concrete instance has a distinct identity even when the logical
+  provider identity is unchanged;
+- Health and Metrics consume/carry already-bound identity and correlate by
+  `(logical_provider_identity, runtime_instance_identity)`;
+- same-name instances must not be merged;
+- name-only compatibility is limited to a guaranteed single-instance scope
+  and ambiguous resolution must fail explicitly;
+- deterministic opaque fake identities are permitted for Test-Delta Design.
+
+Concrete encoding, generation, API, persistence, restart and Router-side
+binding remain deferred. No new Decision Log identifier, milestone or OI was
+created.
+
+Identity-contract Test-Delta Design readiness: **READY after reviewed and
+committed clarification checkpoint**.
+
+Test-Delta Design Gate reevaluation: **NOT STARTED / NOT YET AUTHORIZED**.
 
 Implementation: **NOT AUTHORIZED**.

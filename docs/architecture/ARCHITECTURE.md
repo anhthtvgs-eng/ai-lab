@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.3
+document_version: 1.4
 updated: 2026-08-10
 status: Official architecture baseline
 ---
@@ -191,6 +191,52 @@ This contract preserves OI-001: the Application runtime scope remains the
 semantic owner of its provider instance, and shutdown terminates that
 instance's lifecycle. Concrete identifier type, generation, persistence,
 cross-process behavior and reconstructed-runtime-scope behavior are deferred.
+
+#### Runtime-instance identity attachment clarification
+
+The approved identity model is **runtime-scope-bound, externally propagated
+opaque runtime-instance identity**.
+
+- Every concrete provider runtime instance has exactly one opaque identity for
+  that instance lifetime.
+- The Application runtime scope is the semantic authority responsible for
+  binding identity to an Application-path provider instance. A future
+  composition mechanism may execute the binding mechanically without gaining
+  semantic ownership or identity authority.
+- Identity is bound after provider construction and before the instance is
+  exposed into the Application runtime composition graph, registered with
+  runtime reference holders or observed by canonical Health/Metrics
+  components.
+- The identity is immutable for the concrete instance lifetime. Terminal
+  shutdown does not mutate, recycle or transfer it.
+- Every newly constructed provider instance receives a distinct identity,
+  including when its logical provider identity matches a previous or
+  concurrently visible instance.
+- `ProviderHealthMonitor` consumes an already-bound identity; it neither
+  generates nor independently discovers identity. Canonical `ProviderHealth`
+  observations carry logical provider and runtime-instance identities.
+- `ProviderMetrics` and `ProviderMetricsCollector` use already-bound logical
+  and runtime-instance identities and do not create runtime identity.
+- The canonical semantic correlation key is
+  `(logical_provider_identity, runtime_instance_identity)`.
+- Distinct instances with the same logical identity remain distinct in
+  canonical Health and Metrics data and must not be silently merged.
+- Name-only compatibility behavior is valid only where exactly one runtime
+  instance is guaranteed for that logical identity. Ambiguous name-only
+  resolution must fail explicitly rather than silently select or merge an
+  instance; no exception type or API signature is approved here.
+- Deterministic opaque fake identities may be used in contract tests without
+  selecting the production representation or generation mechanism.
+
+Semantic authority and mechanical implementation remain distinct. This
+clarification does not require `Application`, Bootstrap, `ProviderFactory`,
+Container, `ProviderManager`, `ProviderLifecycleManager`,
+`ProviderHealthMonitor` or `ProviderMetricsCollector` to generate identity.
+
+Concrete representation, encoding, generation mechanism and implementation
+location, property/parameter/context/registration API, persistence,
+serialization, cross-process/global uniqueness, reconstructed-runtime-scope
+identity and Router-side binding remain deferred.
 
 ### Responsibility and composition boundaries
 

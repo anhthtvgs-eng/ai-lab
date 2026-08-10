@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.4
+document_version: 1.5
 updated: 2026-08-10
 status: Official governance record
 ---
@@ -46,7 +46,24 @@ status: Official governance record
   migration. Concrete Application/Router composition, Router
   acquisition/execution, Router/Failover work and production implementation
   are not authorized by this decision. Health/Metrics data and diagnostics
-  must exclude secrets and sensitive payloads and must be sanitized.
+  must exclude secrets and sensitive payloads and must be sanitized. D-014 is
+  clarified by the **runtime-scope-bound, externally propagated opaque
+  runtime-instance identity** contract: the Application runtime scope is the
+  semantic binding authority; binding occurs after construction and before
+  composition exposure, runtime registration or Health/Metrics observation;
+  identity is immutable and non-recyclable for the terminal instance lifetime;
+  and every new concrete instance receives a distinct identity. Mechanical
+  binding does not transfer semantic authority to composition, Factory,
+  reference holders, lifecycle, Health or Metrics components.
+  `ProviderHealthMonitor`, `ProviderHealth`, `ProviderMetrics` and
+  `ProviderMetricsCollector` consume or carry already-bound identity, using
+  `(logical_provider_identity, runtime_instance_identity)` as the canonical
+  semantic correlation key. Same-name instances must not be merged. Name-only
+  compatibility is valid only in a guaranteed single-instance scope and must
+  fail explicitly when ambiguous. Deterministic opaque fake identities are
+  permitted for contract testing. No concrete identity encoding, generator,
+  API, exception type, persistence, restart or Router-side binding mechanism
+  is approved by this clarification.
 
 ## PROPOSED / NOT APPROVED
 Any proposed roadmap expansion, future module list or new numbering without explicit approval remains non-authoritative.
