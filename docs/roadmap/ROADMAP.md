@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.7
+document_version: 1.8
 updated: 2026-08-10
 status: Official roadmap record
 ---
@@ -270,7 +270,96 @@ No further implementation is authorized by this closure update.
 
 ## NEXT APPROVED CAPABILITY
 
-**KHÔNG ĐỦ DỮ LIỆU**.
+**Router Runtime Acquisition & Execution Ownership Definition**.
 
-No successor capability, Router/Failover work or OI-002 scope is approved by
-this closure update.
+Status: **APPROVED FOR GOVERNANCE / PRE-ARCHITECTURE PHASE**.
+
+Identifier: **NONE**. This capability has no OI, milestone, phase or D-number
+as a capability identifier and must not be treated as OI-002.
+
+Approved sequence:
+
+`Application Runtime Identity Binding & Canonical Health Composition`
+→ `Router Runtime Acquisition & Execution Ownership Definition`
+→ future Roadmap capability **NOT YET APPROVED**.
+
+Predecessor closure checkpoint:
+`2c608cb269403121d02c45108024d13a13fdeca0`.
+
+### Objective
+
+Define how Router obtains an already valid provider runtime for one execution,
+who retains semantic ownership and lifecycle authority, what Router may borrow
+or return, how runtime identity is available at the Router boundary, and what
+ownership/lifetime semantics apply to route/execution results. Resolve this
+boundary without prematurely implementing or redesigning Router orchestration,
+selection, Failover, Load Balancing or Metrics composition.
+
+### Exact in-scope
+
+1. Audit current Router direct-construction/acquisition behavior.
+2. Define Router acquisition responsibility versus provider construction.
+3. Define semantic runtime ownership and lifecycle authority at the Router
+   boundary.
+4. Evaluate, without selecting during governance incorporation, whether Router
+   borrows an already managed runtime, acquires a separately managed runtime
+   scope or uses another Architecture Design option.
+5. Define runtime-instance identity availability and correlation at the Router
+   boundary.
+6. Define initialization/start eligibility for a runtime Router may use.
+7. Define route/execution result ownership, borrowing and permitted reference
+   lifetime.
+8. Define shutdown/final-release authority and failure behavior when no
+   eligible runtime can be acquired.
+9. Define non-secret acquisition metadata and runtime-configuration security
+   boundaries.
+10. Make the future Architecture Design and Test-Delta semantics executable
+    and testable.
+11. Assess compatibility treatment of current direct construction later,
+    without deciding it in this incorporation.
+
+### Explicit out-of-scope
+
+- Router implementation rewrite or Application/Router production wiring;
+- Router or Application canonical Metrics composition and Router canonical
+  Health composition;
+- provider selection, capability routing, retry redesign, Failover or Load
+  Balancer redesign;
+- disposal APIs, general deregistration, Application restart, runtime-scope
+  reconstruction, replacement, hot swap or versioning;
+- public multi-provider configuration or vendor/provider integration;
+- MCP, RAG, Agents, Observability, telemetry export, AIOps or Self-Healing;
+- identity persistence, serialization or global/cross-process semantics;
+- new OI, milestone, phase or capability numbering.
+
+### Prerequisites and authorization boundary
+
+Satisfied prerequisites are OI-001 runtime ownership, Application
+runtime-scope semantic ownership, the Factory construction-only boundary,
+terminal same-instance shutdown, D-014 identity correlation, D-015 Application
+runtime identity binding, canonical Application Health readiness and the
+synchronized predecessor closure at `2c608cb`.
+
+Remaining prerequisites before technical work are a stable reviewed governance
+incorporation checkpoint and separate human authorization for repository audit
+and Architecture Design under the Project Quality Gates.
+
+- Architecture Design: **NOT STARTED / REQUIRES SEPARATE HUMAN AUTHORIZATION**.
+- Test-Delta Design: **NOT AUTHORIZED**.
+- Implementation: **NOT AUTHORIZED**.
+- Selected Router acquisition model: **NONE**.
+
+Router remains an orchestrator, not automatically the Application-path
+semantic owner, general provider owner, lifecycle authority, final-release
+authority or identity authority. Current Router direct construction remains a
+repository implementation fact, not approved target architecture.
+
+Future acquisition design must keep credentials within approved secret/config
+boundaries; treat runtime identity as non-secret correlation metadata rather
+than authorization; avoid exposing `ProviderSecret`, raw secret-bearing runtime
+configuration, prompts, responses or request payloads as acquisition metadata;
+and avoid leaking secret-bearing provider internals through result references.
+
+Required next workflow: review and create the stable governance incorporation
+checkpoint, then obtain separate human authorization before repository audit or
+Architecture Design. No successor after this capability is approved.

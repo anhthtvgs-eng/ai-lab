@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.0
+document_version: 2.1
 updated: 2026-08-10
 status: Official operational status
 ---
@@ -202,7 +202,48 @@ No further implementation is authorized by this closure update.
 
 ## NEXT APPROVED CAPABILITY
 
-**KHÔNG ĐỦ DỮ LIỆU**.
+**Router Runtime Acquisition & Execution Ownership Definition**.
 
-No successor capability, Router/Failover work or OI-002 scope is approved by
-this closure update.
+Governance status: **APPROVED / INCORPORATED LOCALLY**.
+
+Identifier: **NONE**. No OI, milestone, phase or D-number is assigned to the
+capability.
+
+Previous capability: **Application Runtime Identity Binding & Canonical Health
+Composition**.
+
+Previous capability status: **CLOSED / COMPLETE / SYNCHRONIZED** at
+`2c608cb269403121d02c45108024d13a13fdeca0`.
+
+Current authorization: **GOVERNANCE INCORPORATION ONLY**.
+
+- Architecture Design: **NOT STARTED / NOT YET AUTHORIZED**;
+- Test-Delta Design: **NOT AUTHORIZED**;
+- implementation: **NOT AUTHORIZED**;
+- selected Router acquisition model: **NONE**.
+
+The approved capability will define Router runtime acquisition versus
+construction, semantic ownership, lifecycle authority, runtime identity
+availability, initialization/start eligibility, route/execution result
+borrowing and lifetime, final-release authority, unavailable-runtime failure
+behavior and non-secret acquisition boundaries.
+
+Router remains an orchestrator. Current direct provider construction is a
+repository implementation fact and is not approved target architecture.
+Borrowing an Application-managed runtime, acquiring a separately managed
+runtime scope and any other architecture option remain unselected pending a
+separately authorized Architecture Design.
+
+Application/Router production wiring, Router canonical Health/Metrics,
+Application Metrics, selection, Failover, Load Balancing, retry redesign,
+disposal/deregistration, restart/reconstruction, replacement/hot swap,
+Observability/telemetry, AIOps/Self-Healing, MCP/RAG/Agents, provider expansion
+and persistent/global identity semantics remain deferred and unapproved.
+
+Acquisition metadata must remain non-secret; runtime identity is correlation
+metadata, not authorization; and secret-bearing configuration, prompts,
+responses and request payloads must not be exposed for acquisition.
+
+Next permissible phase after a stable reviewed governance checkpoint: separate
+human authorization for repository audit and Architecture Design under the
+Project Quality Gates.

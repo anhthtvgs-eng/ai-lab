@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.5
+document_version: 1.6
 updated: 2026-08-10
 status: Official governance record
 ---
@@ -104,6 +104,29 @@ status: Official governance record
   permitted solely to enforce the runtime-scope invariant. Explicit validation
   remains required with UUID4. Exact exception/API/internal collection details
   and disposal of constructed but unexposed candidates remain deferred.
+- D-016: **Router Runtime Acquisition & Execution Ownership Definition** is
+  approved as the next Roadmap capability after the synchronized closure of
+  Application Runtime Identity Binding & Canonical Health Composition at
+  `2c608cb269403121d02c45108024d13a13fdeca0`. This is a governance sequencing
+  and authorization decision only. The capability will define Router runtime
+  acquisition versus construction, semantic ownership, lifecycle and
+  final-release authority, runtime-instance identity availability,
+  initialization/start eligibility, route/execution result borrowing and
+  lifetime, unavailable-runtime failure behavior and non-secret acquisition
+  boundaries. Router remains an orchestrator and does not automatically become
+  Application-path semantic owner, general provider owner, lifecycle authority,
+  final-release authority or identity authority. Current Router direct
+  construction remains a repository implementation fact, not approved target
+  architecture. No borrowing model, separately managed runtime scope, API,
+  identity-binding mechanism or compatibility treatment is selected. Router
+  rewrite and production wiring, canonical Router Health/Metrics, Application
+  Metrics, selection, Failover, Load Balancing, retry redesign,
+  disposal/deregistration, restart/reconstruction, replacement/hot swap,
+  Observability/telemetry, AIOps/Self-Healing, MCP/RAG/Agents, provider
+  expansion and persistent/global identity semantics remain deferred. The
+  capability has no OI or milestone identifier. Architecture Design is not
+  started and requires separate human authorization; Test-Delta Design and
+  implementation are not authorized.
 
 ## PROPOSED / NOT APPROVED
 Any proposed roadmap expansion, future module list or new numbering without explicit approval remains non-authoritative.

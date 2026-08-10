@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.0
+document_version: 2.1
 updated: 2026-08-10
 status: Official inheritance record
 ---
@@ -456,12 +456,58 @@ No further implementation is authorized by this closure update.
 
 ## NEXT APPROVED CAPABILITY
 
-**KHÔNG ĐỦ DỮ LIỆU**.
+**Router Runtime Acquisition & Execution Ownership Definition**.
 
-No successor capability, Router/Failover work or OI-002 scope is approved by
-this closure update. The next permissible action after local closure is a
-separate human decision on the governance closure checkpoint and remote
-synchronization.
+Governance status: **APPROVED / INCORPORATED LOCALLY**.
+
+No OI, milestone, phase or capability identifier is assigned. The capability
+is not OI-002.
+
+Last closed capability: **Application Runtime Identity Binding & Canonical
+Health Composition**.
+
+Last synchronized closure checkpoint:
+`2c608cb269403121d02c45108024d13a13fdeca0`.
+
+Objective: define how Router obtains an already valid provider runtime for one
+execution; who retains ownership, lifecycle and final-release authority; how
+runtime identity is available; and what borrowing/lifetime semantics apply to
+route/execution results.
+
+In scope are the current-state audit; acquisition versus construction;
+ownership and lifecycle boundaries; identity availability; initialization and
+start eligibility; result/reference ownership and lifetime; unavailable-runtime
+failure behavior; shutdown/final release; security boundaries; and future
+executable/testable Architecture and Test-Delta contracts.
+
+No acquisition model is selected. Router remains an orchestrator and is not
+automatically provider owner, Application-path semantic owner, lifecycle
+authority, final-release authority or identity authority. Current Router direct
+construction is an implementation fact whose compatibility treatment awaits
+Architecture Design.
+
+Explicitly deferred are Router rewrite and production wiring; canonical Router
+Health/Metrics; Application Metrics; selection, Failover, Load Balancing and
+retry redesign; disposal/deregistration; restart/reconstruction; replacement,
+hot swap and versioning; multi-provider configuration and provider expansion;
+MCP/RAG/Agents; Observability and telemetry export; AIOps/Self-Healing; and
+persistent, serialized or global/cross-process identity.
+
+Future acquisition design must keep credentials and secret-bearing runtime
+configuration within approved boundaries. Acquisition metadata must be
+non-secret; runtime identity is correlation metadata rather than authorization;
+and prompts, responses and request payloads must not be included.
+
+Current authorization is **GOVERNANCE INCORPORATION ONLY**.
+
+- Architecture Design: **NOT STARTED / NOT AUTHORIZED**;
+- Test-Delta Design: **NOT AUTHORIZED**;
+- implementation: **NOT AUTHORIZED**;
+- selected Router acquisition model: **NONE**.
+
+Next permissible action after the exact governance diff is reviewed and a
+stable governance checkpoint is committed: separate human authorization for
+repository audit and Architecture Design. No successor capability is approved.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.
