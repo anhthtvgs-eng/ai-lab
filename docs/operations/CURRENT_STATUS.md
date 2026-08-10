@@ -125,7 +125,18 @@ No further implementation is authorized by this closure update.
 
 ## NEXT APPROVED CAPABILITY
 
-**KHÔNG ĐỦ DỮ LIỆU**.
+**Application Runtime Identity Binding & Canonical Health Composition**.
 
-Do not infer Router, Failover, Load Balancer, OI-002, another OI, new milestone
-numbering or another implementation capability.
+Governance status: **APPROVED FOR ROADMAP INCORPORATION**.
+
+The approved objective is to bind one immutable opaque runtime-instance
+identity to each Application-owned provider instance before composition
+exposure, then use that same identified instance for canonical Health
+observation and the Application readiness decision.
+
+No Milestone/OI identifier is assigned. This capability is not OI-002.
+Architecture Design, Test-Delta Design and implementation are **NOT
+AUTHORIZED**. Router, Metrics composition, restart/reconstruction,
+disposal/deregistration, identity persistence, Health freshness/liveness/history
+and Observability/AIOps/Self-Healing remain deferred. Remote synchronization is
+not authorized.

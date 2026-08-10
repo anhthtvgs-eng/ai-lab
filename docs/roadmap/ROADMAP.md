@@ -201,10 +201,46 @@ Observability/AIOps/Self-Healing decision was introduced.
 
 Remote synchronization: **NOT YET PERFORMED / NOT SYNCHRONIZED**.
 
-## NEXT APPROVED STEP
+## NEXT APPROVED CAPABILITY
 
-**KHÔNG ĐỦ DỮ LIỆU**.
+**Application Runtime Identity Binding & Canonical Health Composition**.
 
-Do not infer Router, Failover, Load Balancer, OI-002, another OI, new milestone
-numbering or another implementation capability. A separate human governance
-decision is required.
+Governance status: **APPROVED FOR ROADMAP INCORPORATION**.
+
+This capability has no Milestone/OI identifier and is not OI-002.
+
+Approved objective:
+
+Bind one immutable opaque runtime-instance identity to each Application-owned
+provider instance before composition exposure, then use that same identified
+instance for canonical Health observation and the Application readiness
+decision.
+
+Approved scope is limited to:
+
+- production identity binding within one Application runtime scope;
+- binding after Factory construction and before runtime reference registration,
+  composition exposure or canonical Health observation;
+- propagation of the bound identity into canonical `ProviderHealth`;
+- canonical Application Health composition and readiness evaluation;
+- explicit Boolean compatibility where required;
+- deterministic contract and integration evidence for the same constructed,
+  identity-bound, Application-owned provider instance.
+
+Explicitly excluded and deferred:
+
+- Application Metrics composition;
+- Router acquisition/execution, Router composition, Failover and Load Balancer;
+- Router-side identity binding;
+- restart, runtime-scope reconstruction and restartable-instance semantics;
+- disposal, reference clearing, deregistration, replacement, hot swap and
+  versioning;
+- identity persistence, serialization, cross-process or global uniqueness;
+- Health freshness, liveness, history, expiry and `DEGRADED` semantics;
+- telemetry export, Observability, AIOps and Self-Healing;
+- vendor integration, MCP, RAG and Agents.
+
+This incorporation authorizes no Architecture Design, Test-Delta Design,
+implementation, staging beyond the governance update or remote synchronization.
+Those actions remain separately controlled. No OI/milestone identifier is
+assigned.

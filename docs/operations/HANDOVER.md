@@ -289,11 +289,33 @@ No Router integration, capability routing, vendor adapters, Load Balancer/Failov
 
 ## NEXT APPROVED CAPABILITY
 
-**KHÔNG ĐỦ DỮ LIỆU**.
+**Application Runtime Identity Binding & Canonical Health Composition**.
 
-Do not infer Router, Failover, Load Balancer, OI-002, another OI, new milestone
-numbering or another implementation capability. A separate human governance
-decision is required.
+Governance status: **APPROVED FOR ROADMAP INCORPORATION**.
+
+Approved objective:
+
+Bind one immutable opaque runtime-instance identity to each Application-owned
+provider instance before composition exposure, then use that same identified
+instance for canonical Health observation and the Application readiness
+decision.
+
+The approved boundary is one Application runtime scope: bind identity after
+Factory construction and before registration/exposure or canonical Health
+observation; propagate it through canonical `ProviderHealth`; preserve the same
+Application-owned provider instance across the existing non-owning reference
+holders; and retain explicit Boolean compatibility where required.
+
+No Milestone/OI identifier is assigned, and this capability is not OI-002.
+Application Metrics composition, Router acquisition/composition, Failover,
+Load Balancer, restart/reconstruction, disposal/deregistration, replacement,
+identity persistence/global uniqueness, Health freshness/liveness/history,
+telemetry, Observability, AIOps and Self-Healing remain deferred.
+
+This Roadmap incorporation does not authorize Architecture Design, Test-Delta
+Design, implementation, staging beyond the authorized governance update or
+remote synchronization. The next permissible technical action requires
+separate human authorization.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.
