@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.6
+document_version: 1.7
 updated: 2026-08-10
 status: Official operational status
 ---
@@ -11,6 +11,8 @@ status: Official operational status
 - Branch: `main`
 - Governance checkpoint: `20c6b01`
 - Governance commit: `docs(governance): approve provider health metrics architecture`
+- Audit-incorporation checkpoint: `27cd712`
+- Audit-incorporation commit: `docs(governance): record provider health metrics audit`
 - Technical implementation checkpoint: `00601a9`
 - Technical commit: `fix(providers): enforce terminal shutdown lifecycle`
 - Targeted provider-factory tests: **4 passed**
@@ -20,13 +22,13 @@ status: Official operational status
 - Corrective Implementation Review: **PASS**
 - `git diff --check`: **PASS**
 - Working tree at verification: **clean**
-- Local `main` at pre-write verification: ahead of `origin/main` by 1, behind
+- Local `main` at pre-write verification: ahead of `origin/main` by 2, behind
   by 0
 - Pre-commit quality hooks: **PASS**
 
 The current Git HEAD and remote divergence must always be verified directly
-from the repository. Governance checkpoint `20c6b01` has not been synchronized
-to the remote.
+from the repository. Governance checkpoint `20c6b01` and audit-incorporation
+checkpoint `27cd712` have not been synchronized to the remote.
 
 ## CLOSED
 
@@ -123,6 +125,35 @@ Current implementation facts:
   tests.
 
 These findings describe current repository behavior, not approved target
-architecture. Architecture Design is the next authorized action. Architecture
-Gate is **NOT EVALUATED**; Test-Delta Design follows Architecture Design/Gate;
-implementation remains **NOT AUTHORIZED**.
+architecture. They were the input to the Architecture Design and Gate recorded
+below; implementation remains **NOT AUTHORIZED**.
+
+## HEALTH & METRICS ARCHITECTURE DESIGN
+
+Architecture Design: **COMPLETED**.
+
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+Selected architecture: **Option B — Canonical Health/Metrics contracts with
+deferred concrete integration/composition**.
+
+The approved architecture establishes canonical Health and Metrics semantics
+across paths without authorizing concrete Application/Router composition.
+Health is a point-in-time runtime-operability observation distinct from
+lifecycle state, readiness policy and accumulated request/performance Metrics.
+Both logical provider identity and runtime-instance identity are required for
+correlation; the concrete runtime-instance identity mechanism remains
+deferred. OI-001 ownership and terminal-lifetime boundaries remain unchanged.
+
+The architecture contract is incorporated by the governance-only change
+containing this document. Its stable Git checkpoint must be verified after
+review and commit.
+
+Test-Delta Design readiness: **READY after committed architecture
+checkpoint**.
+
+Test-Delta Design: **NOT STARTED**.
+
+Implementation: **NOT AUTHORIZED**.

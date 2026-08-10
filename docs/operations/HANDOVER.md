@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.6
+document_version: 1.7
 updated: 2026-08-10
 status: Official inheritance record
 ---
@@ -32,13 +32,18 @@ Working tree at verification: clean.
 
 `20c6b01 docs(governance): approve provider health metrics architecture`
 
+Audit-incorporation checkpoint:
+
+`27cd712 docs(governance): record provider health metrics audit`
+
 At verification time:
 
 - working tree was clean;
 - `git diff --check` passed;
 - cached diff was clean;
-- local `main` was ahead of `origin/main` by 1 and behind by 0;
-- governance checkpoint `20c6b01` had not been synchronized to the remote.
+- local `main` was ahead of `origin/main` by 2 and behind by 0;
+- governance checkpoint `20c6b01` and audit-incorporation checkpoint
+  `27cd712` had not been synchronized to the remote.
 
 The live Git HEAD and remote divergence must be verified directly from the
 repository.
@@ -173,10 +178,49 @@ Current implementation facts needed for the next action:
 These are current implementation facts only. They must not be treated as the
 target Health/Metrics architecture.
 
-The exact next authorized action is **Architecture Design for Health/Metrics
-contract and responsibility boundaries**. Router/Failover remains out of
-scope. Architecture Gate is **NOT EVALUATED**, Test-Delta Design is **NOT
-STARTED**, and implementation is **NOT AUTHORIZED**.
+These findings were the input to the Architecture Design and Gate recorded
+below. Router/Failover remains out of scope and implementation remains **NOT
+AUTHORIZED**.
+
+## PROVIDER HEALTH & METRICS ARCHITECTURE DESIGN
+
+Architecture Design and Architecture Design Review are complete.
+Architecture Gate: **PASS**.
+
+Selected architecture: **Option B — Canonical Health/Metrics contracts with
+deferred concrete integration/composition**.
+
+Key invariants:
+
+- Health is a point-in-time runtime-operability observation, not lifecycle
+  state, readiness policy, routing eligibility or accumulated performance;
+- canonical outcomes are `HEALTHY`, `UNHEALTHY` and `UNKNOWN`;
+- `ProviderHealthMonitor` owns observation orchestration and
+  `ProviderHealth` represents the observation;
+- Boolean health is compatibility/projection behavior;
+- Metrics represent accumulated request/performance measurements;
+- `ProviderMetricsCollector` owns recording and aggregation;
+- health-check latency is observation metadata, not ordinary request latency;
+- logical provider and runtime-instance identities are both required for
+  correlation, while the concrete identity mechanism is deferred;
+- same-name distinct terminal instances must not be silently merged;
+- Application retains OI-001 runtime-scope ownership;
+- `ProviderLifecycleManager` remains lifecycle-delegation authority;
+- contract unification does not authorize Application/Router composition;
+- Router/Failover and production implementation remain out of scope;
+- Health/Metrics data must exclude secrets and sensitive payloads, and
+  diagnostic information must be sanitized.
+
+Deferred matters include the concrete identity type/generation/persistence,
+cross-process and reconstructed-scope identity, Application restart, liveness,
+`DEGRADED`, observation freshness/history, telemetry export, Metrics
+mutability, concrete Application/Router composition, Router
+acquisition/execution/result ownership, Observability/AIOps/Self-Healing,
+disposal, deregistration, replacement, hot swap and versioning.
+
+The exact next authorized action after a reviewed and committed architecture
+checkpoint is **Test-Delta Design**. Test-Delta Design is **NOT STARTED** and
+implementation is **NOT AUTHORIZED**.
 
 ## OI-001 EXCLUDED SCOPE
 

@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.3
+document_version: 1.4
 updated: 2026-08-10
 status: Official governance record
 ---
@@ -29,6 +29,24 @@ status: Official governance record
   test-delta design are authorized in that order. Production implementation
   requires separate human authorization. This decision does not approve
   Router/Failover work, OI-002 numbering or any capability after this step.
+- D-014: Provider Runtime Health & Metrics adopts **Option B — Canonical
+  Health/Metrics contracts with deferred concrete integration/composition**.
+  Health is a timestamped point-in-time runtime-operability observation with
+  `HEALTHY`, `UNHEALTHY` or `UNKNOWN` outcome; it is distinct from lifecycle
+  state, readiness policy and accumulated performance. Health-check latency is
+  observation metadata, not ordinary request-performance latency. Metrics are
+  accumulated request/performance measurements whose recording and aggregation
+  belong to `ProviderMetricsCollector`. Both logical provider identity and
+  runtime-instance identity are required for correlation so same-name terminal
+  instances are not silently merged, while the concrete identity mechanism is
+  deferred. `ProviderHealthMonitor` owns Health-observation orchestration;
+  `ProviderLifecycleManager` remains lifecycle-delegation authority; and the
+  Application retains OI-001 runtime-scope ownership. Boolean and name-keyed
+  interfaces may remain compatibility projections during a future authorized
+  migration. Concrete Application/Router composition, Router
+  acquisition/execution, Router/Failover work and production implementation
+  are not authorized by this decision. Health/Metrics data and diagnostics
+  must exclude secrets and sensitive payloads and must be sanitized.
 
 ## PROPOSED / NOT APPROVED
 Any proposed roadmap expansion, future module list or new numbering without explicit approval remains non-authoritative.

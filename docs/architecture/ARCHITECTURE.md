@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.2
+document_version: 1.3
 updated: 2026-08-10
 status: Official architecture baseline
 ---
@@ -98,8 +98,8 @@ not approved architecture policy.
 
 The following findings describe repository state at governance checkpoint
 `20c6b01`. They are **not** the approved target Health/Metrics architecture.
-Target contracts remain subject to the upcoming Architecture Design and
-Architecture Gate.
+They were the input to the Architecture Design and Gate; the approved target
+contract is recorded separately below.
 
 - The Application path exposes provider health through
   `ProviderLifecycleManager` as `dict[str, bool]`.
@@ -123,3 +123,126 @@ tests passed**.
 This section does not decide a unified Health model, unified Metrics model,
 runtime-instance metrics identity, Application/Router composition model,
 health/performance separation implementation, new abstraction or public API.
+
+## TARGET ARCHITECTURE — PROVIDER RUNTIME HEALTH & METRICS
+
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+The selected architecture is **Option B — Canonical Health/Metrics contracts
+with deferred concrete integration/composition**. Application and Router paths
+share authoritative contract semantics, while concrete wiring, migration and
+Router integration remain deferred.
+
+### Health semantics and contract
+
+Provider Health is a point-in-time observation of runtime operability. It is
+not lifecycle state, routing eligibility, readiness policy or accumulated
+performance.
+
+The canonical Health semantics distinguish:
+
+- logical provider identity;
+- runtime-instance identity semantics;
+- `HEALTHY`, `UNHEALTHY` and `UNKNOWN` outcomes;
+- observation timestamp;
+- health-check latency as observation metadata;
+- an optional sanitized diagnostic reason.
+
+`HEALTHY` means a probe completed and confirmed operational ability.
+`UNHEALTHY` means a probe completed and confirmed non-operational status.
+`UNKNOWN` means no reliable observation was obtained. Lifecycle state may
+constrain whether observation is meaningful but does not itself prove Health.
+Readiness is consumer policy based on lifecycle eligibility and an appropriate
+Health observation; it is not silently collapsed into either concept.
+
+`ProviderHealthMonitor` owns probe orchestration, normalization, timing,
+timestamping and safe diagnostic capture. `ProviderHealth` represents the
+canonical point-in-time observation. Provider implementations supply the
+provider-specific probe signal. Boolean health is compatibility/projection
+behavior, not the canonical target contract.
+
+### Metrics semantics and contract
+
+Provider Metrics represent accumulated request/performance measurements, not
+current Health. Their semantic scope includes request, success and failure
+counters, request-latency aggregates, usage/token counters and update time,
+correlated to logical provider and runtime-instance identities.
+
+`ProviderMetricsCollector` owns Metrics recording and aggregation. It must not
+become runtime-instance owner, lifecycle authority, canonical Health observer
+or Router. `ProviderMetrics` represents accumulated measurements or a
+consumer-facing view; independent consumers must not become competing
+recording authorities.
+
+Health-check latency is metadata of one Health observation. It is distinct
+from ordinary request-performance latency and must not be silently recorded as
+the same Metrics measurement. Future telemetry export is deferred.
+
+### Identity and lifetime
+
+Both logical provider identity and runtime-instance identity are required for
+Health/Metrics correlation. Logical identity supports provider-level reporting
+and compatibility. Runtime-instance identity prevents same-name distinct
+instances from being silently merged across terminal lifetimes.
+
+This contract preserves OI-001: the Application runtime scope remains the
+semantic owner of its provider instance, and shutdown terminates that
+instance's lifecycle. Concrete identifier type, generation, persistence,
+cross-process behavior and reconstructed-runtime-scope behavior are deferred.
+
+### Responsibility and composition boundaries
+
+- Provider implementation owns provider operations and the provider-specific
+  probe signal, not observation metadata, aggregation, routing or global
+  Metrics.
+- `ProviderLifecycleManager` owns lifecycle delegation. It is not the
+  canonical Health observer, Metrics collector or runtime owner.
+- `ProviderHealthMonitor` observes Health but does not own lifecycle, runtime
+  instances or routing.
+- `ProviderHealth` is an observation, not a probe executor, history store or
+  policy decision.
+- `ProviderMetricsCollector` records and aggregates Metrics but does not own
+  Health, lifecycle, runtime instances or routing.
+- Application remains the OI-001 runtime-scope semantic owner and consumes
+  Health for its readiness/startup policy; it is not the Health producer.
+- Router may consume the canonical contracts only in a future separately
+  approved step. It gains no Application-path ownership or lifecycle
+  authority from this design.
+
+Contract unification does not authorize concrete Application or Router
+composition. Current `dict[str, bool]` and name-keyed behavior may remain
+compatibility projections during a future separately authorized migration,
+but they are not the canonical target semantics.
+
+### Security boundary
+
+Health/Metrics contracts must not expose credentials, secrets, secret-bearing
+configuration, prompts, responses or sensitive request payloads. Identities
+and diagnostic reasons must be non-secret operational metadata. Diagnostic
+information entering observations, Metrics, logs or shared metadata must be
+sanitized.
+
+### Deferred / not decided
+
+- concrete runtime-instance identifier type and generation;
+- identity persistence, cross-process identity and reconstructed-scope
+  identity;
+- Application-object restart and new-runtime-scope reconstruction;
+- separate liveness contract;
+- `DEGRADED` outcome and thresholds;
+- observation freshness/expiry and Health-history retention;
+- telemetry export;
+- immutable versus mutable Metrics representation;
+- concrete Application and Router Health/Metrics composition;
+- Router acquisition/execution and result ownership;
+- general Observability, AIOps and Self-Healing;
+- disposal, deregistration, replacement, hot swap and versioning.
+
+### Out of scope
+
+Router/Failover integration or redesign, Load Balancer policy,
+capability-aware routing, provider-selection policy, vendor integration, MCP,
+RAG, Agents, controlled automation, production APIs and implementation remain
+outside this architecture-incorporation step.
