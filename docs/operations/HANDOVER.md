@@ -296,7 +296,9 @@ Governance status: **APPROVED FOR ROADMAP INCORPORATION**.
 Current capability governance checkpoint:
 `db0a614487ce126bd49b5b978be0a2002f44a1b3`.
 
-Stable architecture checkpoint: **NOT YET CREATED**.
+Stable architecture checkpoint:
+`3cfab4977feff263da4c7fe66d507324d9e1343d`
+`docs(architecture): define application identity health composition`.
 
 Approved objective:
 
@@ -324,6 +326,10 @@ Architecture Design: **APPROVED / COMPLETE**.
 Architecture Design Review: **PASS**.
 
 Architecture Gate: **PASS**.
+
+Architecture incorporation: **COMPLETE**.
+
+D-015: **COMMITTED / AUTHORITATIVE**.
 
 The selected target is an immutable external `ProviderRuntimeBinding` created
 after Factory construction and before Application-path registration, exposure
@@ -361,10 +367,14 @@ disposal/deregistration, replacement, identity persistence, Health
 freshness/liveness/history, telemetry, Observability, AIOps and Self-Healing
 remain deferred.
 
-Test-Delta Design, production implementation and test modification are **NOT
-AUTHORIZED**. No staging, commit, push or remote synchronization is authorized
-by this incorporation step. The next permissible action is human review of the
-exact documentation diff.
+Test-Delta Design readiness: **READY**.
+
+Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Production implementation and test modification are **NOT AUTHORIZED**. Push
+and remote synchronization remain separately controlled. The next technical
+phase requires separate human authorization for Test-Delta Design against the
+committed D-015 architecture.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.

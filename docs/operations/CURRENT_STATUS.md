@@ -132,7 +132,9 @@ Governance status: **APPROVED FOR ROADMAP INCORPORATION**.
 Current capability governance checkpoint:
 `db0a614487ce126bd49b5b978be0a2002f44a1b3`.
 
-Stable architecture checkpoint: **NOT YET CREATED**.
+Stable architecture checkpoint:
+`3cfab4977feff263da4c7fe66d507324d9e1343d`
+`docs(architecture): define application identity health composition`.
 
 The approved objective is to bind one immutable opaque runtime-instance
 identity to each Application-owned provider instance before composition
@@ -146,6 +148,8 @@ Architecture status:
 - Architecture Design: **APPROVED / COMPLETE**;
 - Architecture Design Review: **PASS**;
 - Architecture Gate: **PASS**;
+- Architecture incorporation: **COMPLETE**;
+- D-015: **COMMITTED / AUTHORITATIVE**;
 - selected composition: immutable external `ProviderRuntimeBinding`;
 - Application runtime scope remains semantic owner and identity authority;
 - UUID4 through the opaque `str` carrier is approved only as the default
@@ -159,8 +163,13 @@ UUID4 is not the platform semantic identity type and creates no authorization,
 persistence, global/cross-process, reconstructed-scope or Router-side identity
 contract. Consumers must remain independent of UUID semantics.
 
-Test-Delta Design and implementation are **NOT AUTHORIZED**. Router, Metrics
-composition, restart/reconstruction, disposal/deregistration, identity
-persistence, Health freshness/liveness/history and
+Test-Delta Design readiness: **READY**.
+
+Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Implementation: **NOT AUTHORIZED**.
+
+Router, Metrics composition, restart/reconstruction, disposal/deregistration,
+identity persistence, Health freshness/liveness/history and
 Observability/AIOps/Self-Healing remain deferred. Remote synchronization is not
 authorized.
