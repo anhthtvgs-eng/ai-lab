@@ -470,10 +470,16 @@ Architecture incorporation: **COMPLETE**.
 Architecture checkpoint:
 `ad60e8d3cf9026822f51b2599435116826f03d22` — **STABLE / COMMITTED**.
 
-Test-Delta Design readiness: **READY FOR SEPARATE HUMAN AUTHORIZATION**.
+Prior architecture-status synchronization checkpoint:
+`84748af547e9d99ddf5ff0cc0282e5605ab37b66` — **COMPLETED / COMMITTED**.
 
-Test-Delta Design remains **NOT STARTED / NOT AUTHORIZED**. Production and test
-implementation remain **NOT AUTHORIZED**. No concrete acquisition API is
+Test-Delta Design readiness: **READY**.
+
+Test-Delta Design authorization: **AUTHORIZED BY HUMAN GOVERNANCE**.
+
+Test-Delta Design is **AUTHORIZED / NOT YET EXECUTED** and may begin only from
+a separately verified clean committed checkpoint. Production implementation
+and test modification remain **NOT AUTHORIZED**. No concrete acquisition API is
 selected.
 
 ### Current implementation fact

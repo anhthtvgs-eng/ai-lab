@@ -354,8 +354,11 @@ authoritative incorporation are complete at the stable architecture checkpoint
 - Architecture incorporation: **COMPLETE**.
 - Architecture checkpoint:
   `ad60e8d3cf9026822f51b2599435116826f03d22` — **STABLE / COMMITTED**.
-- Test-Delta Design readiness: **READY FOR SEPARATE HUMAN AUTHORIZATION**.
-- Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+- Prior architecture-status synchronization checkpoint:
+  `84748af547e9d99ddf5ff0cc0282e5605ab37b66` — **COMPLETED / COMMITTED**.
+- Test-Delta Design readiness: **READY**.
+- Test-Delta Design authorization: **AUTHORIZED BY HUMAN GOVERNANCE**.
+- Test-Delta Design: **AUTHORIZED / NOT YET EXECUTED**.
 - Implementation: **NOT AUTHORIZED**.
 - Selected concrete acquisition API: **NONE**.
 
@@ -370,6 +373,5 @@ than authorization; avoid exposing `ProviderSecret`, raw secret-bearing runtime
 configuration, prompts, responses or request payloads as acquisition metadata;
 and avoid leaking secret-bearing provider internals through result references.
 
-Required next workflow: review and create the stable governance-status
-correction checkpoint, then obtain separate human authorization before
-Test-Delta Design. No successor after this capability is approved.
+Next permissible action: read-only Test-Delta Design against a separately
+verified clean committed HEAD. No successor after this capability is approved.

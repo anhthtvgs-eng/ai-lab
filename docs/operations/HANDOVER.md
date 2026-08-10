@@ -499,6 +499,9 @@ Architecture incorporation: **COMPLETE**.
 Architecture checkpoint:
 `ad60e8d3cf9026822f51b2599435116826f03d22` — **STABLE / COMMITTED**.
 
+Prior architecture-status synchronization checkpoint:
+`84748af547e9d99ddf5ff0cc0282e5605ab37b66` — **COMPLETED / COMMITTED**.
+
 Router remains an orchestrator and operation-scoped borrower. The owning
 runtime scope remains semantic owner and retains lifecycle and final-release
 authority. A neutral boundary supplies already-composed, already-identity-bound
@@ -528,10 +531,11 @@ configuration within approved boundaries. Acquisition metadata must be
 non-secret; runtime identity is correlation metadata rather than authorization;
 and prompts, responses and request payloads must not be included.
 
-Current authorization is **GOVERNANCE STATUS CORRECTION ONLY**.
+Current authorization is **TEST-DELTA DESIGN ONLY**.
 
-- Test-Delta Design readiness: **READY FOR SEPARATE HUMAN AUTHORIZATION**;
-- Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**;
+- Test-Delta Design readiness: **READY**;
+- Test-Delta Design authorization: **AUTHORIZED BY HUMAN GOVERNANCE**;
+- Test-Delta Design: **AUTHORIZED / NOT YET EXECUTED**;
 - implementation: **NOT AUTHORIZED**;
 - selected concrete API: **NONE**.
 
@@ -543,9 +547,9 @@ swap, concurrent or long-lived leases, lazy/streaming/async lifetime,
 Observability/telemetry, AIOps/Self-Healing, MCP/RAG/Agents, provider expansion
 and persistent/global identity remain deferred.
 
-Next permissible action after the exact correction diff is reviewed and a
-stable governance-status correction checkpoint is committed: separate human
-authorization for Test-Delta Design. No successor capability is approved.
+Next authorized action: read-only Test-Delta Design against a separately
+verified clean committed HEAD. Production code modification, test modification
+and implementation remain unauthorized. No successor capability is approved.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.

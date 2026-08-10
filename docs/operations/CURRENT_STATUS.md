@@ -236,12 +236,18 @@ Architecture checkpoint:
 `docs(architecture): define router runtime acquisition ownership` — **STABLE /
 COMMITTED**.
 
+Prior corrective status checkpoint:
+`84748af547e9d99ddf5ff0cc0282e5605ab37b66`
+`docs(governance): synchronize router acquisition architecture status` —
+**COMPLETED / COMMITTED**.
+
 Working tree/index at architecture checkpoint: **CLEAN**.
 
-Current authorization: **GOVERNANCE STATUS CORRECTION ONLY**.
+Current authorization: **TEST-DELTA DESIGN ONLY**.
 
-- Test-Delta Design readiness: **READY FOR SEPARATE HUMAN AUTHORIZATION**;
-- Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**;
+- Test-Delta Design readiness: **READY**;
+- Test-Delta Design authorization: **AUTHORIZED BY HUMAN GOVERNANCE**;
+- Test-Delta Design: **AUTHORIZED / NOT YET EXECUTED**;
 - implementation: **NOT AUTHORIZED**;
 - selected concrete acquisition API: **NONE**.
 
@@ -282,6 +288,6 @@ replacement/hot swap, Observability/telemetry, AIOps/Self-Healing,
 MCP/RAG/Agents, provider expansion and persistent/global identity semantics
 remain deferred and unapproved.
 
-Next permissible action after a stable reviewed governance-status correction
-checkpoint: separate human authorization for Test-Delta Design. Test-Delta and
-implementation are not authorized by this correction.
+Next permissible action: read-only Test-Delta Design against a separately
+verified clean committed HEAD. Production code modification, test modification
+and implementation remain unauthorized.
