@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.2
+document_version: 2.3
 updated: 2026-08-10
 status: Official inheritance record
 ---
@@ -492,11 +492,12 @@ Architecture Gate: **PASS**.
 Selected architecture: **Option D1 — Neutral Runtime Acquisition Boundary
 with Operation-Scoped Borrowed Runtime Access**.
 
-Architecture decision: **D-017**.
+Architecture decision: **D-017 — COMMITTED / AUTHORITATIVE**.
 
-Architecture incorporation: **IN PROGRESS / NOT YET CHECKPOINTED**.
+Architecture incorporation: **COMPLETE**.
 
-Architecture checkpoint: **NOT YET CREATED**.
+Architecture checkpoint:
+`ad60e8d3cf9026822f51b2599435116826f03d22` — **STABLE / COMMITTED**.
 
 Router remains an orchestrator and operation-scoped borrower. The owning
 runtime scope remains semantic owner and retains lifecycle and final-release
@@ -527,10 +528,9 @@ configuration within approved boundaries. Acquisition metadata must be
 non-secret; runtime identity is correlation metadata rather than authorization;
 and prompts, responses and request payloads must not be included.
 
-Current authorization is **ARCHITECTURE INCORPORATION ONLY**.
+Current authorization is **GOVERNANCE STATUS CORRECTION ONLY**.
 
-- Test-Delta Design readiness: **READY AFTER REVIEWED AND COMMITTED
-  ARCHITECTURE CHECKPOINT**;
+- Test-Delta Design readiness: **READY FOR SEPARATE HUMAN AUTHORIZATION**;
 - Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**;
 - implementation: **NOT AUTHORIZED**;
 - selected concrete API: **NONE**.
@@ -543,9 +543,9 @@ swap, concurrent or long-lived leases, lazy/streaming/async lifetime,
 Observability/telemetry, AIOps/Self-Healing, MCP/RAG/Agents, provider expansion
 and persistent/global identity remain deferred.
 
-Next permissible action after the exact architecture diff is reviewed and a
-stable architecture checkpoint is committed: separate human authorization for
-Test-Delta Design. No successor capability is approved.
+Next permissible action after the exact correction diff is reviewed and a
+stable governance-status correction checkpoint is committed: separate human
+authorization for Test-Delta Design. No successor capability is approved.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.

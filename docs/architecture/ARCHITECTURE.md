@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.5
+document_version: 1.6
 updated: 2026-08-10
 status: Official architecture baseline
 ---
@@ -463,9 +463,14 @@ Architecture Gate: **PASS**.
 Selected architecture: **Option D1 — Neutral Runtime Acquisition Boundary
 with Operation-Scoped Borrowed Runtime Access**.
 
-Architecture decision: **D-017**.
+Architecture decision: **D-017 — COMMITTED / AUTHORITATIVE**.
 
-Architecture incorporation: **IN PROGRESS / NOT YET CHECKPOINTED**.
+Architecture incorporation: **COMPLETE**.
+
+Architecture checkpoint:
+`ad60e8d3cf9026822f51b2599435116826f03d22` — **STABLE / COMMITTED**.
+
+Test-Delta Design readiness: **READY FOR SEPARATE HUMAN AUTHORIZATION**.
 
 Test-Delta Design remains **NOT STARTED / NOT AUTHORIZED**. Production and test
 implementation remain **NOT AUTHORIZED**. No concrete acquisition API is

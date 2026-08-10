@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.2
+document_version: 2.3
 updated: 2026-08-10
 status: Official operational status
 ---
@@ -227,16 +227,20 @@ Architecture Gate: **PASS**.
 Selected architecture: **Option D1 — Neutral Runtime Acquisition Boundary
 with Operation-Scoped Borrowed Runtime Access**.
 
-Architecture decision: **D-017**.
+Architecture decision: **D-017 — COMMITTED / AUTHORITATIVE**.
 
-Architecture incorporation: **IN PROGRESS / NOT YET CHECKPOINTED**.
+Architecture incorporation: **COMPLETE**.
 
-Architecture checkpoint: **NOT YET CREATED**.
+Architecture checkpoint:
+`ad60e8d3cf9026822f51b2599435116826f03d22`
+`docs(architecture): define router runtime acquisition ownership` — **STABLE /
+COMMITTED**.
 
-Current authorization: **ARCHITECTURE INCORPORATION ONLY**.
+Working tree/index at architecture checkpoint: **CLEAN**.
 
-- Test-Delta Design readiness: **READY AFTER REVIEWED AND COMMITTED
-  ARCHITECTURE CHECKPOINT**;
+Current authorization: **GOVERNANCE STATUS CORRECTION ONLY**.
+
+- Test-Delta Design readiness: **READY FOR SEPARATE HUMAN AUTHORIZATION**;
 - Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**;
 - implementation: **NOT AUTHORIZED**;
 - selected concrete acquisition API: **NONE**.
@@ -278,6 +282,6 @@ replacement/hot swap, Observability/telemetry, AIOps/Self-Healing,
 MCP/RAG/Agents, provider expansion and persistent/global identity semantics
 remain deferred and unapproved.
 
-Next permissible action after a stable reviewed architecture checkpoint:
-separate human authorization for Test-Delta Design. Test-Delta and
-implementation are not authorized by this incorporation.
+Next permissible action after a stable reviewed governance-status correction
+checkpoint: separate human authorization for Test-Delta Design. Test-Delta and
+implementation are not authorized by this correction.
