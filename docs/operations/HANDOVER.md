@@ -331,6 +331,46 @@ Architecture incorporation: **COMPLETE**.
 
 D-015: **COMMITTED / AUTHORITATIVE**.
 
+### D-015 pre-exposure duplicate-identity validation clarification
+
+Clarification status: **APPROVED / INCORPORATION IN PROGRESS**.
+
+Application composition constructs the complete local candidate
+`ProviderRuntimeBinding` set and validates every identity as non-empty and
+unique within that Application runtime scope before any provider-runtime
+publication. Only after the complete set passes may composition register with
+`ProviderManager`, register with `ProviderLifecycleManager`, expose providers
+or bindings through the Container, or compose/perform canonical Health
+observation.
+
+Validation failure aborts composition before provider/binding exposure, with no
+manager registration side effect and no canonical Health observation. Exact
+exception type, message, helper name and collection representation remain
+implementation/Test-Delta matters. Disposal of constructed but unexposed
+candidates remains deferred.
+
+Application runtime scope remains semantic identity authority and provider
+owner. Composition performs mechanical enforcement only. No new long-lived
+manager, Registry or service, and no multi-provider capability is approved. A
+local pure validation seam and a synthetic two-binding validation test are
+permitted solely to prove the runtime-scope uniqueness invariant. The current
+one-provider path uses the same validation with one candidate.
+
+UUID4 remains only the current Application-path mechanical generator, and
+explicit validation remains required. No global, cross-process, persistence,
+reconstruction, restart or Router-side identity semantics are introduced.
+
+Architecture Clarification Review: **PASS**.
+
+Architecture Clarification Gate: **PASS**.
+
+Duplicate-identity Test-Delta blocker: **RESOLVED AT ARCHITECTURE LEVEL**.
+
+Previous Test-Delta Design Review: **PASS**.
+
+Previous Test-Delta Design Gate: **FAIL**. The Gate is **NOT REEVALUATED** by
+this incorporation.
+
 The selected target is an immutable external `ProviderRuntimeBinding` created
 after Factory construction and before Application-path registration, exposure
 or canonical Health observation. It associates one concrete provider reference
@@ -367,14 +407,15 @@ disposal/deregistration, replacement, identity persistence, Health
 freshness/liveness/history, telemetry, Observability, AIOps and Self-Healing
 remain deferred.
 
-Test-Delta Design readiness: **READY**.
+Test-Delta Design readiness: **READY FOR GATE REEVALUATION AFTER A STABLE
+CLARIFICATION CHECKPOINT**.
 
-Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+Test-Delta Design: **COMPLETE (DESIGN-ONLY)**.
 
 Production implementation and test modification are **NOT AUTHORIZED**. Push
-and remote synchronization remain separately controlled. The next technical
-phase requires separate human authorization for Test-Delta Design against the
-committed D-015 architecture.
+and remote synchronization remain separately controlled. The next permissible
+action after a stable clarification checkpoint is a separately authorized
+Test-Delta Design Gate reevaluation against the clarified D-015 architecture.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.

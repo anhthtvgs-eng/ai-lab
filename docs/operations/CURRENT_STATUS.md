@@ -150,6 +150,9 @@ Architecture status:
 - Architecture Gate: **PASS**;
 - Architecture incorporation: **COMPLETE**;
 - D-015: **COMMITTED / AUTHORITATIVE**;
+- D-015 pre-exposure duplicate-identity clarification: **APPROVED**;
+- clarification incorporation: **IN PROGRESS**;
+- duplicate-identity Test-Delta blocker: **RESOLVED AT ARCHITECTURE LEVEL**;
 - selected composition: immutable external `ProviderRuntimeBinding`;
 - Application runtime scope remains semantic owner and identity authority;
 - UUID4 through the opaque `str` carrier is approved only as the default
@@ -163,9 +166,16 @@ UUID4 is not the platform semantic identity type and creates no authorization,
 persistence, global/cross-process, reconstructed-scope or Router-side identity
 contract. Consumers must remain independent of UUID semantics.
 
-Test-Delta Design readiness: **READY**.
+Test-Delta Design readiness: **READY FOR GATE REEVALUATION AFTER A STABLE
+CLARIFICATION CHECKPOINT**.
 
-Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+Test-Delta Design: **COMPLETE (DESIGN-ONLY)**.
+
+Previous Test-Delta Design Review: **PASS**.
+
+Previous Test-Delta Design Gate: **FAIL** on the duplicate-identity
+pre-exposure validation boundary. The clarification resolves that architecture
+blocker, but the Test-Delta Design Gate is **NOT REEVALUATED**.
 
 Implementation: **NOT AUTHORIZED**.
 

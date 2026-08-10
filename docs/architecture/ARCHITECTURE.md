@@ -323,6 +323,63 @@ with the Container, `ProviderManager` and `ProviderLifecycleManager`.
 `ProviderFactory` remains construction-only. `ProviderLifecycleManager`
 remains lifecycle-delegation authority only.
 
+#### Pre-exposure candidate-set validation clarification
+
+Application composition is mechanically responsible for constructing the
+complete local candidate `ProviderRuntimeBinding` set before provider-runtime
+publication begins. The composition mechanism validates the complete candidate
+set before performing any provider-runtime registration, Container exposure or
+canonical Health composition.
+
+Validation requires:
+
+- every candidate binding has a non-empty, valid opaque runtime-instance
+  identity; and
+- runtime-instance identities are unique within the same Application runtime
+  scope.
+
+The authoritative order is:
+
+`ProviderFactory` construction
+→ runtime identity generation
+→ local candidate binding creation
+→ complete candidate-set validation
+→ `ProviderManager` registration
+→ `ProviderLifecycleManager` registration
+→ Container provider/binding exposure
+→ canonical Health composition or observation
+→ Application readiness decision.
+
+If candidate validation fails, composition fails explicitly before any
+provider or binding is exposed. No `ProviderManager` registration,
+`ProviderLifecycleManager` registration, Container provider/binding exposure
+or canonical Health observation may occur. Exact exception type, message,
+helper name and internal collection representation remain implementation and
+Test-Delta matters. Disposal of constructed but unexposed candidates remains
+deferred.
+
+This validation is mechanical enforcement by the composition root. The
+Application runtime scope remains the semantic identity authority and provider
+owner. Validation grants composition no lifecycle, readiness, routing or
+disposal authority, and grants no additional authority to the Container or
+either manager.
+
+No new long-lived manager, Registry or service is required or approved. A
+composition-local pure validation operation may be used as an implementation
+and test seam. `ProviderRuntimeBinding` remains the only approved runtime
+binding value concept.
+
+The current one-provider production path passes through the same validation as
+a one-element local candidate set. A synthetic two-binding validation test is
+permitted solely to prove runtime-scope uniqueness. This does not approve
+multi-provider configuration, routing, lifecycle orchestration, selection,
+Load Balancer or Failover behavior.
+
+Explicit validation remains required when UUID4 is the mechanical generator.
+Uniqueness is required only within one Application runtime scope; no global,
+cross-process, persistence, reconstruction, restart or Router-side identity
+guarantee is introduced.
+
 ### Application-path identity generation clarification
 
 The authoritative semantic contract remains **opaque immutable

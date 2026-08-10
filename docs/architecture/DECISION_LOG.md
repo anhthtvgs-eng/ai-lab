@@ -88,7 +88,22 @@ status: Official governance record
   freshness/liveness/history, telemetry, Observability/AIOps/Self-Healing and
   other Roadmap-deferred matters remain outside scope. Architecture Design is
   approved and its Gate is PASS; Test-Delta Design and implementation remain
-  separately controlled.
+  separately controlled. D-015 is clarified so Application composition must
+  construct the complete local candidate `ProviderRuntimeBinding` set and
+  validate non-empty identities plus identity uniqueness within that
+  Application runtime scope before any `ProviderManager` registration,
+  `ProviderLifecycleManager` registration, Container provider/binding exposure
+  or canonical Health composition. Only a fully valid candidate set may be
+  published. Validation failure aborts composition with no provider/binding
+  exposure, manager registration side effect or Health observation. This is
+  mechanical enforcement by composition and does not transfer semantic
+  identity authority, provider ownership, lifecycle authority or readiness
+  authority from the Application runtime scope. No new long-lived manager,
+  Registry or service and no multi-provider capability is approved; a local
+  pure validation operation and synthetic two-binding validation test are
+  permitted solely to enforce the runtime-scope invariant. Explicit validation
+  remains required with UUID4. Exact exception/API/internal collection details
+  and disposal of constructed but unexposed candidates remain deferred.
 
 ## PROPOSED / NOT APPROVED
 Any proposed roadmap expansion, future module list or new numbering without explicit approval remains non-authoritative.
