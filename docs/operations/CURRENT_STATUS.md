@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
 document_version: 2.3
-updated: 2026-08-10
+updated: 2026-08-11
 status: Official operational status
 ---
 
@@ -9,23 +9,23 @@ status: Official operational status
 
 ## CURRENT VERIFIED CHECKPOINT
 - Branch: `main`
-- Governance checkpoint: `db0a614487ce126bd49b5b978be0a2002f44a1b3`
-- Architecture checkpoint: `3cfab4977feff263da4c7fe66d507324d9e1343d`
-- Architecture-status checkpoint: `855182a7d20114964700d2ec82cb6035a51bbbca`
-- Architecture-clarification checkpoint:
-  `b632c09bac2c91ce52082591539fea2ed3eb3d8d`
+- Capability: **Router Runtime Acquisition & Execution Ownership Definition**
+- Capability status: **CLOSED / COMPLETE**
+- Governance checkpoint: `91408e61b7b9b7322106b1bfbd4027ec0b225599`
+- Architecture checkpoint: `ad60e8d3cf9026822f51b2599435116826f03d22`
+- Architecture-status checkpoint: `84748af547e9d99ddf5ff0cc0282e5605ab37b66`
+- Test-Delta authorization checkpoint:
+  `380c0b647730f69a160a250bf9e69a0e09592eb9`
 - Technical implementation checkpoint:
-  `feb89bbcdcf47370f0063f1e72a6820d3e92716e`
-- Technical commit: `feat(application): bind runtime identity to canonical health`
-- Target-contract tests: **29 passed**
-- Relevant compatibility regression: **52 passed**
-- Full regression: **102 passed**
+  `c4d1c92d8254045569a0b4805d99b1747dd2c61f`
+- Technical commit: `feat(router): acquire owned runtime for execution`
+- Target-contract tests: **25 passed**
+- Relevant compatibility regression: **118 passed**
+- Full regression: **119 passed**
 - Failures/skips/xfails/errors: **0 / 0 / 0 / 0**
-- Regression delta: **+15 tests, 0 regressions**
+- Regression delta: **+17 tests, 0 regressions**
 - Architecture Design: **COMPLETE**
 - Architecture Gate: **PASS**
-- Architecture clarification: **COMPLETE**
-- Architecture Clarification Gate: **PASS**
 - Test-Delta Design Gate: **PASS**
 - Implementation: **COMPLETE**
 - Post-Implementation Architecture Gate: **PASS**
@@ -40,7 +40,7 @@ status: Official operational status
 - Local `main` at pre-write verification: ahead of `origin/main` by 5, behind by 0
 - Pre-commit quality hooks: **PASS**
 
-Remote synchronization: **NOT YET PERFORMED / NOT SYNCHRONIZED**. The current
+Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**. The current
 Git HEAD and divergence must always be verified directly from the repository.
 
 ## CLOSED
@@ -200,7 +200,7 @@ Remote synchronization: **NOT YET PERFORMED / NOT SYNCHRONIZED**.
 
 No further implementation is authorized by this closure update.
 
-## NEXT APPROVED CAPABILITY
+## CLOSED — ROUTER RUNTIME ACQUISITION & EXECUTION OWNERSHIP DEFINITION
 
 **Router Runtime Acquisition & Execution Ownership Definition**.
 
@@ -243,15 +243,35 @@ Prior corrective status checkpoint:
 
 Working tree/index at architecture checkpoint: **CLEAN**.
 
-Current authorization: **TEST-DELTA DESIGN ONLY**.
+Capability status: **CLOSED / COMPLETE**.
 
-- Test-Delta Design readiness: **READY**;
-- Test-Delta Design authorization: **AUTHORIZED BY HUMAN GOVERNANCE**;
-- Test-Delta Design: **AUTHORIZED / NOT YET EXECUTED**;
-- implementation: **NOT AUTHORIZED**;
-- selected concrete acquisition API: **NONE**.
+- Test-Delta Design: **COMPLETE**;
+- Test-Delta Design Gate: **PASS**;
+- implementation: **COMPLETE**;
+- Post-Implementation Architecture Gate: **PASS**;
+- Implementation Review: **PASS**;
+- technical checkpoint:
+  `c4d1c92d8254045569a0b4805d99b1747dd2c61f`;
+- selected public acquisition API: **NONE**.
 
-The approved capability will define Router runtime acquisition versus
+Recorded technical evidence:
+
+- targeted tests: **25 passed**;
+- relevant regression: **118 passed**;
+- full regression: **119 passed**;
+- previous baseline: **102 passed**;
+- regression delta: **+17 tests, 0 regressions**;
+- py_compile: **PASS**;
+- Ruff lint and format: **PASS**;
+- Black: **PASS**;
+- isort: **PASS**;
+- technical commit diff check: **PASS**;
+- manual lifecycle test: **PASS**;
+- worktree/index at technical checkpoint: **CLEAN**.
+
+Tests executed during governance closure synchronization: **NONE**.
+
+The completed capability establishes Router runtime acquisition versus
 construction, semantic ownership, lifecycle authority, runtime identity
 availability, initialization/start eligibility, route/execution result
 borrowing and lifetime, final-release authority, unavailable-runtime failure
@@ -264,14 +284,14 @@ restricted access for one synchronous execution. Router borrows access only
 for that operation, performs no lifecycle transition and returns an eager
 execution value rather than a raw provider as the target contract.
 
-Current direct provider construction is **REJECT AS TARGET** and
-`route() -> BaseProvider` is **MIGRATE**. Compatibility treatment is not yet
-designed, and acquisition failure has no target-path direct-construction
-fallback. Registry remains a definition catalog; ProviderManager remains
-non-owning and is not automatically acquisition authority. No concrete API is
-selected.
+Direct provider construction is **REJECTED ON THE TARGET PATH** and
+`route() -> BaseProvider` has been migrated to an eager execution result.
+Compatibility-only `health()` and `performance()` remain unchanged, and
+acquisition failure has no target-path direct-construction fallback. Registry
+remains a definition catalog; ProviderManager remains non-owning and is not
+acquisition authority. No public acquisition API is selected.
 
-Application/Router production wiring, Router canonical Health/Metrics,
+Router canonical Health/Metrics,
 Application Metrics, selection, Failover, Load Balancing, retry redesign,
 disposal/deregistration, restart/reconstruction, replacement/hot swap,
 Observability/telemetry, AIOps/Self-Healing, MCP/RAG/Agents, provider expansion
@@ -288,6 +308,12 @@ replacement/hot swap, Observability/telemetry, AIOps/Self-Healing,
 MCP/RAG/Agents, provider expansion and persistent/global identity semantics
 remain deferred and unapproved.
 
-Next permissible action: read-only Test-Delta Design against a separately
-verified clean committed HEAD. Production code modification, test modification
-and implementation remain unauthorized.
+Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
+
+No further implementation is authorized by this closure.
+
+Next approved capability: **KHÔNG ĐỦ DỮ LIỆU**.
+
+Next permissible action: review, stage and commit this governance closure under
+separate human authorization, then perform remote synchronization only if
+separately authorized.

@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
 document_version: 2.3
-updated: 2026-08-10
+updated: 2026-08-11
 status: Official inheritance record
 ---
 
@@ -18,17 +18,16 @@ Git → stable checkpoint/history.
 Architecture Baseline/ADR → boundaries/direction.
 
 ## LAST TECHNICAL CHECKPOINT
-`feb89bbcdcf47370f0063f1e72a6820d3e92716e feat(application): bind runtime
-identity to canonical health`
+`c4d1c92d8254045569a0b4805d99b1747dd2c61f feat(router): acquire owned
+runtime for execution`
 
-Target-contract tests: 29 passed.
-Relevant compatibility regression: 52 passed.
-Full regression: 102 passed.
+Target-contract tests: 25 passed.
+Relevant compatibility regression: 118 passed.
+Full regression: 119 passed.
 Failures/skips/xfails/errors: 0 / 0 / 0 / 0.
-Regression delta: +15 tests, 0 regressions.
+Regression delta: +17 tests, 0 regressions.
 Pre-commit hooks: PASS.
 Architecture Gate: PASS.
-Architecture Clarification Gate: PASS.
 Test-Delta Design Gate: PASS.
 Post-Implementation Architecture Gate: PASS.
 Implementation Review: PASS.
@@ -37,28 +36,23 @@ Worktree/index at technical checkpoint: CLEAN.
 
 ## GOVERNANCE CHECKPOINT
 
-`db0a614487ce126bd49b5b978be0a2002f44a1b3 docs(governance): approve
-application identity health composition`
+`91408e61b7b9b7322106b1bfbd4027ec0b225599 docs(governance): approve router
+runtime acquisition ownership`
 
 Architecture checkpoint:
 
-`3cfab4977feff263da4c7fe66d507324d9e1343d docs(architecture): define
-application identity health composition`
+`ad60e8d3cf9026822f51b2599435116826f03d22 docs(architecture): define router
+runtime acquisition ownership`
 
 Architecture status checkpoint:
 
-`855182a7d20114964700d2ec82cb6035a51bbbca docs(governance): synchronize
-architecture checkpoint status`
-
-Architecture clarification checkpoint:
-
-`b632c09bac2c91ce52082591539fea2ed3eb3d8d docs(architecture): clarify
-pre-exposure identity validation`
+`84748af547e9d99ddf5ff0cc0282e5605ab37b66 docs(governance): synchronize
+router acquisition architecture status`
 
 Technical checkpoint:
 
-`feb89bbcdcf47370f0063f1e72a6820d3e92716e feat(application): bind runtime
-identity to canonical health`
+`c4d1c92d8254045569a0b4805d99b1747dd2c61f feat(router): acquire owned
+runtime for execution`
 
 At verification time:
 
@@ -67,7 +61,7 @@ At verification time:
 - cached diff was clean;
 - local `main` was ahead of `origin/main` by 5 and behind by 0.
 
-Remote synchronization: **NOT YET PERFORMED / NOT SYNCHRONIZED**. The live Git
+Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**. The live Git
 HEAD and remote divergence must be verified directly from the repository.
 
 ## PRIOR CLOSED CAPABILITY
@@ -454,7 +448,7 @@ Remote synchronization: **NOT YET PERFORMED / NOT SYNCHRONIZED**.
 
 No further implementation is authorized by this closure update.
 
-## NEXT APPROVED CAPABILITY
+## CLOSED — ROUTER RUNTIME ACQUISITION & EXECUTION OWNERSHIP DEFINITION
 
 **Router Runtime Acquisition & Execution Ownership Definition**.
 
@@ -510,34 +504,52 @@ the Application object or its Container/manager internals.
 
 Borrow lifetime is one synchronous acquisition/execution operation. Router
 drops its local access at completion and returns an eager execution value. No
-general disposal or explicit release API is required. Current direct
-construction is **REJECT AS TARGET**, `route() -> BaseProvider` is **MIGRATE**,
-and no target-path direct-construction fallback is permitted after acquisition
+general disposal or explicit release API is required. Direct construction is
+**REJECTED ON THE TARGET PATH**, `route()` now returns an eager execution
+result, and no target-path direct-construction fallback occurs after acquisition
 failure. Registry remains a definition catalog and ProviderManager is not
-promoted to acquisition authority.
+promoted to acquisition authority. Legacy `health()` and `performance()` remain
+compatibility-only surfaces.
 
-No concrete acquisition class, protocol, module, method, exception hierarchy
-or compatibility adapter is selected.
+No public acquisition API or compatibility adapter is selected. The committed
+internal access value and callable boundary remain limited to D-017.
 
-Explicitly deferred are Router rewrite and production wiring; canonical Router
-Health/Metrics; Application Metrics; selection, Failover, Load Balancing and
+Explicitly deferred are canonical Router Health/Metrics; Application Metrics;
+selection, Failover, Load Balancing and
 retry redesign; disposal/deregistration; restart/reconstruction; replacement,
 hot swap and versioning; multi-provider configuration and provider expansion;
 MCP/RAG/Agents; Observability and telemetry export; AIOps/Self-Healing; and
 persistent, serialized or global/cross-process identity.
 
-Future acquisition design must keep credentials and secret-bearing runtime
+The implemented acquisition boundary keeps credentials and secret-bearing runtime
 configuration within approved boundaries. Acquisition metadata must be
 non-secret; runtime identity is correlation metadata rather than authorization;
 and prompts, responses and request payloads must not be included.
 
-Current authorization is **TEST-DELTA DESIGN ONLY**.
+Capability status: **CLOSED / COMPLETE**.
 
-- Test-Delta Design readiness: **READY**;
-- Test-Delta Design authorization: **AUTHORIZED BY HUMAN GOVERNANCE**;
-- Test-Delta Design: **AUTHORIZED / NOT YET EXECUTED**;
-- implementation: **NOT AUTHORIZED**;
-- selected concrete API: **NONE**.
+- Test-Delta Design: **COMPLETE**;
+- Test-Delta Design Gate: **PASS**;
+- implementation: **COMPLETE**;
+- Post-Implementation Architecture Gate: **PASS**;
+- Implementation Review: **PASS**;
+- technical checkpoint:
+  `c4d1c92d8254045569a0b4805d99b1747dd2c61f`;
+- selected public acquisition API: **NONE**.
+
+Recorded technical evidence:
+
+- targeted tests: **25 passed**;
+- relevant regression: **118 passed**;
+- full regression: **119 passed**;
+- previous baseline: **102 passed**;
+- regression delta: **+17 tests, 0 regressions**;
+- py_compile, Ruff lint/format, Black and isort: **PASS**;
+- technical commit diff check: **PASS**;
+- manual lifecycle smoke test: **PASS**;
+- worktree/index at technical checkpoint: **CLEAN**.
+
+Tests executed during governance closure synchronization: **NONE**.
 
 Router canonical Health/Metrics and Application Metrics remain deferred. If
 Router Health is approved later, it must observe the exact acquired runtime and
@@ -547,9 +559,15 @@ swap, concurrent or long-lived leases, lazy/streaming/async lifetime,
 Observability/telemetry, AIOps/Self-Healing, MCP/RAG/Agents, provider expansion
 and persistent/global identity remain deferred.
 
-Next authorized action: read-only Test-Delta Design against a separately
-verified clean committed HEAD. Production code modification, test modification
-and implementation remain unauthorized. No successor capability is approved.
+Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
+
+No further implementation is authorized by this closure.
+
+Next approved capability: **KHÔNG ĐỦ DỮ LIỆU**.
+
+Next permissible action: review, stage and commit this governance closure under
+separate human authorization, then perform remote synchronization only if
+separately authorized. No successor capability is approved.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.

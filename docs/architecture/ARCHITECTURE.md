@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
 document_version: 1.6
-updated: 2026-08-10
+updated: 2026-08-11
 status: Official architecture baseline
 ---
 
@@ -454,6 +454,8 @@ separately controlled and are not authorized by this architecture approval.
 
 ## ROUTER RUNTIME ACQUISITION AND EXECUTION OWNERSHIP
 
+Capability status: **CLOSED / COMPLETE**.
+
 Architecture Design: **COMPLETE / HUMAN APPROVED**.
 
 Architecture Design Review: **PASS**.
@@ -477,32 +479,37 @@ Test-Delta Design readiness: **READY**.
 
 Test-Delta Design authorization: **AUTHORIZED BY HUMAN GOVERNANCE**.
 
-Test-Delta Design is **AUTHORIZED / NOT YET EXECUTED** and may begin only from
-a separately verified clean committed checkpoint. Production implementation
-and test modification remain **NOT AUTHORIZED**. No concrete acquisition API is
-selected.
+Test-Delta Design: **COMPLETE**.
+
+Test-Delta Design Gate: **PASS**.
+
+Technical implementation: **COMPLETE** at
+`c4d1c92d8254045569a0b4805d99b1747dd2c61f`.
+
+Post-Implementation Architecture Review: **PASS**.
+
+Post-Implementation Architecture Gate: **PASS**.
+
+Implementation Review: **PASS**.
 
 ### Current implementation fact
 
-The current Router path is:
+The authoritative `ProviderRouter.route()` path now receives a neutral
+owner-backed acquisition dependency composed from the existing validated
+`ProviderRuntimeBinding`. Acquisition returns immutable operation-scoped
+restricted access carrying the already-bound opaque runtime identity and the
+existing synchronous `BaseProvider.generate()` execution capability.
 
-`ProviderRegistry implementation class`
-→ `ProviderRouter._create_provider()`
-→ direct `provider_class()` construction
-→ transient unmanaged provider.
+Router neither constructs nor lifecycle-manages the target runtime. Acquisition
+before lifecycle start and after terminal shutdown fails closed; acquisition and
+execution errors crossing Router are sanitized. `route()` returns the eager
+execution result, not `BaseProvider`, and acquisition failure has no Registry or
+direct-construction fallback.
 
-Each Router operation may construct new provider objects. These objects do not
-participate in the Application `ProviderRuntimeBinding`, `ProviderManager` or
-`ProviderLifecycleManager` graph, receive no bound runtime-instance identity,
-and are not initialized, started, stopped or shut down by an approved owning
-scope. Router Health passes no runtime identity, Router Metrics use name-only
-compatibility, and `route()` returns a raw provider reference whose ownership
-and lifetime are implicit.
-
-This behavior is a repository implementation fact. Direct Router construction
-is **REJECT AS TARGET** and may only be temporarily tolerated or migrated by a
-future separately authorized implementation transition. Target-path
-acquisition failure must not silently fall back to direct construction.
+Legacy Router `health()` and `performance()` remain compatibility-only surfaces.
+Any transient direct construction retained behind those surfaces is not part of
+the authoritative D-017 execution path and was not redesigned by this
+capability.
 
 ### Approved target flow
 
@@ -617,10 +624,9 @@ synchronous operation. Router returns an eager execution value, which may
 outlive the call under its own result contract. The caller receives no provider
 ownership, lifecycle authority or final-release authority.
 
-Current `route() -> BaseProvider` is **MIGRATE / REJECT AS TARGET**. Temporary
-compatibility treatment may be evaluated by a future authorized Test-Delta
-Design, but no adapter or migration API is selected here. Lazy, streaming or
-asynchronous results require a future explicit lifetime contract.
+The former `route() -> BaseProvider` behavior is **MIGRATED / REJECTED AS
+TARGET**. No raw-provider compatibility adapter was introduced. Lazy, streaming
+or asynchronous results require a future explicit lifetime contract.
 
 ### Final release and disposal boundary
 
@@ -684,17 +690,16 @@ No security, authorization, lease or telemetry token is introduced.
 - canonical ProviderHealth and ProviderMetrics contracts: **PRESERVE**;
 - Router direct provider construction: **REJECT AS TARGET / DEPRECATE OR
   MIGRATE LATER**;
-- `route() -> BaseProvider`: **MIGRATE**;
+- `route() -> BaseProvider`: **MIGRATED / REJECTED AS TARGET**;
 - Router name-only Health/Metrics: **COMPATIBILITY BEHAVIOR / NOT CANONICAL
   TARGET**;
-- existing Router tests: **MIGRATION IMPACT EXPECTED / TEST-DELTA NOT YET
-  DESIGNED**;
+- existing Router tests: **MIGRATED FOR D-017 TARGET / COMPATIBILITY RETAINED**;
 - Application, Health/Metrics and lifecycle tests: **PRESERVE**;
 - Failover and Load Balancer: **OUT OF SCOPE**.
 
-### Future testable architecture invariants
+### Implemented and tested architecture invariants
 
-Future Test-Delta Design must be able to prove that Router never becomes owner;
+The committed Test-Delta proves that Router never becomes owner;
 the target path does not directly construct providers; Registry remains a
 definition catalog; acquisition returns already-composed, identity-bound and
 lifecycle-eligible access; Router never generates identity or invokes lifecycle
@@ -707,15 +712,18 @@ metadata excludes secrets; errors are sanitized; D-015 Application invariants
 remain unchanged; and Failover, Load Balancer and Metrics behavior is not
 expanded.
 
-These are architecture-level invariants only. Exact test files, fixtures,
-RED/GREEN sequence and Test-Delta Gate remain unauthorized.
+The Test-Delta Design Gate, post-implementation Architecture Gate and
+Implementation Review are **PASS**. Recorded evidence is 25 targeted tests, 118
+relevant regression tests and 119 full-regression tests, with +17 tests and zero
+regressions from the previous 102-test baseline.
 
 ### Explicitly deferred and non-decisions
 
-No concrete acquisition API, compatibility adapter, exception type, retry
+No public acquisition API, compatibility adapter, exception hierarchy, retry
 behavior, selection policy, Router canonical Health/Metrics composition,
 Metrics recording, Failover, Load Balancer, disposal/deregistration API,
 restart/reconstruction, replacement/hot swap/versioning, concurrent acquisition,
 long-lived lease, lazy/streaming/async result contract, identity persistence or
 global semantics, Observability, AIOps, Self-Healing, MCP, RAG, Agents or vendor
-integration is selected or authorized.
+integration is selected or authorized. The committed internal acquisition/access
+implementation does not authorize any of these deferred capabilities.

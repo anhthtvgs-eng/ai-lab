@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
 document_version: 2.0
-updated: 2026-08-10
+updated: 2026-08-11
 status: Official roadmap record
 ---
 
@@ -268,11 +268,11 @@ Remote synchronization: **NOT YET PERFORMED / NOT SYNCHRONIZED**.
 
 No further implementation is authorized by this closure update.
 
-## NEXT APPROVED CAPABILITY
+## CLOSED — ROUTER RUNTIME ACQUISITION & EXECUTION OWNERSHIP DEFINITION
 
 **Router Runtime Acquisition & Execution Ownership Definition**.
 
-Status: **APPROVED FOR GOVERNANCE / PRE-ARCHITECTURE PHASE**.
+Status: **CLOSED / COMPLETE**.
 
 Identifier: **NONE**. This capability has no OI, milestone, phase or D-number
 as a capability identifier and must not be treated as OI-002.
@@ -358,20 +358,43 @@ authoritative incorporation are complete at the stable architecture checkpoint
   `84748af547e9d99ddf5ff0cc0282e5605ab37b66` — **COMPLETED / COMMITTED**.
 - Test-Delta Design readiness: **READY**.
 - Test-Delta Design authorization: **AUTHORIZED BY HUMAN GOVERNANCE**.
-- Test-Delta Design: **AUTHORIZED / NOT YET EXECUTED**.
-- Implementation: **NOT AUTHORIZED**.
-- Selected concrete acquisition API: **NONE**.
+- Test-Delta Design: **COMPLETE**.
+- Test-Delta Design Gate: **PASS**.
+- Implementation: **COMPLETE**.
+- Post-Implementation Architecture Review: **PASS**.
+- Post-Implementation Architecture Gate: **PASS**.
+- Implementation Review: **PASS**.
+- Technical checkpoint:
+  `c4d1c92d8254045569a0b4805d99b1747dd2c61f` — **STABLE / COMMITTED**.
+- Selected public acquisition API: **NONE**.
+
+Technical closure evidence:
+
+- recorded targeted tests: **25 passed**;
+- recorded relevant regression: **118 passed**;
+- recorded full regression: **119 passed**;
+- previous full-regression baseline: **102 passed**;
+- regression delta: **+17 tests, 0 regressions**;
+- py_compile, Ruff lint/format, Black and isort: **PASS**;
+- manual lifecycle smoke test: **PASS**;
+- technical commit diff check: **PASS**;
+- worktree/index at technical checkpoint: **CLEAN**.
 
 Router remains an orchestrator, not automatically the Application-path
 semantic owner, general provider owner, lifecycle authority, final-release
-authority or identity authority. Current Router direct construction remains a
-repository implementation fact, not approved target architecture.
+authority or identity authority. The authoritative `route()` path now uses
+owner-backed neutral acquisition and returns an eager execution result. Direct
+construction remains confined to compatibility-only Router surfaces and is not
+used as target-path fallback.
 
-Future acquisition design must keep credentials within approved secret/config
+The implemented acquisition boundary keeps credentials within approved secret/config
 boundaries; treat runtime identity as non-secret correlation metadata rather
 than authorization; avoid exposing `ProviderSecret`, raw secret-bearing runtime
 configuration, prompts, responses or request payloads as acquisition metadata;
 and avoid leaking secret-bearing provider internals through result references.
 
-Next permissible action: read-only Test-Delta Design against a separately
-verified clean committed HEAD. No successor after this capability is approved.
+Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
+
+Next approved capability: **KHÔNG ĐỦ DỮ LIỆU**.
+
+No successor capability is approved by this closure.
