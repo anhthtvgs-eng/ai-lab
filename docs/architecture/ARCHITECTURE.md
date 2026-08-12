@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.6
-updated: 2026-08-11
+document_version: 1.7
+updated: 2026-08-12
 status: Official architecture baseline
 ---
 
@@ -486,6 +486,12 @@ Test-Delta Design Gate: **PASS**.
 Technical implementation: **COMPLETE** at
 `c4d1c92d8254045569a0b4805d99b1747dd2c61f`.
 
+Historical closure is preserved at
+`4fccbf7869b91494ed968aad5933459357216310`. A post-closure
+**D-017 TECHNICAL CONFORMANCE CORRECTION** completed at
+`c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e`; D-017 conformance is
+**RESTORED** without changing this architecture decision.
+
 Post-Implementation Architecture Review: **PASS**.
 
 Post-Implementation Architecture Gate: **PASS**.
@@ -497,14 +503,18 @@ Implementation Review: **PASS**.
 The authoritative `ProviderRouter.route()` path now receives a neutral
 owner-backed acquisition dependency composed from the existing validated
 `ProviderRuntimeBinding`. Acquisition returns immutable operation-scoped
-restricted access carrying the already-bound opaque runtime identity and the
-existing synchronous `BaseProvider.generate()` execution capability.
+restricted access carrying immutable `logical_provider_identity` and the
+already-bound opaque `runtime_instance_identity` together with the existing
+synchronous `BaseProvider.generate()` execution capability. The owner-backed
+boundary derives the logical identity from the authoritative bound provider and
+the runtime identity from `ProviderRuntimeBinding`.
 
-Router neither constructs nor lifecycle-manages the target runtime. Acquisition
-before lifecycle start and after terminal shutdown fails closed; acquisition and
-execution errors crossing Router are sanitized. `route()` returns the eager
-execution result, not `BaseProvider`, and acquisition failure has no Registry or
-direct-construction fallback.
+Router generates neither identity, performs no Registry rediscovery and
+receives no raw `BaseProvider`. Router neither constructs nor lifecycle-manages
+the target runtime. Acquisition before lifecycle start and after terminal
+shutdown fails closed; acquisition and execution errors crossing Router are
+sanitized. `route()` returns the eager execution result, not `BaseProvider`, and
+acquisition failure has no Registry or direct-construction fallback.
 
 Legacy Router `health()` and `performance()` remain compatibility-only surfaces.
 Any transient direct construction retained behind those surfaces is not part of
@@ -716,6 +726,14 @@ The Test-Delta Design Gate, post-implementation Architecture Gate and
 Implementation Review are **PASS**. Recorded evidence is 25 targeted tests, 118
 relevant regression tests and 119 full-regression tests, with +17 tests and zero
 regressions from the previous 102-test baseline.
+
+The post-closure correlation correction records 56 targeted tests, 110 relevant
+regression tests and 123 full-regression tests, with +4 tests and zero
+regressions from the previous 119-test baseline. Correction Architecture, Code
+and Implementation Reviews are **PASS**. Ownership, lifecycle, final-release,
+restricted-access, eager-result and security boundaries remain unchanged, and
+no Health, Metrics, selection, Failover or Load Balancer architecture is
+introduced.
 
 ### Explicitly deferred and non-decisions
 

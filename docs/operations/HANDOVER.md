@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.3
-updated: 2026-08-11
+document_version: 2.4
+updated: 2026-08-12
 status: Official inheritance record
 ---
 
@@ -457,11 +457,17 @@ Governance status: **APPROVED / INCORPORATED LOCALLY**.
 No OI, milestone, phase or capability identifier is assigned. The capability
 is not OI-002.
 
-Last closed capability: **Application Runtime Identity Binding & Canonical
-Health Composition**.
+Last closed capability: **Router Runtime Acquisition & Execution Ownership
+Definition**.
 
-Last synchronized closure checkpoint:
-`2c608cb269403121d02c45108024d13a13fdeca0`.
+Historical D-017 closure checkpoint:
+`4fccbf7869b91494ed968aad5933459357216310` — **SYNCHRONIZED / PRESERVED**.
+
+Post-closure corrective technical checkpoint:
+`c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e` — **COMPLETE LOCALLY / NOT YET
+SYNCHRONIZED**.
+
+Governance synchronization: **IN PROGRESS / NOT YET CHECKPOINTED**.
 
 Objective: define how Router obtains an already valid provider runtime for one
 execution; who retains ownership, lifecycle and final-release authority; how
@@ -526,6 +532,16 @@ configuration within approved boundaries. Acquisition metadata must be
 non-secret; runtime identity is correlation metadata rather than authorization;
 and prompts, responses and request payloads must not be included.
 
+Post-closure **D-017 TECHNICAL CONFORMANCE CORRECTION** restores the approved
+canonical acquisition pair
+`(logical_provider_identity, runtime_instance_identity)`. Immutable restricted
+access carries both identities plus synchronous execution capability. The
+owner-backed boundary derives logical identity from the authoritative bound
+provider and runtime identity from `ProviderRuntimeBinding`; Router generates
+neither, performs no Registry rediscovery and receives no raw `BaseProvider`.
+Ownership, lifecycle, final-release, orchestration and security boundaries are
+unchanged. This is not a new capability and has no new D-number, OI or milestone.
+
 Capability status: **CLOSED / COMPLETE**.
 
 - Test-Delta Design: **COMPLETE**;
@@ -549,6 +565,22 @@ Recorded technical evidence:
 - manual lifecycle smoke test: **PASS**;
 - worktree/index at technical checkpoint: **CLEAN**.
 
+Corrective technical evidence:
+
+- targeted tests: **56 passed**;
+- relevant regression: **110 passed**;
+- full regression: **123 passed**;
+- previous baseline: **119 passed**;
+- correction delta: **+4 tests, 0 regressions**;
+- failures/skips/xfails/errors: **0 / 0 / 0 / 0**;
+- py_compile, Ruff lint/format, Black and isort: **PASS**;
+- corrective commit diff check: **PASS**;
+- Correction Architecture Review: **PASS**;
+- Correction Code Review: **PASS**;
+- Correction Implementation Review: **PASS**.
+
+Tests executed during this governance synchronization: **NONE**.
+
 Tests executed during governance closure synchronization: **NONE**.
 
 Router canonical Health/Metrics and Application Metrics remain deferred. If
@@ -559,15 +591,20 @@ swap, concurrent or long-lived leases, lazy/streaming/async lifetime,
 Observability/telemetry, AIOps/Self-Healing, MCP/RAG/Agents, provider expansion
 and persistent/global identity remain deferred.
 
-Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
+Historical closure remote status: **SYNCHRONIZED**.
+
+Corrective checkpoint remote status: **NOT YET SYNCHRONIZED**. Stored local
+tracking state at governance pre-write verification is **1 ahead / 0 behind**;
+no fetch or live remote verification was performed.
 
 No further implementation is authorized by this closure.
 
 Next approved capability: **KHÔNG ĐỦ DỮ LIỆU**.
 
-Next permissible action: review, stage and commit this governance closure under
-separate human authorization, then perform remote synchronization only if
-separately authorized. No successor capability is approved.
+Next permissible action: review this governance synchronization diff and, only
+under separate human authorization, stage and create its governance checkpoint.
+Remote synchronization remains separately controlled. No successor capability
+is approved.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.

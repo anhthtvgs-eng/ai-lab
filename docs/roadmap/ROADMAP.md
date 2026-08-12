@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.0
-updated: 2026-08-11
+document_version: 2.1
+updated: 2026-08-12
 status: Official roadmap record
 ---
 
@@ -27,14 +27,20 @@ Boundary:
 
 ## CURRENT POSITION
 
-Capability vừa đóng: **Application Runtime Identity Binding & Canonical Health
-Composition**.
+Capability vừa đóng: **Router Runtime Acquisition & Execution Ownership
+Definition**.
 
-Technical checkpoint:
-`feb89bbcdcf47370f0063f1e72a6820d3e92716e feat(application): bind runtime
-identity to canonical health`.
+Historical closure checkpoint:
+`4fccbf7869b91494ed968aad5933459357216310`.
 
-This capability has no Milestone/OI identifier and is not OI-002.
+A later **D-017 TECHNICAL CONFORMANCE CORRECTION** completed locally at
+`c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e` to restore the approved
+`(logical_provider_identity, runtime_instance_identity)` acquisition
+correlation pair. This correction is not a new capability, OI, milestone or
+D-number. Governance synchronization is in progress and the corrective
+checkpoint is not yet synchronized with the stored `origin/main`.
+
+Next approved capability: **KHÔNG ĐỦ DỮ LIỆU**.
 
 ## CLOSED — PROVIDER OWNERSHIP / INSTANCE MODEL CLARIFICATION — OI-001
 
@@ -380,6 +386,44 @@ Technical closure evidence:
 - technical commit diff check: **PASS**;
 - worktree/index at technical checkpoint: **CLEAN**.
 
+### Post-closure D-017 technical conformance correction
+
+The historical capability closure remains immutable at
+`4fccbf7869b91494ed968aad5933459357216310` and was synchronized with
+`origin/main` before the later correction.
+
+The corrective technical checkpoint is
+`c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e`
+`fix(router): preserve acquisition correlation identity`.
+
+Correction status: **COMPLETE**. D-017 conformance: **RESTORED**.
+
+`ProviderRuntimeAccess` now preserves immutable non-secret
+`logical_provider_identity` and `runtime_instance_identity` values together
+with restricted synchronous execution access. The owner-backed acquisition
+boundary derives logical identity from the authoritative bound provider and
+runtime identity from `ProviderRuntimeBinding`. Router generates neither,
+performs no Registry rediscovery and receives no raw `BaseProvider`.
+
+Correction evidence:
+
+- targeted tests: **56 passed**;
+- relevant regression: **110 passed**;
+- full regression: **123 passed**;
+- previous baseline: **119 passed**;
+- correction delta: **+4 tests, 0 regressions**;
+- failures/errors/skips/xfails: **0 / 0 / 0 / 0**;
+- py_compile, Ruff lint/format, Black and isort: **PASS**;
+- Correction Architecture Review: **PASS**;
+- Correction Code Review: **PASS**;
+- Correction Implementation Review: **PASS**;
+- corrective commit diff check: **PASS**.
+
+The correction changes no ownership, lifecycle, final-release, Router
+orchestration, restricted-access or security boundary and introduces no Router
+Health/Metrics, selection, Failover, Load Balancing, disposal, restart or
+Observability capability.
+
 Router remains an orchestrator, not automatically the Application-path
 semantic owner, general provider owner, lifecycle authority, final-release
 authority or identity authority. The authoritative `route()` path now uses
@@ -393,7 +437,11 @@ than authorization; avoid exposing `ProviderSecret`, raw secret-bearing runtime
 configuration, prompts, responses or request payloads as acquisition metadata;
 and avoid leaking secret-bearing provider internals through result references.
 
-Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
+Historical closure remote status: **SYNCHRONIZED**.
+
+Corrective technical checkpoint remote status: **NOT YET SYNCHRONIZED**.
+Stored local tracking state at governance pre-write verification: **1 ahead / 0
+behind**. No live remote verification was performed during this synchronization.
 
 Next approved capability: **KHÔNG ĐỦ DỮ LIỆU**.
 

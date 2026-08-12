@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.3
-updated: 2026-08-11
+document_version: 2.4
+updated: 2026-08-12
 status: Official operational status
 ---
 
@@ -19,11 +19,21 @@ status: Official operational status
 - Technical implementation checkpoint:
   `c4d1c92d8254045569a0b4805d99b1747dd2c61f`
 - Technical commit: `feat(router): acquire owned runtime for execution`
-- Target-contract tests: **25 passed**
-- Relevant compatibility regression: **118 passed**
-- Full regression: **119 passed**
+- Historical closure checkpoint:
+  `4fccbf7869b91494ed968aad5933459357216310`
+- Post-closure correction classification:
+  **D-017 TECHNICAL CONFORMANCE CORRECTION**
+- Corrective technical checkpoint:
+  `c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e`
+- Corrective commit: `fix(router): preserve acquisition correlation identity`
+- D-017 conformance: **RESTORED**
+- Governance synchronization: **IN PROGRESS / NOT YET CHECKPOINTED**
+- Targeted correction tests: **56 passed**
+- Relevant correction regression: **110 passed**
+- Full regression: **123 passed**
 - Failures/skips/xfails/errors: **0 / 0 / 0 / 0**
-- Regression delta: **+17 tests, 0 regressions**
+- Previous baseline: **119 passed**
+- Correction delta: **+4 tests, 0 regressions**
 - Architecture Design: **COMPLETE**
 - Architecture Gate: **PASS**
 - Test-Delta Design Gate: **PASS**
@@ -37,11 +47,15 @@ status: Official operational status
 - isort: **PASS**
 - `git diff HEAD^ HEAD --check`: **PASS**
 - Worktree/index at technical checkpoint: **CLEAN**
-- Local `main` at pre-write verification: ahead of `origin/main` by 5, behind by 0
+- Local `main` at governance pre-write verification: ahead of stored
+  `origin/main` by 1, behind by 0
 - Pre-commit quality hooks: **PASS**
 
-Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**. The current
-Git HEAD and divergence must always be verified directly from the repository.
+Historical D-017 closure remote status: **SYNCHRONIZED**.
+
+Corrective technical checkpoint remote status: **NOT YET SYNCHRONIZED**. No
+fetch or live remote verification was performed during governance
+synchronization; the divergence above is the stored local tracking state.
 
 ## CLOSED
 
@@ -269,6 +283,28 @@ Recorded technical evidence:
 - manual lifecycle test: **PASS**;
 - worktree/index at technical checkpoint: **CLEAN**.
 
+Post-closure conformance correction:
+
+- classification: **D-017 TECHNICAL CONFORMANCE CORRECTION**;
+- corrective checkpoint:
+  `c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e`;
+- historical closure `4fccbf7869b91494ed968aad5933459357216310`
+  remains preserved and immutable;
+- D-017 conformance: **RESTORED**;
+- `ProviderRuntimeAccess` preserves immutable
+  `(logical_provider_identity, runtime_instance_identity)` correlation plus
+  restricted synchronous execution access;
+- logical identity is derived owner-side from the authoritative bound provider;
+- runtime identity is derived owner-side from `ProviderRuntimeBinding`;
+- Router generates neither identity, performs no Registry rediscovery and
+  receives no raw `BaseProvider`;
+- targeted tests: **56 passed**;
+- relevant regression: **110 passed**;
+- full regression: **123 passed**;
+- previous baseline: **119 passed**;
+- correction delta: **+4 tests, 0 regressions**;
+- Correction Architecture, Code and Implementation Reviews: **PASS**.
+
 Tests executed during governance closure synchronization: **NONE**.
 
 The completed capability establishes Router runtime acquisition versus
@@ -308,12 +344,16 @@ replacement/hot swap, Observability/telemetry, AIOps/Self-Healing,
 MCP/RAG/Agents, provider expansion and persistent/global identity semantics
 remain deferred and unapproved.
 
-Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
+Historical closure remote status: **SYNCHRONIZED**.
+
+Corrective checkpoint remote status: **NOT YET SYNCHRONIZED**.
+
+Governance synchronization: **IN PROGRESS / NOT YET CHECKPOINTED**.
 
 No further implementation is authorized by this closure.
 
 Next approved capability: **KHÔNG ĐỦ DỮ LIỆU**.
 
-Next permissible action: review, stage and commit this governance closure under
-separate human authorization, then perform remote synchronization only if
-separately authorized.
+Next permissible action: review this governance synchronization diff and, only
+under separate human authorization, stage and create its governance checkpoint.
+Remote synchronization remains separately controlled.
