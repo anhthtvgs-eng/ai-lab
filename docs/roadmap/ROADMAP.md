@@ -141,39 +141,61 @@ successor after **Router Canonical Metrics Composition**.
 
 Governance status: **ROADMAP / GOVERNANCE APPROVED**.
 
-Capability identifier: **NONE**. No D-number, OI, milestone or phase identifier
-is assigned.
+Capability identifier: **NONE**. No OI, milestone or phase identifier is
+assigned. D-019 is an architecture decision identifier, not a capability
+identifier.
 
-### Minimum approved governance intent
+### Approved architecture
 
-The capability concerns the future canonical Router Health boundary for
-observing Health consistently with the established owner-backed runtime and
-identity architecture. Future canonical Router Health must not silently
-observe a different transient provider instance when the authoritative runtime
-and identity are the object of interest. Applicable logical-provider and
-runtime-instance identity correlation must be preserved, while Router remains
-an operation-scoped borrower and does not gain Application runtime ownership,
-lifecycle authority or final-release authority.
+Architecture Decision **D-019** selects the **Neutral Owner-Backed
+Operation-Scoped Canonical Health Observation Boundary**. The owning
+runtime-composition scope retains the exact validated runtime binding,
+semantic ownership, lifecycle authority and final-release authority. Router
+obtains only synchronous, operation-scoped access to one point-in-time
+canonical Health observation of that exact lifecycle-eligible runtime.
 
-This governance approval does not select an architecture, API, call flow,
-Health authority, acquisition mechanism, failure policy or implementation.
+`ProviderHealthMonitor` remains the canonical probe orchestrator and returns
+an eager `ProviderHealth` preserving the exact
+`(logical_provider_identity, runtime_instance_identity)` pair from the owner
+binding. Router generates neither identity and receives no raw provider,
+runtime binding, Application or Container internals. Registry remains a
+definition catalog; Factory remains construction-only; ProviderManager remains
+non-owning; ProviderLifecycleManager remains lifecycle-delegation-only; and
+the existing `ProviderRuntimeAccess` remains execution-only.
 
-Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+Missing, malformed or mismatched identity and unavailable or
+lifecycle-ineligible observation access fail closed without Registry or direct
+construction fallback. Provider probe exceptions retain existing sanitized
+canonical `UNKNOWN` semantics. D-017 ownership and borrowing and D-018 Metrics
+composition remain unchanged.
 
-Architecture Design Review: **NOT PERFORMED**.
+Architecture Design: **COMPLETE / HUMAN APPROVED**.
 
-Architecture Gate: **NOT PERFORMED**.
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+Architecture decision: **D-019 — COMMITTED / AUTHORITATIVE**.
+
+Architecture incorporation: **COMPLETE**.
 
 Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
 
 Implementation: **NOT STARTED / NOT AUTHORIZED**.
 
-Health freshness/history/persistence/retention, `DEGRADED` redesign, polling,
-background or asynchronous Health, selection, Failover, Load Balancing,
-retry/recovery, Application Metrics, Observability/telemetry export,
-disposal/restart/reconstruction, replacement/hot swap/versioning, provider
-contract expansion, public multi-provider configuration, MCP/RAG/Agents and
-AIOps/Self-Healing remain deferred and unapproved.
+Current direct-construction/Registry-based Router Health is compatibility-only
+and rejected as the canonical target. Existing name-keyed Boolean Health is a
+compatibility projection only. This architecture does not authorize production
+deletion, deprecation or migration work.
+
+Health caching/freshness/expiry/history/trends/persistence/retention,
+background polling, async Health, `DEGRADED` redesign, multi-provider
+aggregation, selection, capability-aware routing, Failover, fallback/failback,
+Load Balancing, retry/recovery, Application Metrics, Observability/export,
+disposal/reference clearing, restart/reconstruction, replacement/hot
+swap/versioning, provider or execution-result expansion, public multi-provider
+configuration, provider expansion, MCP/RAG/Agents and AIOps/Self-Healing remain
+deferred and unapproved.
 
 Capability after **Router Canonical Health**:
 **KHÔNG ĐỦ DỮ LIỆU**.

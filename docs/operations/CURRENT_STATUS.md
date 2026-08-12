@@ -104,21 +104,25 @@ Approved sequence:
 `Router Canonical Metrics Composition — CLOSED / COMPLETE`
 → `Router Canonical Health`.
 
-Capability identifier: **NONE**. No D-number, OI, milestone or phase identifier
-is assigned. Latest authoritative architecture decision remains **D-018**;
-**D-019 does not exist**.
+Capability identifier: **NONE**. No OI, milestone or phase identifier is
+assigned. Architecture decision: **D-019 — COMMITTED / AUTHORITATIVE**. D-019
+is an architecture decision identifier, not a capability identifier.
 
-The approved governance intent is limited to reconciling future canonical
-Router Health observation with the D-017 owner-backed runtime and identity
-model. It preserves applicable logical/runtime identity correlation and does
-not transfer runtime ownership, lifecycle authority or final-release authority
-to Router.
+Selected architecture: **Neutral Owner-Backed Operation-Scoped Canonical
+Health Observation Boundary**. The owner supplies restricted synchronous
+point-in-time observation access to the exact lifecycle-eligible bound runtime.
+`ProviderHealthMonitor` remains canonical probe orchestrator, and eager
+`ProviderHealth` preserves the exact logical/runtime identity pair. Router
+generates neither identity, receives no provider or binding, and gains no
+ownership, execution, lifecycle or final-release authority.
 
-Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+Architecture Design: **COMPLETE / HUMAN APPROVED**.
 
-Architecture Design Review: **NOT PERFORMED**.
+Architecture Design Review: **PASS**.
 
-Architecture Gate: **NOT PERFORMED**.
+Architecture Gate: **PASS**.
+
+Architecture incorporation: **COMPLETE**.
 
 Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
 

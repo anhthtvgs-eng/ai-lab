@@ -196,6 +196,40 @@ status: Official governance record
   Architecture Design is Human Approved; Architecture Design Review and
   Architecture Gate are PASS. Test-Delta Design and implementation remain
   separately controlled and are not authorized by this decision.
+- D-019: **Router Canonical Health** adopts the **Neutral Owner-Backed
+  Operation-Scoped Canonical Health Observation Boundary**. The owning
+  Application/runtime-composition scope retains the exact validated runtime
+  binding, semantic ownership, lifecycle and final-release authority. It may
+  supply Router only a distinct neutral restricted synchronous point-in-time
+  Health observation boundary for the exact lifecycle-eligible owner-bound
+  runtime. Router remains a non-owning operation-scoped observer/orchestrator,
+  receives no raw provider, binding, Application or Container internals, and
+  gains no execution, lifecycle, disposal, release, selection, Failover or Load
+  Balancing authority. Logical identity comes from the exact bound provider and
+  runtime identity from the exact owner binding; Router generates neither.
+  `ProviderHealthMonitor` remains canonical probe orchestrator and returns an
+  eager `ProviderHealth` preserving that identity pair. Missing, blank,
+  malformed or mismatched identity, malformed results, unavailable access and
+  lifecycle-ineligible runtime fail closed without Registry, Factory or direct
+  construction fallback. Provider probe exceptions retain existing sanitized
+  canonical `UNKNOWN` semantics. Registry remains definition-only, Factory
+  construction-only, ProviderManager non-owning, ProviderLifecycleManager
+  lifecycle-delegation-only, and `ProviderRuntimeAccess` execution-only. The
+  eager result grants no ownership or lifecycle authority, and final release
+  remains exclusively with the owning runtime scope. Approved Health data is
+  limited to the exact correlation identities, canonical outcome, observation
+  timestamp/latency and sanitized non-secret diagnostics; secrets, sensitive
+  payloads, raw exceptions and provider/composition references are excluded,
+  and runtime identity is not authorization. D-017 ownership and borrowing,
+  D-018 Metrics composition and Application readiness remain unchanged.
+  Registry/direct-construction Router Health and name-keyed Boolean Health are
+  compatibility-only, not the canonical target. Caching/freshness/history,
+  polling/async/persistence, `DEGRADED`, aggregation, selection, Failover/Load
+  Balancing/retry, Observability/export, lifecycle recovery/disposal/restart,
+  replacement, contract/provider expansion, public multi-provider scope,
+  MCP/RAG/Agents and AIOps/Self-Healing remain deferred. Architecture Design is
+  complete, Architecture Design Review and Gate are PASS; Test-Delta Design,
+  implementation and any successor capability are not authorized.
 
 ## PROPOSED / NOT APPROVED
 Any proposed roadmap expansion, future module list or new numbering without explicit approval remains non-authoritative.

@@ -39,15 +39,16 @@ Approved sequence:
 `Router Canonical Metrics Composition — CLOSED / COMPLETE`
 → `Router Canonical Health`.
 
-Router Canonical Health has no D-number, OI, milestone or phase identifier.
-Latest authoritative architecture decision remains **D-018**; **D-019 does not
-exist**.
+Router Canonical Health has no capability, OI, milestone or phase identifier.
+Its architecture decision is **D-019 — COMMITTED / AUTHORITATIVE**.
 
-Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+Architecture Design: **COMPLETE / HUMAN APPROVED**.
 
-Architecture Design Review: **NOT PERFORMED**.
+Architecture Design Review: **PASS**.
 
-Architecture Gate: **NOT PERFORMED**.
+Architecture Gate: **PASS**.
+
+Architecture incorporation: **COMPLETE**.
 
 Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
 
@@ -55,19 +56,26 @@ Implementation: **NOT STARTED / NOT AUTHORIZED**.
 
 Capability after **Router Canonical Health**: **KHÔNG ĐỦ DỮ LIỆU**.
 
-The minimum governance intent is to reconcile future canonical Router Health
-observation with D-017 owner-backed runtime and identity boundaries without
-observing a different transient provider instance when the authoritative
-runtime and identity are the object of interest. Router remains an
-operation-scoped borrower and gains no runtime ownership, lifecycle,
-identity-generation or final-release authority. Architecture Design must
-determine the target mechanism under separate Human authorization.
+Selected architecture: **Neutral Owner-Backed Operation-Scoped Canonical
+Health Observation Boundary**. The owning runtime-composition scope supplies
+restricted synchronous point-in-time observation of the exact
+lifecycle-eligible owner-bound runtime. `ProviderHealthMonitor` returns eager
+canonical `ProviderHealth` with the exact logical/runtime identity pair. Router
+generates neither identity, receives no provider/binding or composition
+internals, and gains no ownership, execution, lifecycle or final-release
+authority. Registry/direct-construction Health and name-keyed Boolean Health
+remain compatibility-only and are rejected as the canonical target.
 
-Health freshness/history/persistence, `DEGRADED` redesign, selection,
-Failover, Load Balancing, retry/recovery, Application Metrics,
-Observability/telemetry export, lifecycle/disposal, provider-contract
-expansion, public multi-provider configuration, MCP/RAG/Agents and
-AIOps/Self-Healing remain deferred and unapproved.
+Health caching/freshness/expiry/history/persistence, polling/async Health,
+`DEGRADED` redesign, aggregation, selection, Failover, Load Balancing,
+retry/recovery, Application Metrics, Observability/export, disposal/restart,
+replacement, contract/provider expansion, public multi-provider configuration,
+MCP/RAG/Agents and AIOps/Self-Healing remain deferred and unapproved. D-017 and
+D-018 remain unchanged. No capability after Router Canonical Health is
+approved.
+
+Next permissible phase: **Test-Delta Design — READY FOR SEPARATE HUMAN
+AUTHORIZATION**. Test-Delta Design remains **NOT STARTED / NOT AUTHORIZED**.
 
 ## PREVIOUS COMPLETED CAPABILITY DETAILS
 
