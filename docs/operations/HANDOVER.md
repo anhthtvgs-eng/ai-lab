@@ -17,24 +17,71 @@ Test/CI → quality/regression.
 Git → stable checkpoint/history.
 Architecture Baseline/ADR → boundaries/direction.
 
-## LAST TECHNICAL CHECKPOINT
-`c4d1c92d8254045569a0b4805d99b1747dd2c61f feat(router): acquire owned
-runtime for execution`
+## CURRENT GOVERNANCE POSITION
 
-Target-contract tests: 25 passed.
-Relevant compatibility regression: 118 passed.
-Full regression: 119 passed.
+Previous capability: **Router Runtime Acquisition & Execution Ownership
+Definition — CLOSED / COMPLETE**.
+
+D-017 post-closure correlation correction is complete, conformance is
+**RESTORED**, and governance synchronization is committed at
+`0332359d4d965aaf8367793ed53c87441c1eeca5`. At the next-capability
+governance-incorporation entry, local `HEAD` equals the stored `origin/main`
+tracking reference with divergence `0 / 0`. No fetch or live remote-server
+verification was performed.
+
+Next approved capability: **Router Canonical Metrics Composition**.
+
+Identifier: **NONE**. No OI, milestone, phase or D-number is assigned.
+
+Approved objective: later define canonical Metrics recording at the
+authoritative synchronous Router execution seam using
+`(logical_provider_identity, runtime_instance_identity)` for request count,
+success/failure outcome and execution latency. Token usage is unresolved and
+not assumed available; zero fabrication, `BaseProvider` expansion, a new
+result abstraction and provider-specific token parsing are not approved.
+
+The capability preserves Application/runtime-scope semantic ownership,
+owner-retained lifecycle and final-release authority, Router's orchestrator and
+operation-scoped borrower role, owner-bound identity authority, Registry as
+definition catalog, Factory as construction-only and ProviderManager as
+non-owning. Metrics recording transfers no runtime ownership.
+
+Logical and runtime identities remain non-secret correlation metadata, not
+authorization. Metrics must not include secrets, secret-bearing runtime
+configuration, prompts, responses, request/result payloads or raw exception
+content, and must not imply telemetry/export.
+
+Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Test-Delta Design: **NOT AUTHORIZED**.
+
+Production implementation and test modification: **NOT AUTHORIZED**.
+
+Router canonical Health, Application Metrics, selection, Failover, Load
+Balancing, retry/recovery, telemetry/export/Observability, public
+multi-provider configuration, provider expansion, disposal/restart,
+replacement/hot swap/versioning, AIOps/Self-Healing and MCP/RAG/Agents remain
+**DEFERRED / NOT APPROVED**.
+
+Capability after **Router Canonical Metrics Composition**:
+**KHÔNG ĐỦ DỮ LIỆU**.
+
+## LAST TECHNICAL CORRECTION CHECKPOINT
+`c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e fix(router): preserve acquisition
+correlation identity`
+
+Targeted correction tests: 56 passed.
+Relevant correction regression: 110 passed.
+Full regression: 123 passed.
 Failures/skips/xfails/errors: 0 / 0 / 0 / 0.
-Regression delta: +17 tests, 0 regressions.
+Correction delta: +4 tests, 0 regressions from the previous 119-test baseline.
 Pre-commit hooks: PASS.
-Architecture Gate: PASS.
-Test-Delta Design Gate: PASS.
-Post-Implementation Architecture Gate: PASS.
-Implementation Review: PASS.
-Approved contract satisfaction: PASS.
+Correction Architecture Review: PASS.
+Correction Code Review: PASS.
+Correction Implementation Review: PASS.
 Worktree/index at technical checkpoint: CLEAN.
 
-## GOVERNANCE CHECKPOINT
+## HISTORICAL D-017 GOVERNANCE CHECKPOINT
 
 `91408e61b7b9b7322106b1bfbd4027ec0b225599 docs(governance): approve router
 runtime acquisition ownership`
@@ -54,15 +101,16 @@ Technical checkpoint:
 `c4d1c92d8254045569a0b4805d99b1747dd2c61f feat(router): acquire owned
 runtime for execution`
 
-At verification time:
+At that historical verification time:
 
 - working tree was clean;
 - `git diff --check` passed;
 - cached diff was clean;
 - local `main` was ahead of `origin/main` by 5 and behind by 0.
 
-Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**. The live Git
-HEAD and remote divergence must be verified directly from the repository.
+Remote synchronization at that historical checkpoint was **NOT PERFORMED /
+NOT VERIFIED LIVE**. Current local-tracking state is recorded in **CURRENT
+GOVERNANCE POSITION** above.
 
 ## PRIOR CLOSED CAPABILITY
 
@@ -293,7 +341,7 @@ the reevaluated Test-Delta Design Gate are **PASS**. Implementation Review is
 
 No Router integration, capability routing, vendor adapters, Load Balancer/Failover redesign, MCP, RAG, Agents, Observability or AIOps.
 
-## LAST COMPLETED / CLOSED CAPABILITY
+## HISTORICAL LAST COMPLETED CAPABILITY BEFORE D-017
 
 **Application Runtime Identity Binding & Canonical Health Composition**.
 
@@ -464,10 +512,12 @@ Historical D-017 closure checkpoint:
 `4fccbf7869b91494ed968aad5933459357216310` — **SYNCHRONIZED / PRESERVED**.
 
 Post-closure corrective technical checkpoint:
-`c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e` — **COMPLETE LOCALLY / NOT YET
+`c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e` — **COMPLETE / GOVERNANCE
 SYNCHRONIZED**.
 
-Governance synchronization: **IN PROGRESS / NOT YET CHECKPOINTED**.
+Governance synchronization checkpoint:
+`0332359d4d965aaf8367793ed53c87441c1eeca5` — **COMPLETE / SYNCHRONIZED IN
+LOCAL TRACKING**.
 
 Objective: define how Router obtains an already valid provider runtime for one
 execution; who retains ownership, lifecycle and final-release authority; how
@@ -593,18 +643,20 @@ and persistent/global identity remain deferred.
 
 Historical closure remote status: **SYNCHRONIZED**.
 
-Corrective checkpoint remote status: **NOT YET SYNCHRONIZED**. Stored local
-tracking state at governance pre-write verification is **1 ahead / 0 behind**;
-no fetch or live remote verification was performed.
+Correction governance synchronization checkpoint:
+`0332359d4d965aaf8367793ed53c87441c1eeca5` — **COMPLETE / SYNCHRONIZED IN
+LOCAL TRACKING**. No fetch or live remote-server verification was performed
+during the next-capability governance incorporation.
 
 No further implementation is authorized by this closure.
 
-Next approved capability: **KHÔNG ĐỦ DỮ LIỆU**.
+Next approved capability: **Router Canonical Metrics Composition**.
 
-Next permissible action: review this governance synchronization diff and, only
-under separate human authorization, stage and create its governance checkpoint.
-Remote synchronization remains separately controlled. No successor capability
-is approved.
+Next permissible action: review the exact governance-incorporation diff and,
+only under separate human authorization, stage and create its stable governance
+approval checkpoint. Architecture Design remains blocked until that checkpoint
+is committed and separately authorized. No capability after **Router Canonical
+Metrics Composition** is approved.
 
 ## CHAT / CONVERSATION GOVERNANCE
 - Do not open a new chat for each small technical operation.

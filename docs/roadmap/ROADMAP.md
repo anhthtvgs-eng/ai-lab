@@ -37,10 +37,69 @@ A later **D-017 TECHNICAL CONFORMANCE CORRECTION** completed locally at
 `c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e` to restore the approved
 `(logical_provider_identity, runtime_instance_identity)` acquisition
 correlation pair. This correction is not a new capability, OI, milestone or
-D-number. Governance synchronization is in progress and the corrective
-checkpoint is not yet synchronized with the stored `origin/main`.
+D-number. Governance synchronization completed at
+`0332359d4d965aaf8367793ed53c87441c1eeca5`. At the governance-incorporation
+entry verification, local `HEAD` and the stored `origin/main` tracking
+reference both resolve to that checkpoint with divergence `0 / 0`; no fetch or
+live remote-server verification was performed.
 
-Next approved capability: **KHÔNG ĐỦ DỮ LIỆU**.
+Next approved capability: **Router Canonical Metrics Composition**.
+
+Approved sequence:
+
+`Router Runtime Acquisition & Execution Ownership Definition`
+→ D-017 post-closure correlation correction
+→ `Router Canonical Metrics Composition`
+→ future Roadmap capability **NOT YET APPROVED**.
+
+## APPROVED — ROUTER CANONICAL METRICS COMPOSITION
+
+**Router Canonical Metrics Composition** is approved for governance
+incorporation. It has no OI, milestone, phase or D-number identifier.
+
+### Approved objective
+
+The capability will define canonical Metrics recording at the authoritative
+synchronous Router execution seam using the exact correlation pair
+`(logical_provider_identity, runtime_instance_identity)` for at least request
+count, success/failure outcome and execution latency. Architecture Design may
+later confirm reuse of the existing canonical `ProviderMetrics` and
+`ProviderMetricsCollector` contracts.
+
+Token usage is not assumed to be available from the current execution/result
+contract. Its unavailable semantics remain unresolved for future Architecture
+Design. Fabricating zero usage, expanding `BaseProvider`, introducing a new
+execution-result abstraction or parsing provider-specific token data is not
+approved.
+
+The capability preserves D-017: the owning runtime-composition scope remains
+semantic owner and retains lifecycle and final-release authority; Router
+remains an operation-scoped orchestrator and borrower; Router generates no
+identity; Registry remains a definition catalog; Factory remains
+construction-only; ProviderManager remains non-owning; and Metrics recording
+transfers no runtime ownership.
+
+Logical and runtime identities are non-secret correlation metadata, not
+authorization. Metrics must exclude `ProviderSecret`, secret-bearing runtime
+configuration, prompts, responses, request/result payloads and raw exception
+content. This capability does not approve telemetry or export.
+
+Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Test-Delta Design: **NOT AUTHORIZED**.
+
+Production implementation and test modification: **NOT AUTHORIZED**.
+
+Router canonical Health, Application Metrics, selection, capability-aware
+routing, Failover, Load Balancing, retry/recovery, telemetry/export,
+Observability, persistence/retention, public multi-provider configuration,
+provider expansion, disposal/restart/reconstruction, replacement/hot swap,
+identity persistence/global semantics, long-lived/concurrent/async/streaming
+borrowing, AIOps/Self-Healing, MCP/RAG/Agents and every successor capability
+remain deferred and unapproved.
+
+Capability after **Router Canonical Metrics Composition**:
+**KHÔNG ĐỦ DỮ LIỆU**.
 
 ## CLOSED — PROVIDER OWNERSHIP / INSTANCE MODEL CLARIFICATION — OI-001
 
@@ -439,10 +498,11 @@ and avoid leaking secret-bearing provider internals through result references.
 
 Historical closure remote status: **SYNCHRONIZED**.
 
-Corrective technical checkpoint remote status: **NOT YET SYNCHRONIZED**.
-Stored local tracking state at governance pre-write verification: **1 ahead / 0
-behind**. No live remote verification was performed during this synchronization.
+Correction governance synchronization completed at
+`0332359d4d965aaf8367793ed53c87441c1eeca5`. Current local remote-tracking
+state at the next-capability governance-incorporation entry is **0 ahead / 0
+behind**; no fetch or live remote-server verification was performed.
 
-Next approved capability: **KHÔNG ĐỦ DỮ LIỆU**.
+Next approved capability: **Router Canonical Metrics Composition**.
 
-No successor capability is approved by this closure.
+No capability after **Router Canonical Metrics Composition** is approved.

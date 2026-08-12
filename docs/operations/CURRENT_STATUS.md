@@ -27,7 +27,9 @@ status: Official operational status
   `c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e`
 - Corrective commit: `fix(router): preserve acquisition correlation identity`
 - D-017 conformance: **RESTORED**
-- Governance synchronization: **IN PROGRESS / NOT YET CHECKPOINTED**
+- Governance synchronization checkpoint:
+  `0332359d4d965aaf8367793ed53c87441c1eeca5`
+- Governance synchronization: **COMPLETE / SYNCHRONIZED IN LOCAL TRACKING**
 - Targeted correction tests: **56 passed**
 - Relevant correction regression: **110 passed**
 - Full regression: **123 passed**
@@ -47,15 +49,46 @@ status: Official operational status
 - isort: **PASS**
 - `git diff HEAD^ HEAD --check`: **PASS**
 - Worktree/index at technical checkpoint: **CLEAN**
-- Local `main` at governance pre-write verification: ahead of stored
-  `origin/main` by 1, behind by 0
+- Local `main` at next-capability governance-incorporation entry: equal to the
+  stored `origin/main` tracking reference, divergence `0 / 0`
 - Pre-commit quality hooks: **PASS**
 
 Historical D-017 closure remote status: **SYNCHRONIZED**.
 
-Corrective technical checkpoint remote status: **NOT YET SYNCHRONIZED**. No
-fetch or live remote verification was performed during governance
-synchronization; the divergence above is the stored local tracking state.
+Correction governance synchronization is committed at `0332359d`. No fetch or
+live remote-server verification was performed during this governance
+incorporation; the divergence above is the stored local tracking state.
+
+## CURRENT APPROVED CAPABILITY
+
+**Router Canonical Metrics Composition**.
+
+Identifier: **NONE**. No OI, milestone, phase or D-number is assigned.
+
+Approved objective: later define canonical Metrics recording at the
+authoritative synchronous Router execution seam using
+`(logical_provider_identity, runtime_instance_identity)` for request count,
+success/failure outcome and execution latency, while preserving D-017
+ownership, lifecycle, final-release and operation-scoped borrowing boundaries.
+
+Token usage is **UNRESOLVED / NOT ASSUMED AVAILABLE**. Zero fabrication,
+`BaseProvider` expansion, a new result abstraction and provider-specific token
+parsing are not approved.
+
+Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Test-Delta Design: **NOT AUTHORIZED**.
+
+Implementation and test modification: **NOT AUTHORIZED**.
+
+Router canonical Health, Application Metrics, selection, Failover, Load
+Balancing, retry/recovery, telemetry/export, Observability, public
+multi-provider configuration, disposal/restart/reconstruction, replacement/hot
+swap/versioning, AIOps/Self-Healing, MCP/RAG/Agents and provider expansion
+remain **DEFERRED / NOT APPROVED**.
+
+Capability after **Router Canonical Metrics Composition**:
+**KHÔNG ĐỦ DỮ LIỆU**.
 
 ## CLOSED
 
@@ -346,14 +379,13 @@ remain deferred and unapproved.
 
 Historical closure remote status: **SYNCHRONIZED**.
 
-Corrective checkpoint remote status: **NOT YET SYNCHRONIZED**.
-
-Governance synchronization: **IN PROGRESS / NOT YET CHECKPOINTED**.
+Correction governance synchronization checkpoint:
+`0332359d4d965aaf8367793ed53c87441c1eeca5` — **COMPLETE / SYNCHRONIZED IN
+LOCAL TRACKING**.
 
 No further implementation is authorized by this closure.
 
-Next approved capability: **KHÔNG ĐỦ DỮ LIỆU**.
+Next approved capability: **Router Canonical Metrics Composition**.
 
-Next permissible action: review this governance synchronization diff and, only
-under separate human authorization, stage and create its governance checkpoint.
-Remote synchronization remains separately controlled.
+Next permissible action: review the governance-incorporation diff for that
+capability. Architecture Design remains not authorized.
