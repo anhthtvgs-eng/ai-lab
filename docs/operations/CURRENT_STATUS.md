@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.5
+document_version: 2.6
 updated: 2026-08-12
 status: Official operational status
 ---
@@ -49,27 +49,27 @@ status: Official operational status
 - isort: **PASS**
 - `git diff HEAD^ HEAD --check`: **PASS**
 - Worktree/index at technical checkpoint: **CLEAN**
-- Local `main` at architecture-incorporation entry:
-  `5bcd25200dcbf577dde0692d808cc00bdec7405c`
+- Current local `main` before the status-correction diff:
+  `8665eec146f563f7c48d5282ba851c171c9ae5be`
 - Stored `origin/main` tracking reference:
   `0332359d4d965aaf8367793ed53c87441c1eeca5`
-- Stored local divergence: **1 ahead / 0 behind**
+- Stored local divergence: **2 ahead / 0 behind**
 - Pre-commit quality hooks: **PASS**
 
 Historical D-017 closure remote status: **SYNCHRONIZED**.
 
-Correction governance synchronization is committed at `0332359d`; the later
-Router Metrics governance approval is committed locally at `5bcd252`. No fetch
-or live remote-server verification was performed during architecture
-incorporation; the divergence above is the stored local tracking state only.
+Correction governance synchronization is committed at `0332359d`; Router
+Metrics governance approval is committed locally at `5bcd252`, and the stable
+architecture checkpoint is committed locally at `8665eec`. No fetch or live
+remote-server verification was performed during this status correction; the
+divergence above is the stored local tracking state only.
 
 ## CURRENT APPROVED CAPABILITY
 
 **Router Canonical Metrics Composition**.
 
 Capability identifier: **NONE**. No OI, milestone or phase identifier is
-assigned. Architecture decision: **D-018 — INCORPORATED IN PRE-CHECKPOINT
-WORKTREE / NOT YET COMMITTED**.
+assigned. Architecture decision: **D-018 — COMMITTED / AUTHORITATIVE**.
 
 Current governance approval checkpoint:
 `5bcd25200dcbf577dde0692d808cc00bdec7405c`.
@@ -100,17 +100,21 @@ Architecture Design Review: **PASS**.
 
 Architecture Gate: **PASS**.
 
-Architecture incorporation: **PREPARED IN UNSTAGED DIFF / NOT YET
-CHECKPOINTED**.
+Architecture checkpoint:
+`8665eec146f563f7c48d5282ba851c171c9ae5be`.
 
-Test-Delta Design: **NOT AUTHORIZED**.
+Architecture incorporation: **COMPLETE**.
+
+Test-Delta Design readiness: **READY FOR SEPARATE HUMAN AUTHORIZATION**.
+
+Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
 
 Implementation and test modification: **NOT AUTHORIZED**.
 
 Repository implementation for this capability: **UNCHANGED**.
 
-Tests executed during architecture incorporation: **NONE**. The recorded full
-regression baseline remains **123 passed**.
+Tests executed during architecture incorporation and this status correction:
+**NONE**. The recorded full regression baseline remains **123 passed**.
 
 Router canonical Health, Application Metrics, selection, Failover, Load
 Balancing, retry/recovery, telemetry/export, Observability, public

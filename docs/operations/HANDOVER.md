@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.5
+document_version: 2.6
 updated: 2026-08-12
 status: Official inheritance record
 ---
@@ -24,18 +24,17 @@ Definition — CLOSED / COMPLETE**.
 
 D-017 post-closure correlation correction is complete, conformance is
 **RESTORED**, and governance synchronization is committed at
-`0332359d4d965aaf8367793ed53c87441c1eeca5`. At architecture-incorporation
-entry, local `HEAD` is
-`5bcd25200dcbf577dde0692d808cc00bdec7405c`, the stored `origin/main` tracking
-reference is `0332359d4d965aaf8367793ed53c87441c1eeca5`, and stored local
-divergence is **1 ahead / 0 behind**. No fetch or live remote-server
-verification was performed; this does not claim current remote-server state.
+`0332359d4d965aaf8367793ed53c87441c1eeca5`. Before the status-correction diff,
+local `HEAD` is `8665eec146f563f7c48d5282ba851c171c9ae5be`, the stored
+`origin/main` tracking reference is
+`0332359d4d965aaf8367793ed53c87441c1eeca5`, and stored local divergence is
+**2 ahead / 0 behind**. No fetch or live remote-server verification was
+performed; this does not claim current remote-server state.
 
 Current approved capability: **Router Canonical Metrics Composition**.
 
 Capability identifier: **NONE**. No OI, milestone or phase identifier is
-assigned. Architecture decision: **D-018 — INCORPORATED IN PRE-CHECKPOINT
-WORKTREE / NOT YET COMMITTED**.
+assigned. Architecture decision: **D-018 — COMMITTED / AUTHORITATIVE**.
 
 Governance approval checkpoint:
 `5bcd25200dcbf577dde0692d808cc00bdec7405c`.
@@ -76,16 +75,20 @@ Architecture Design Review: **PASS**.
 
 Architecture Gate: **PASS**.
 
-Architecture incorporation: **PREPARED IN UNSTAGED DIFF / NOT YET
-CHECKPOINTED**.
+Architecture checkpoint:
+`8665eec146f563f7c48d5282ba851c171c9ae5be`.
 
-Test-Delta Design: **NOT AUTHORIZED**.
+Architecture incorporation: **COMPLETE**.
+
+Test-Delta Design readiness: **READY FOR SEPARATE HUMAN AUTHORIZATION**.
+
+Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
 
 Production implementation and test modification: **NOT AUTHORIZED**.
 
 Repository implementation for this capability remains unchanged. Tests were
-not rerun during architecture incorporation; the recorded full regression
-baseline remains **123 passed**.
+not rerun during architecture incorporation or this status correction; the
+recorded full regression baseline remains **123 passed**.
 
 Router canonical Health, Application Metrics, selection, Failover, Load
 Balancing, retry/recovery, telemetry/export/Observability, public
@@ -96,11 +99,9 @@ replacement/hot swap/versioning, AIOps/Self-Healing and MCP/RAG/Agents remain
 Capability after **Router Canonical Metrics Composition**:
 **KHÔNG ĐỦ DỮ LIỆU**.
 
-Next permissible action: Human review of the exact unstaged architecture
-incorporation diff. Only after acceptance may Human Governance separately
-authorize exact staging, cached-diff review, documentation-safe pre-commit
-checks and creation of the stable architecture checkpoint. Test-Delta Design
-remains blocked until that checkpoint exists and is separately authorized.
+Next permissible action: Human may separately authorize Test-Delta Design.
+Test-Delta Design has not started and remains unauthorized. Implementation
+remains unauthorized.
 
 ## LAST TECHNICAL CORRECTION CHECKPOINT
 `c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e fix(router): preserve acquisition

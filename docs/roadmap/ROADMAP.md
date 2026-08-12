@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.2
+document_version: 2.3
 updated: 2026-08-12
 status: Official roadmap record
 ---
@@ -54,8 +54,9 @@ Approved sequence:
 
 ## APPROVED — ROUTER CANONICAL METRICS COMPOSITION
 
-**Router Canonical Metrics Composition** is approved for governance
-incorporation. It has no OI, milestone, phase or D-number identifier.
+**Router Canonical Metrics Composition** architecture is incorporated at the
+stable checkpoint `8665eec146f563f7c48d5282ba851c171c9ae5be`. The capability
+has no OI, milestone or phase identifier.
 
 ### Approved objective
 
@@ -91,10 +92,16 @@ Architecture Design Review: **PASS**.
 
 Architecture Gate: **PASS**.
 
-Architecture decision: **D-018 — INCORPORATED IN PRE-CHECKPOINT WORKTREE / NOT
-YET COMMITTED**.
+Architecture decision: **D-018 — COMMITTED / AUTHORITATIVE**.
 
-Test-Delta Design: **NOT AUTHORIZED**.
+Architecture checkpoint:
+`8665eec146f563f7c48d5282ba851c171c9ae5be`.
+
+Architecture incorporation: **COMPLETE**.
+
+Test-Delta Design readiness: **READY FOR SEPARATE HUMAN AUTHORIZATION**.
+
+Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
 
 Production implementation and test modification: **NOT AUTHORIZED**.
 
