@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.7
+document_version: 2.8
 updated: 2026-08-12
 status: Official operational status
 ---
@@ -8,6 +8,36 @@ status: Official operational status
 # CURRENT STATUS
 
 ## CURRENT VERIFIED CHECKPOINT
+- Branch: `main`
+- Capability: **Router Canonical Metrics Composition**
+- Capability status: **CLOSED / COMPLETE**
+- Technical checkpoint: `a5375fc9903bdd97f776880bdd49216ca2d846e6`
+- Technical commit: `feat(router): record canonical execution metrics`
+- D-018: **COMMITTED / AUTHORITATIVE**
+- Architecture Gate: **PASS**
+- Test-Delta Design Gate: **PASS**
+- Post-Implementation Architecture Gate: **PASS**
+- Implementation Review: **PASS**
+- Implementation: **COMPLETE**
+- Targeted tests: **33 passed**
+- D-017 regression: **51 passed**
+- Relevant regression: **144 passed**
+- Full regression: **145 passed**
+- Failures/skips/xfails/errors: **0 / 0 / 0 / 0**
+- Previous baseline: **123 passed**
+- Regression delta: **+22 tests, 0 regressions**
+- py_compile, Ruff lint/format, Black, isort and pre-commit: **PASS**
+- `git diff HEAD^ HEAD --check`: **PASS**
+- Worktree/index at technical checkpoint: **CLEAN**
+- Untracked at technical checkpoint: **NONE**
+- Stored `origin/main`: `0332359d4d965aaf8367793ed53c87441c1eeca5`
+- Stored divergence before the current governance closure checkpoint:
+  **5 ahead / 0 behind**
+- Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**
+- Governance closure: **COMMITTED WITH THE CURRENT GOVERNANCE CLOSURE
+  CHECKPOINT**
+
+## HISTORICAL D-017 VERIFIED CHECKPOINT
 - Branch: `main`
 - Capability: **Router Runtime Acquisition & Execution Ownership Definition**
 - Capability status: **CLOSED / COMPLETE**
@@ -114,12 +144,19 @@ Test-Delta Design Review: **PASS**.
 
 Test-Delta Gate: **PASS**.
 
-Implementation and test modification: **NOT AUTHORIZED**.
+Technical implementation: **COMPLETE** at
+`a5375fc9903bdd97f776880bdd49216ca2d846e6`.
 
-Repository implementation for this capability: **UNCHANGED**.
+Post-Implementation Architecture Review: **PASS**.
 
-Tests executed during Test-Delta governance incorporation: **NONE**. The
-recorded full regression baseline remains **123 passed**.
+Post-Implementation Architecture Gate: **PASS**.
+
+Implementation Review: **PASS**.
+
+Recorded evidence: **33 targeted, 51 D-017 regression, 144 relevant regression
+and 145 full-regression tests**, with **+22 tests and 0 regressions** from the
+previous 123-test baseline. Tests executed during this governance closure
+synchronization: **NONE**.
 
 Router canonical Health, Application Metrics, selection, Failover, Load
 Balancing, retry/recovery, telemetry/export, Observability, public

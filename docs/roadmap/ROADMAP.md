@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.4
+document_version: 2.5
 updated: 2026-08-12
 status: Official roadmap record
 ---
@@ -27,8 +27,9 @@ Boundary:
 
 ## CURRENT POSITION
 
-Capability vừa đóng: **Router Runtime Acquisition & Execution Ownership
-Definition**.
+Last completed capability: **Router Canonical Metrics Composition**.
+
+Capability status: **CLOSED / COMPLETE**.
 
 Historical closure checkpoint:
 `4fccbf7869b91494ed968aad5933459357216310`.
@@ -42,8 +43,6 @@ D-number. Governance synchronization completed at
 entry verification, local `HEAD` and the stored `origin/main` tracking
 reference both resolve to that checkpoint with divergence `0 / 0`; no fetch or
 live remote-server verification was performed.
-
-Next approved capability: **Router Canonical Metrics Composition**.
 
 Approved sequence:
 
@@ -105,12 +104,24 @@ Test-Delta Design Review: **PASS**.
 
 Test-Delta Gate: **PASS**.
 
-Production implementation and test modification: **NOT AUTHORIZED**.
+Technical implementation: **COMPLETE** at
+`a5375fc9903bdd97f776880bdd49216ca2d846e6`.
 
-Next workflow: Human may separately authorize a **READ-ONLY
-Pre-Implementation / Minimal Implementation Surface Review**. That review must
-complete before implementation authorization can be considered. Implementation remains
-**NOT AUTHORIZED**, and no production or test modification begins automatically.
+Post-Implementation Architecture Review: **PASS**.
+
+Post-Implementation Architecture Gate: **PASS**.
+
+Implementation Review: **PASS**.
+
+Recorded evidence: **33 targeted tests, 51 D-017 regression tests, 144 relevant
+regression tests and 145 full-regression tests**, with **+22 tests and 0
+regressions** from the previous 123-test baseline. py_compile, Ruff lint/format,
+Black, isort, pre-commit and the technical commit diff check are **PASS**.
+
+Governance closure: **COMMITTED WITH THE CURRENT GOVERNANCE CLOSURE
+CHECKPOINT**.
+
+Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
 
 Router canonical Health, Application Metrics, selection, capability-aware
 routing, Failover, Load Balancing, retry/recovery, telemetry/export,

@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.0
+document_version: 2.1
 updated: 2026-08-12
 status: Official architecture baseline
 ---
@@ -748,7 +748,7 @@ implementation does not authorize any of these deferred capabilities.
 
 ## ROUTER CANONICAL METRICS COMPOSITION
 
-Capability status: **ARCHITECTURE HUMAN APPROVED / NOT IMPLEMENTED**.
+Capability status: **CLOSED / COMPLETE**.
 
 Governance approval checkpoint:
 `5bcd25200dcbf577dde0692d808cc00bdec7405c`.
@@ -772,24 +772,34 @@ Test-Delta Design Review: **PASS**.
 
 Test-Delta Gate: **PASS**.
 
-Production implementation and test modification: **NOT AUTHORIZED**.
+Technical implementation: **COMPLETE** at
+`a5375fc9903bdd97f776880bdd49216ca2d846e6`.
+
+Post-Implementation Architecture Review: **PASS**.
+
+Post-Implementation Architecture Gate: **PASS**.
+
+Implementation Review: **PASS**.
 
 ### Current implementation fact
 
-Bootstrap currently creates one mutable in-process
-`ProviderMetricsCollector` and injects it into `ProviderRouter`, but the
-authoritative `ProviderRouter.route()` execution path does not record canonical
-Metrics. `ProviderRuntimeAccess` already provides immutable
-`logical_provider_identity`, immutable `runtime_instance_identity` and the
-synchronous `execute()` capability at that seam. Existing name-only
-`performance()` and direct-construction Health helpers remain compatibility
-behavior outside the authoritative execution path.
+Bootstrap creates one mutable in-process `ProviderMetricsCollector` and injects
+it into `ProviderRouter`. The authoritative `ProviderRouter.route()` path now
+records canonical Metrics around the synchronous `ProviderRuntimeAccess.execute()`
+seam using the exact acquired logical/runtime identity pair. It records exactly
+one success or failure for each reached execution, including execution-only
+failure latency, while acquisition failures record nothing.
 
-The current success-recording contract requires a numeric token value and
-initializes aggregate token usage to zero. It therefore cannot distinguish
-unavailable token usage from genuinely measured zero. No Router timing,
-outcome recording or Metrics-failure isolation for `route()` is implemented by
-this architecture incorporation.
+`ProviderMetrics.total_tokens` now distinguishes unavailable usage (`None`)
+from genuinely measured zero, and unavailable samples do not fabricate or erase
+measured usage. Router passes unavailable token usage because the current result
+contract exposes no genuine measurement. Metrics mutation remains fail-open and
+D-017 ownership, lifecycle and final-release boundaries remain unchanged.
+
+Recorded evidence is **33 targeted tests, 51 D-017 regression tests, 144
+relevant regression tests and 145 full-regression tests**, with **+22 tests and
+0 regressions**. py_compile, Ruff lint/format, Black, isort, pre-commit,
+Post-Implementation Architecture Review and Implementation Review are **PASS**.
 
 ### Approved target architecture
 
