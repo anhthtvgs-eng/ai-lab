@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.6
+document_version: 2.7
 updated: 2026-08-12
 status: Official inheritance record
 ---
@@ -24,11 +24,12 @@ Definition — CLOSED / COMPLETE**.
 
 D-017 post-closure correlation correction is complete, conformance is
 **RESTORED**, and governance synchronization is committed at
-`0332359d4d965aaf8367793ed53c87441c1eeca5`. Before the status-correction diff,
-local `HEAD` is `8665eec146f563f7c48d5282ba851c171c9ae5be`, the stored
+`0332359d4d965aaf8367793ed53c87441c1eeca5`. Before Test-Delta governance
+incorporation, local `HEAD` is
+`0c51d7475ef89acc17a7da00841da61d4fdb42fd`, the stored
 `origin/main` tracking reference is
 `0332359d4d965aaf8367793ed53c87441c1eeca5`, and stored local divergence is
-**2 ahead / 0 behind**. No fetch or live remote-server verification was
+**3 ahead / 0 behind**. No fetch or live remote-server verification was
 performed; this does not claim current remote-server state.
 
 Current approved capability: **Router Canonical Metrics Composition**.
@@ -78,17 +79,22 @@ Architecture Gate: **PASS**.
 Architecture checkpoint:
 `8665eec146f563f7c48d5282ba851c171c9ae5be`.
 
+Architecture status checkpoint:
+`0c51d7475ef89acc17a7da00841da61d4fdb42fd`.
+
 Architecture incorporation: **COMPLETE**.
 
-Test-Delta Design readiness: **READY FOR SEPARATE HUMAN AUTHORIZATION**.
+Test-Delta Design: **COMPLETE / HUMAN APPROVED**.
 
-Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+Test-Delta Design Review: **PASS**.
+
+Test-Delta Gate: **PASS**.
 
 Production implementation and test modification: **NOT AUTHORIZED**.
 
 Repository implementation for this capability remains unchanged. Tests were
-not rerun during architecture incorporation or this status correction; the
-recorded full regression baseline remains **123 passed**.
+not run during Test-Delta governance incorporation; the recorded full
+regression baseline remains **123 passed**.
 
 Router canonical Health, Application Metrics, selection, Failover, Load
 Balancing, retry/recovery, telemetry/export/Observability, public
@@ -99,9 +105,12 @@ replacement/hot swap/versioning, AIOps/Self-Healing and MCP/RAG/Agents remain
 Capability after **Router Canonical Metrics Composition**:
 **KHÔNG ĐỦ DỮ LIỆU**.
 
-Next permissible action: Human may separately authorize Test-Delta Design.
-Test-Delta Design has not started and remains unauthorized. Implementation
-remains unauthorized.
+Next permissible action: Human may separately authorize a **READ-ONLY
+Pre-Implementation / Minimal Implementation Surface Review**. Direct
+implementation authorization is not yet the next permissible action. The
+review must complete before implementation authorization can be considered.
+Implementation remains **NOT AUTHORIZED**, and no production or test
+modification begins automatically.
 
 ## LAST TECHNICAL CORRECTION CHECKPOINT
 `c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e fix(router): preserve acquisition
