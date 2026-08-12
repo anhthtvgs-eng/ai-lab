@@ -119,3 +119,27 @@ def test_name_only_metrics_remains_available_for_single_instance_compatibility()
 
     assert metrics.runtime_instance_identity is None
     assert summary == {"provider-a": metrics}
+
+
+def test_collector_success_can_omit_token_measurement() -> None:
+    collector = ProviderMetricsCollector()
+
+    collector.record_success("provider-a", latency_ms=10)
+
+    assert collector.metrics("provider-a").total_tokens is None
+
+
+def test_collector_preserves_genuinely_measured_zero() -> None:
+    collector = ProviderMetricsCollector()
+
+    collector.record_success("provider-a", latency_ms=10, tokens=0)
+
+    assert collector.metrics("provider-a").total_tokens == 0
+
+
+def test_collector_preserves_positive_measured_tokens() -> None:
+    collector = ProviderMetricsCollector()
+
+    collector.record_success("provider-a", latency_ms=10, tokens=25)
+
+    assert collector.metrics("provider-a").total_tokens == 25

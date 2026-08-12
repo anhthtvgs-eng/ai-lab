@@ -47,7 +47,7 @@ class ProviderMetricsCollector:
         self,
         provider_name: str,
         latency_ms: float,
-        tokens: int,
+        tokens: int | None = None,
         *,
         runtime_instance_identity: str | None = None,
     ) -> None:

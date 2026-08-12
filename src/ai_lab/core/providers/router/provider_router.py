@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from time import perf_counter
 from typing import Any
 
 from ai_lab.core.providers.analyzer.provider_performance_analyzer import (
@@ -39,6 +41,7 @@ class ProviderRouter:
         load_balancer: ProviderLoadBalancer,
         failover: ProviderFailoverManager,
         acquire_runtime: ProviderRuntimeAcquirer,
+        clock: Callable[[], float] = perf_counter,
     ) -> None:
         """Initialize the provider router."""
 
@@ -48,6 +51,7 @@ class ProviderRouter:
         self._load_balancer = load_balancer
         self._failover = failover
         self._acquire_runtime = acquire_runtime
+        self._clock = clock
 
     @property
     def registry(self) -> ProviderRegistry:
@@ -169,10 +173,37 @@ class ProviderRouter:
         if not isinstance(access, ProviderRuntimeAccess):
             raise RuntimeError("Provider runtime acquisition failed.")
 
+        started = self._clock()
+
         try:
-            return access.execute(prompt, **kwargs)
+            result = access.execute(prompt, **kwargs)
         except Exception:
+            elapsed_ms = (self._clock() - started) * 1000.0
+
+            try:
+                self._metrics.record_failure(
+                    access.logical_provider_identity,
+                    latency_ms=elapsed_ms,
+                    runtime_instance_identity=access.runtime_instance_identity,
+                )
+            except Exception:
+                pass
+
             raise RuntimeError("Provider runtime execution failed.") from None
+
+        elapsed_ms = (self._clock() - started) * 1000.0
+
+        try:
+            self._metrics.record_success(
+                access.logical_provider_identity,
+                latency_ms=elapsed_ms,
+                tokens=None,
+                runtime_instance_identity=access.runtime_instance_identity,
+            )
+        except Exception:
+            pass
+
+        return result
 
     def health(self) -> dict[str, bool]:
         """Return the current health state of registered providers."""

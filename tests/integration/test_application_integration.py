@@ -117,3 +117,30 @@ def test_application_owns_runtime_borrowed_by_router() -> None:
         assert str(exc) == "Provider runtime acquisition failed."
     else:
         raise AssertionError("Terminal runtime must not be acquired")
+
+
+def test_application_route_records_canonical_runtime_metrics() -> None:
+    """Real composition records repeated routes against the bound identity pair."""
+
+    app = Application()
+    binding = app.runtime_bindings[0]
+
+    app.start()
+
+    try:
+        app.router.route("first")
+        app.router.route("second")
+
+        metrics = app.router.metrics.metrics(
+            binding.provider.provider_name,
+            runtime_instance_identity=binding.runtime_instance_identity,
+        )
+
+        assert metrics.total_requests == 2
+        assert metrics.successful_requests == 2
+        assert metrics.failed_requests == 0
+        assert metrics.total_tokens is None
+    finally:
+        app.stop()
+
+    assert app.state == ApplicationState.STOPPED
