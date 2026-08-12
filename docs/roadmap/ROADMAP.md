@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.5
+document_version: 2.6
 updated: 2026-08-12
 status: Official roadmap record
 ---
@@ -49,7 +49,7 @@ Approved sequence:
 `Router Runtime Acquisition & Execution Ownership Definition`
 → D-017 post-closure correlation correction
 → `Router Canonical Metrics Composition`
-→ future Roadmap capability **NOT YET APPROVED**.
+→ `Router Canonical Health`.
 
 ## APPROVED — ROUTER CANONICAL METRICS COMPOSITION
 
@@ -123,15 +123,59 @@ CHECKPOINT**.
 
 Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
 
-Router canonical Health, Application Metrics, selection, capability-aware
-routing, Failover, Load Balancing, retry/recovery, telemetry/export,
+Application Metrics, selection, capability-aware routing, Failover, Load
+Balancing, retry/recovery, telemetry/export,
 Observability, persistence/retention, public multi-provider configuration,
 provider expansion, disposal/restart/reconstruction, replacement/hot swap,
 identity persistence/global semantics, long-lived/concurrent/async/streaming
 borrowing, AIOps/Self-Healing, MCP/RAG/Agents and every successor capability
-remain deferred and unapproved.
+other than **Router Canonical Health** remain deferred and unapproved.
 
 Capability after **Router Canonical Metrics Composition**:
+**Router Canonical Health**.
+
+## APPROVED SUCCESSOR — ROUTER CANONICAL HEALTH
+
+**Router Canonical Health** is Human Governance approved as the Roadmap
+successor after **Router Canonical Metrics Composition**.
+
+Governance status: **ROADMAP / GOVERNANCE APPROVED**.
+
+Capability identifier: **NONE**. No D-number, OI, milestone or phase identifier
+is assigned.
+
+### Minimum approved governance intent
+
+The capability concerns the future canonical Router Health boundary for
+observing Health consistently with the established owner-backed runtime and
+identity architecture. Future canonical Router Health must not silently
+observe a different transient provider instance when the authoritative runtime
+and identity are the object of interest. Applicable logical-provider and
+runtime-instance identity correlation must be preserved, while Router remains
+an operation-scoped borrower and does not gain Application runtime ownership,
+lifecycle authority or final-release authority.
+
+This governance approval does not select an architecture, API, call flow,
+Health authority, acquisition mechanism, failure policy or implementation.
+
+Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Architecture Design Review: **NOT PERFORMED**.
+
+Architecture Gate: **NOT PERFORMED**.
+
+Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Implementation: **NOT STARTED / NOT AUTHORIZED**.
+
+Health freshness/history/persistence/retention, `DEGRADED` redesign, polling,
+background or asynchronous Health, selection, Failover, Load Balancing,
+retry/recovery, Application Metrics, Observability/telemetry export,
+disposal/restart/reconstruction, replacement/hot swap/versioning, provider
+contract expansion, public multi-provider configuration, MCP/RAG/Agents and
+AIOps/Self-Healing remain deferred and unapproved.
+
+Capability after **Router Canonical Health**:
 **KHÔNG ĐỦ DỮ LIỆU**.
 
 ## CLOSED — PROVIDER OWNERSHIP / INSTANCE MODEL CLARIFICATION — OI-001

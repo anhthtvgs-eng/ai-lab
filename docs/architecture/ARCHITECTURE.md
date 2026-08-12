@@ -882,4 +882,39 @@ execution, disposal/deregistration, restart/reconstruction, replacement/hot
 swap/versioning, telemetry/export, Observability, persistence/retention,
 public multi-provider configuration, provider expansion, MCP/RAG/Agents and
 AIOps/Self-Healing remain deferred and unapproved. Capability after **Router
-Canonical Metrics Composition** remains **KHÔNG ĐỦ DỮ LIỆU**.
+Canonical Metrics Composition** is **Router Canonical Health**.
+
+## ROUTER CANONICAL HEALTH — GOVERNANCE STATUS
+
+**Router Canonical Health** is the Human Governance-approved Roadmap successor
+after **Router Canonical Metrics Composition**. This section records governance
+status only; it does not define the target architecture.
+
+The approved minimum intent is to reconcile future canonical Router Health
+observation with the D-017 owner-backed runtime and identity model. Future
+canonical Router Health must not silently observe a different transient
+provider instance when the authoritative runtime and identity are the object
+of interest. Applicable logical-provider and runtime-instance identity
+correlation must be preserved. The Application/runtime-composition scope
+remains semantic owner, and Router gains no runtime ownership, lifecycle,
+identity-generation, final-release or disposal authority.
+
+Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Architecture Design Review: **NOT PERFORMED**.
+
+Architecture Gate: **NOT PERFORMED**.
+
+Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Implementation: **NOT STARTED / NOT AUTHORIZED**.
+
+Architecture decision number: **NONE / NOT ASSIGNED**. **D-019 does not
+exist**. No OI, milestone or phase identifier is assigned.
+
+No Health freshness/history/persistence, `DEGRADED` redesign, polling,
+selection, Failover, Load Balancing, retry/recovery, Application Metrics,
+Observability/export, lifecycle/disposal, provider-contract expansion,
+multi-provider configuration, MCP/RAG/Agents or AIOps/Self-Healing architecture
+is selected or authorized. Capability after **Router Canonical Health** remains
+**KHÔNG ĐỦ DỮ LIỆU**.

@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.8
+document_version: 2.9
 updated: 2026-08-12
 status: Official operational status
 ---
@@ -96,6 +96,39 @@ incorporation; the divergence above is the stored local tracking state only.
 
 ## CURRENT APPROVED CAPABILITY
 
+**Router Canonical Health**.
+
+Governance status: **ROADMAP / GOVERNANCE APPROVED**.
+
+Approved sequence:
+`Router Canonical Metrics Composition — CLOSED / COMPLETE`
+→ `Router Canonical Health`.
+
+Capability identifier: **NONE**. No D-number, OI, milestone or phase identifier
+is assigned. Latest authoritative architecture decision remains **D-018**;
+**D-019 does not exist**.
+
+The approved governance intent is limited to reconciling future canonical
+Router Health observation with the D-017 owner-backed runtime and identity
+model. It preserves applicable logical/runtime identity correlation and does
+not transfer runtime ownership, lifecycle authority or final-release authority
+to Router.
+
+Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Architecture Design Review: **NOT PERFORMED**.
+
+Architecture Gate: **NOT PERFORMED**.
+
+Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Implementation: **NOT STARTED / NOT AUTHORIZED**.
+
+Capability after **Router Canonical Health**:
+**KHÔNG ĐỦ DỮ LIỆU**.
+
+## PREVIOUS COMPLETED CAPABILITY
+
 **Router Canonical Metrics Composition**.
 
 Capability identifier: **NONE**. No OI, milestone or phase identifier is
@@ -158,14 +191,14 @@ and 145 full-regression tests**, with **+22 tests and 0 regressions** from the
 previous 123-test baseline. Tests executed during this governance closure
 synchronization: **NONE**.
 
-Router canonical Health, Application Metrics, selection, Failover, Load
-Balancing, retry/recovery, telemetry/export, Observability, public
+Application Metrics, selection, Failover, Load Balancing, retry/recovery,
+telemetry/export, Observability, public
 multi-provider configuration, disposal/restart/reconstruction, replacement/hot
 swap/versioning, AIOps/Self-Healing, MCP/RAG/Agents and provider expansion
 remain **DEFERRED / NOT APPROVED**.
 
 Capability after **Router Canonical Metrics Composition**:
-**KHÔNG ĐỦ DỮ LIỆU**.
+**Router Canonical Health**.
 
 ## CLOSED
 

@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.8
+document_version: 2.9
 updated: 2026-08-12
 status: Official inheritance record
 ---
@@ -19,19 +19,59 @@ Architecture Baseline/ADR → boundaries/direction.
 
 ## CURRENT GOVERNANCE POSITION
 
-Previous capability: **Router Runtime Acquisition & Execution Ownership
-Definition — CLOSED / COMPLETE**.
+Previous completed capability: **Router Canonical Metrics Composition — CLOSED
+/ COMPLETE**.
 
 D-017 post-closure correlation correction is complete, conformance is
 **RESTORED**, and governance synchronization is committed at
-`0332359d4d965aaf8367793ed53c87441c1eeca5`. At the technical checkpoint, local
-`HEAD` is `a5375fc9903bdd97f776880bdd49216ca2d846e6`, the stored
-`origin/main` tracking reference is
-`0332359d4d965aaf8367793ed53c87441c1eeca5`, and stored local divergence before
-the current governance closure checkpoint is **5 ahead / 0 behind**. Remote
-synchronization is **NOT PERFORMED / NOT VERIFIED LIVE**.
+`0332359d4d965aaf8367793ed53c87441c1eeca5`. Router Canonical Metrics
+Composition governance closure is committed at
+`109652d5e01bf13b3b618d24428eeb59c98000d5`. At this governance-incorporation
+entry, local `HEAD` and the stored `origin/main` tracking reference both resolve
+to that checkpoint with divergence **0 ahead / 0 behind**. No fetch or fresh
+live remote-server verification was performed during this incorporation.
 
-Current approved capability: **Router Canonical Metrics Composition**.
+Current approved capability: **Router Canonical Health**.
+
+Governance status: **ROADMAP / GOVERNANCE APPROVED**.
+
+Approved sequence:
+`Router Canonical Metrics Composition — CLOSED / COMPLETE`
+→ `Router Canonical Health`.
+
+Router Canonical Health has no D-number, OI, milestone or phase identifier.
+Latest authoritative architecture decision remains **D-018**; **D-019 does not
+exist**.
+
+Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Architecture Design Review: **NOT PERFORMED**.
+
+Architecture Gate: **NOT PERFORMED**.
+
+Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+
+Implementation: **NOT STARTED / NOT AUTHORIZED**.
+
+Capability after **Router Canonical Health**: **KHÔNG ĐỦ DỮ LIỆU**.
+
+The minimum governance intent is to reconcile future canonical Router Health
+observation with D-017 owner-backed runtime and identity boundaries without
+observing a different transient provider instance when the authoritative
+runtime and identity are the object of interest. Router remains an
+operation-scoped borrower and gains no runtime ownership, lifecycle,
+identity-generation or final-release authority. Architecture Design must
+determine the target mechanism under separate Human authorization.
+
+Health freshness/history/persistence, `DEGRADED` redesign, selection,
+Failover, Load Balancing, retry/recovery, Application Metrics,
+Observability/telemetry export, lifecycle/disposal, provider-contract
+expansion, public multi-provider configuration, MCP/RAG/Agents and
+AIOps/Self-Healing remain deferred and unapproved.
+
+## PREVIOUS COMPLETED CAPABILITY DETAILS
+
+**Router Canonical Metrics Composition** remains **CLOSED / COMPLETE**.
 
 Capability identifier: **NONE**. No OI, milestone or phase identifier is
 assigned. Architecture decision: **D-018 — COMMITTED / AUTHORITATIVE**.
@@ -104,21 +144,21 @@ previous 123-test baseline. The repository was **CLEAN** with no untracked files
 at the technical checkpoint. Tests executed during this governance closure
 synchronization: **NONE**.
 
-Router canonical Health, Application Metrics, selection, Failover, Load
-Balancing, retry/recovery, telemetry/export/Observability, public
+Application Metrics, selection, Failover, Load Balancing, retry/recovery,
+telemetry/export/Observability, public
 multi-provider configuration, provider expansion, disposal/restart,
 replacement/hot swap/versioning, AIOps/Self-Healing and MCP/RAG/Agents remain
 **DEFERRED / NOT APPROVED**.
 
 Capability after **Router Canonical Metrics Composition**:
-**KHÔNG ĐỦ DỮ LIỆU**.
+**Router Canonical Health**.
 
 Capability status: **CLOSED / COMPLETE**. Governance closure is **COMMITTED
 WITH THE CURRENT GOVERNANCE CLOSURE CHECKPOINT**.
 
-Next permissible continuation: separately authorized remote synchronization or
-another explicit Human governance action. No successor work begins
-automatically.
+Next permissible continuation after a stable governance checkpoint is a
+separately authorized Architecture Design phase. No Architecture Design,
+Test-Delta or implementation work begins automatically.
 
 ## LAST TECHNICAL CORRECTION CHECKPOINT
 `c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e fix(router): preserve acquisition
