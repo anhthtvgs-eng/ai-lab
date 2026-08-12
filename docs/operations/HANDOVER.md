@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.4
+document_version: 2.5
 updated: 2026-08-12
 status: Official inheritance record
 ---
@@ -24,21 +24,40 @@ Definition — CLOSED / COMPLETE**.
 
 D-017 post-closure correlation correction is complete, conformance is
 **RESTORED**, and governance synchronization is committed at
-`0332359d4d965aaf8367793ed53c87441c1eeca5`. At the next-capability
-governance-incorporation entry, local `HEAD` equals the stored `origin/main`
-tracking reference with divergence `0 / 0`. No fetch or live remote-server
-verification was performed.
+`0332359d4d965aaf8367793ed53c87441c1eeca5`. At architecture-incorporation
+entry, local `HEAD` is
+`5bcd25200dcbf577dde0692d808cc00bdec7405c`, the stored `origin/main` tracking
+reference is `0332359d4d965aaf8367793ed53c87441c1eeca5`, and stored local
+divergence is **1 ahead / 0 behind**. No fetch or live remote-server
+verification was performed; this does not claim current remote-server state.
 
-Next approved capability: **Router Canonical Metrics Composition**.
+Current approved capability: **Router Canonical Metrics Composition**.
 
-Identifier: **NONE**. No OI, milestone, phase or D-number is assigned.
+Capability identifier: **NONE**. No OI, milestone or phase identifier is
+assigned. Architecture decision: **D-018 — INCORPORATED IN PRE-CHECKPOINT
+WORKTREE / NOT YET COMMITTED**.
 
-Approved objective: later define canonical Metrics recording at the
+Governance approval checkpoint:
+`5bcd25200dcbf577dde0692d808cc00bdec7405c`.
+
+Approved objective: define canonical Metrics recording at the
 authoritative synchronous Router execution seam using
 `(logical_provider_identity, runtime_instance_identity)` for request count,
-success/failure outcome and execution latency. Token usage is unresolved and
-not assumed available; zero fabrication, `BaseProvider` expansion, a new
-result abstraction and provider-specific token parsing are not approved.
+success/failure outcome and execution latency.
+
+The Human-approved architecture makes `ProviderRouter.route()` the recording
+orchestrator around `ProviderRuntimeAccess.execute()` and preserves
+`ProviderMetricsCollector` as canonical mutation and aggregation authority.
+One request is counted only when execution reaches `execute()`; acquisition
+failure records no request, normal return records one success and execution
+exception records one failure plus failed-execution latency. Latency covers
+only synchronous execution and excludes acquisition and Metrics mutation.
+Metrics recording is fail-open relative to provider execution truth.
+
+Token usage is unavailable/optional unless genuinely measured, and absence
+must remain distinguishable from measured zero. Zero fabrication,
+`BaseProvider` expansion, a new result abstraction and provider-specific token
+parsing are not approved.
 
 The capability preserves Application/runtime-scope semantic ownership,
 owner-retained lifecycle and final-release authority, Router's orchestrator and
@@ -51,11 +70,22 @@ authorization. Metrics must not include secrets, secret-bearing runtime
 configuration, prompts, responses, request/result payloads or raw exception
 content, and must not imply telemetry/export.
 
-Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+Architecture Design: **COMPLETE / HUMAN APPROVED**.
+
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+Architecture incorporation: **PREPARED IN UNSTAGED DIFF / NOT YET
+CHECKPOINTED**.
 
 Test-Delta Design: **NOT AUTHORIZED**.
 
 Production implementation and test modification: **NOT AUTHORIZED**.
+
+Repository implementation for this capability remains unchanged. Tests were
+not rerun during architecture incorporation; the recorded full regression
+baseline remains **123 passed**.
 
 Router canonical Health, Application Metrics, selection, Failover, Load
 Balancing, retry/recovery, telemetry/export/Observability, public
@@ -65,6 +95,12 @@ replacement/hot swap/versioning, AIOps/Self-Healing and MCP/RAG/Agents remain
 
 Capability after **Router Canonical Metrics Composition**:
 **KHÔNG ĐỦ DỮ LIỆU**.
+
+Next permissible action: Human review of the exact unstaged architecture
+incorporation diff. Only after acceptance may Human Governance separately
+authorize exact staging, cached-diff review, documentation-safe pre-commit
+checks and creation of the stable architecture checkpoint. Test-Delta Design
+remains blocked until that checkpoint exists and is separately authorized.
 
 ## LAST TECHNICAL CORRECTION CHECKPOINT
 `c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e fix(router): preserve acquisition

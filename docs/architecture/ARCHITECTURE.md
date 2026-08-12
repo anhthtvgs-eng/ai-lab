@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.7
+document_version: 1.8
 updated: 2026-08-12
 status: Official architecture baseline
 ---
@@ -745,3 +745,126 @@ long-lived lease, lazy/streaming/async result contract, identity persistence or
 global semantics, Observability, AIOps, Self-Healing, MCP, RAG, Agents or vendor
 integration is selected or authorized. The committed internal acquisition/access
 implementation does not authorize any of these deferred capabilities.
+
+## ROUTER CANONICAL METRICS COMPOSITION
+
+Capability status: **ARCHITECTURE HUMAN APPROVED / NOT IMPLEMENTED**.
+
+Governance approval checkpoint:
+`5bcd25200dcbf577dde0692d808cc00bdec7405c`.
+
+Architecture Design: **COMPLETE / HUMAN APPROVED**.
+
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+Architecture decision: **D-018 — INCORPORATED IN PRE-CHECKPOINT WORKTREE / NOT
+YET COMMITTED**.
+
+Architecture incorporation: **PREPARED IN UNSTAGED DIFF / NOT YET
+CHECKPOINTED**.
+
+Test-Delta Design: **NOT AUTHORIZED**.
+
+Production implementation and test modification: **NOT AUTHORIZED**.
+
+### Current implementation fact
+
+Bootstrap currently creates one mutable in-process
+`ProviderMetricsCollector` and injects it into `ProviderRouter`, but the
+authoritative `ProviderRouter.route()` execution path does not record canonical
+Metrics. `ProviderRuntimeAccess` already provides immutable
+`logical_provider_identity`, immutable `runtime_instance_identity` and the
+synchronous `execute()` capability at that seam. Existing name-only
+`performance()` and direct-construction Health helpers remain compatibility
+behavior outside the authoritative execution path.
+
+The current success-recording contract requires a numeric token value and
+initializes aggregate token usage to zero. It therefore cannot distinguish
+unavailable token usage from genuinely measured zero. No Router timing,
+outcome recording or Metrics-failure isolation for `route()` is implemented by
+this architecture incorporation.
+
+### Approved target architecture
+
+`ProviderRouter.route()` is the recording-orchestration caller around the
+authoritative synchronous `ProviderRuntimeAccess.execute()` seam.
+`ProviderMetricsCollector` remains canonical mutation and aggregation
+authority, and Router does not mutate `ProviderMetrics` state directly.
+
+Every canonical record uses exactly the acquired correlation pair:
+
+`(logical_provider_identity, runtime_instance_identity)`.
+
+Router generates neither identity, reconstructs neither identity through
+Registry and preserves the acquired pair without treating it as authorization.
+
+The target execution flow is:
+
+`owner-backed runtime acquisition`
+→ validated restricted `ProviderRuntimeAccess`
+→ read the acquired identity pair
+→ monotonic timing begins immediately before `access.execute()`
+→ synchronous provider execution returns or raises
+→ monotonic timing ends immediately after that return or raise
+→ classify one success or failure
+→ best-effort canonical collector mutation with the exact pair
+→ return the eager result or raise the existing sanitized execution failure.
+
+### Request, outcome and latency semantics
+
+One provider request is recorded exactly once only when execution reaches
+`access.execute()`. Acquisition failure is not provider execution and records
+no request or provider failure Metrics. Normal return records one request and
+one success. An execution exception records one request, one failure and the
+failed-execution latency. A Metrics-recording failure is not a provider outcome
+and must not create a second request or failure.
+
+Canonical latency measures only the synchronous `access.execute()` duration.
+It includes failed execution duration and excludes acquisition, Metrics
+mutation, Router compatibility Health, selection, Failover, Load Balancing,
+telemetry/export and unrelated orchestration. It is execution latency, not
+end-to-end Application latency. A minimal deterministic monotonic timing seam
+equivalent to `time.perf_counter` is permitted for later authorized
+implementation and testing; no general clock framework is approved.
+
+### Token and Metrics-failure semantics
+
+Token usage is unavailable/optional unless genuinely measured. Semantic
+absence must remain distinguishable from measured zero. Fabricating zero,
+estimating from prompt or response length, inspecting payloads for inferred
+usage, provider-specific parsing, `BaseProvider` expansion and a new execution
+result abstraction are prohibited. A future authorized implementation may make
+the smallest Metrics-contract specialization needed for optional/nullable
+token semantics.
+
+Metrics recording is fail-open and best-effort relative to provider execution
+truth. Successful execution plus recording failure returns the eager result
+unchanged. Failed execution plus recording failure preserves the same sanitized
+execution failure. Raw provider and Metrics errors are not exposed, and this
+architecture introduces no logging, event, telemetry or export mechanism.
+
+### Ownership, security and deferred boundaries
+
+D-017 remains unchanged. The Application/runtime-composition scope remains
+semantic owner and retains identity, lifecycle and final-release authority.
+Router remains an operation-scoped synchronous borrower with restricted access,
+no raw `BaseProvider`, no lifecycle or final-release authority and no Registry
+fallback on the authoritative path. Metrics recording orchestration transfers
+no runtime ownership.
+
+Canonical Metrics may contain only the approved non-secret identity pair,
+request/success/failure aggregates, execution latency, genuinely measured token
+usage and non-secret update time. Prompts, responses, kwargs, credentials,
+`ProviderSecret`, `ProviderRuntimeConfig`, raw exceptions, provider/binding
+references, Application/Container references and lifecycle/final-release
+authority must not enter Metrics.
+
+Router canonical Health, Application Metrics, selection, Failover, Load
+Balancing, retry/recovery, concurrent Metrics mutation, async or streaming
+execution, disposal/deregistration, restart/reconstruction, replacement/hot
+swap/versioning, telemetry/export, Observability, persistence/retention,
+public multi-provider configuration, provider expansion, MCP/RAG/Agents and
+AIOps/Self-Healing remain deferred and unapproved. Capability after **Router
+Canonical Metrics Composition** remains **KHÔNG ĐỦ DỮ LIỆU**.

@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 1.7
-updated: 2026-08-10
+document_version: 1.8
+updated: 2026-08-12
 status: Official governance record
 ---
 
@@ -159,6 +159,43 @@ status: Official governance record
   deferred. This decision defines no class, protocol, method signature,
   exception hierarchy, compatibility adapter or implementation authorization.
   D-016 remains the distinct governance sequencing and authorization decision.
+- D-018: **Router Canonical Metrics Composition** adopts direct
+  Router-to-canonical-collector recording orchestration.
+  `ProviderRouter.route()` orchestrates recording around the authoritative
+  synchronous `ProviderRuntimeAccess.execute()` seam, while
+  `ProviderMetricsCollector` remains canonical mutation and aggregation
+  authority. Every canonical record uses the exact acquired
+  `(logical_provider_identity, runtime_instance_identity)` pair; Router
+  generates neither identity and performs no Registry reconstruction. One
+  provider request is counted exactly once only when execution reaches
+  `execute()`: acquisition failure records no request or provider failure,
+  normal return records one success, and an execution exception records one
+  failure. Execution latency spans only the synchronous `execute()` call,
+  including its failure duration, and excludes acquisition, Metrics mutation
+  and unrelated Router orchestration. A minimal deterministic monotonic timing
+  seam equivalent to `time.perf_counter` is permitted for later authorized
+  implementation and testing. Token usage remains unavailable/optional unless
+  genuinely measured; absence must remain distinguishable from measured zero,
+  and fabricated zero is prohibited. This decision approves no token
+  estimation, provider-specific parsing, `BaseProvider` expansion or new
+  execution-result abstraction. Metrics recording is fail-open relative to
+  provider execution truth: a recording failure neither overwrites a
+  successful eager result nor replaces an existing sanitized execution
+  failure, exposes no raw exception and creates no second request/failure.
+  Canonical Metrics contain only approved non-secret correlation,
+  measurement and update-time values; prompts, responses, kwargs, credentials,
+  secret-bearing configuration, raw provider/Metrics exceptions, provider or
+  binding references, Application/Container references and lifecycle or
+  final-release authority are excluded. D-017 ownership, lifecycle, identity,
+  restricted-access, operation-scoped borrowing, eager-result and sanitized
+  failure boundaries remain unchanged. Router canonical Health, Application
+  Metrics, selection, Failover, Load Balancing, retry/recovery, concurrent or
+  async/streaming execution, disposal/restart/reconstruction, telemetry/export,
+  Observability, persistence/retention, public multi-provider configuration,
+  provider expansion, MCP/RAG/Agents and AIOps/Self-Healing remain deferred.
+  Architecture Design is Human Approved; Architecture Design Review and
+  Architecture Gate are PASS. Test-Delta Design and implementation remain
+  separately controlled and are not authorized by this decision.
 
 ## PROPOSED / NOT APPROVED
 Any proposed roadmap expansion, future module list or new numbering without explicit approval remains non-authoritative.

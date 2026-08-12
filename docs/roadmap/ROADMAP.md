@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.1
+document_version: 2.2
 updated: 2026-08-12
 status: Official roadmap record
 ---
@@ -59,18 +59,19 @@ incorporation. It has no OI, milestone, phase or D-number identifier.
 
 ### Approved objective
 
-The capability will define canonical Metrics recording at the authoritative
+The capability defines canonical Metrics recording at the authoritative
 synchronous Router execution seam using the exact correlation pair
 `(logical_provider_identity, runtime_instance_identity)` for at least request
-count, success/failure outcome and execution latency. Architecture Design may
-later confirm reuse of the existing canonical `ProviderMetrics` and
-`ProviderMetricsCollector` contracts.
+count, success/failure outcome and execution latency. Human-approved
+Architecture Decision **D-018** selects direct Router recording orchestration
+around `ProviderRuntimeAccess.execute()`, while `ProviderMetricsCollector`
+remains canonical mutation and aggregation authority.
 
 Token usage is not assumed to be available from the current execution/result
-contract. Its unavailable semantics remain unresolved for future Architecture
-Design. Fabricating zero usage, expanding `BaseProvider`, introducing a new
-execution-result abstraction or parsing provider-specific token data is not
-approved.
+contract. It is optional/unavailable unless genuinely measured, and absence
+must remain distinguishable from measured zero. Fabricating zero usage,
+expanding `BaseProvider`, introducing a new execution-result abstraction or
+parsing provider-specific token data is not approved.
 
 The capability preserves D-017: the owning runtime-composition scope remains
 semantic owner and retains lifecycle and final-release authority; Router
@@ -84,7 +85,14 @@ authorization. Metrics must exclude `ProviderSecret`, secret-bearing runtime
 configuration, prompts, responses, request/result payloads and raw exception
 content. This capability does not approve telemetry or export.
 
-Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+Architecture Design: **COMPLETE / HUMAN APPROVED**.
+
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+Architecture decision: **D-018 — INCORPORATED IN PRE-CHECKPOINT WORKTREE / NOT
+YET COMMITTED**.
 
 Test-Delta Design: **NOT AUTHORIZED**.
 

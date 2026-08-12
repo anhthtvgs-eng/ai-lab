@@ -1,6 +1,6 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.4
+document_version: 2.5
 updated: 2026-08-12
 status: Official operational status
 ---
@@ -49,37 +49,68 @@ status: Official operational status
 - isort: **PASS**
 - `git diff HEAD^ HEAD --check`: **PASS**
 - Worktree/index at technical checkpoint: **CLEAN**
-- Local `main` at next-capability governance-incorporation entry: equal to the
-  stored `origin/main` tracking reference, divergence `0 / 0`
+- Local `main` at architecture-incorporation entry:
+  `5bcd25200dcbf577dde0692d808cc00bdec7405c`
+- Stored `origin/main` tracking reference:
+  `0332359d4d965aaf8367793ed53c87441c1eeca5`
+- Stored local divergence: **1 ahead / 0 behind**
 - Pre-commit quality hooks: **PASS**
 
 Historical D-017 closure remote status: **SYNCHRONIZED**.
 
-Correction governance synchronization is committed at `0332359d`. No fetch or
-live remote-server verification was performed during this governance
-incorporation; the divergence above is the stored local tracking state.
+Correction governance synchronization is committed at `0332359d`; the later
+Router Metrics governance approval is committed locally at `5bcd252`. No fetch
+or live remote-server verification was performed during architecture
+incorporation; the divergence above is the stored local tracking state only.
 
 ## CURRENT APPROVED CAPABILITY
 
 **Router Canonical Metrics Composition**.
 
-Identifier: **NONE**. No OI, milestone, phase or D-number is assigned.
+Capability identifier: **NONE**. No OI, milestone or phase identifier is
+assigned. Architecture decision: **D-018 — INCORPORATED IN PRE-CHECKPOINT
+WORKTREE / NOT YET COMMITTED**.
 
-Approved objective: later define canonical Metrics recording at the
+Current governance approval checkpoint:
+`5bcd25200dcbf577dde0692d808cc00bdec7405c`.
+
+Approved objective: define canonical Metrics recording at the
 authoritative synchronous Router execution seam using
 `(logical_provider_identity, runtime_instance_identity)` for request count,
 success/failure outcome and execution latency, while preserving D-017
 ownership, lifecycle, final-release and operation-scoped borrowing boundaries.
 
-Token usage is **UNRESOLVED / NOT ASSUMED AVAILABLE**. Zero fabrication,
+The Human-approved architecture selects direct `ProviderRouter.route()`
+recording orchestration around `ProviderRuntimeAccess.execute()`.
+`ProviderMetricsCollector` remains canonical mutation and aggregation
+authority. One request is counted only after execution reaches `execute()`;
+acquisition failure records no provider request. Normal return records one
+success, execution exception records one failure, and both execution outcomes
+record execution-only latency excluding acquisition and Metrics mutation.
+Metrics recording is fail-open relative to provider execution outcome.
+
+Token usage is **UNAVAILABLE / OPTIONAL unless genuinely measured**. Absence
+must remain distinguishable from measured zero. Zero fabrication,
 `BaseProvider` expansion, a new result abstraction and provider-specific token
 parsing are not approved.
 
-Architecture Design: **NOT STARTED / NOT AUTHORIZED**.
+Architecture Design: **COMPLETE / HUMAN APPROVED**.
+
+Architecture Design Review: **PASS**.
+
+Architecture Gate: **PASS**.
+
+Architecture incorporation: **PREPARED IN UNSTAGED DIFF / NOT YET
+CHECKPOINTED**.
 
 Test-Delta Design: **NOT AUTHORIZED**.
 
 Implementation and test modification: **NOT AUTHORIZED**.
+
+Repository implementation for this capability: **UNCHANGED**.
+
+Tests executed during architecture incorporation: **NONE**. The recorded full
+regression baseline remains **123 passed**.
 
 Router canonical Health, Application Metrics, selection, Failover, Load
 Balancing, retry/recovery, telemetry/export, Observability, public
