@@ -141,6 +141,7 @@ def create_router(
 
     acquire = acquire_runtime or (
         lambda: ProviderRuntimeAccess(
+            logical_provider_identity=execution_provider.provider_name,
             runtime_instance_identity="router-test-runtime",
             execute_operation=execution_provider.generate,
         )

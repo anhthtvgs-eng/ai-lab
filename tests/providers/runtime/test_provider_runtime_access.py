@@ -1,6 +1,7 @@
 """Contract tests for operation-scoped provider runtime access."""
 
 from collections.abc import Callable
+from dataclasses import FrozenInstanceError
 
 import pytest
 
@@ -34,7 +35,9 @@ def test_acquisition_preserves_identity_and_restricts_runtime_access() -> None:
     second = acquire()
 
     assert isinstance(first, ProviderRuntimeAccess)
+    assert first.logical_provider_identity == "Mock"
     assert first.runtime_instance_identity == "runtime-A"
+    assert second.logical_provider_identity == "Mock"
     assert second.runtime_instance_identity == "runtime-A"
     assert first.execute("bridge") == "Mock Provider Response\nPrompt: bridge"
     assert not hasattr(first, "provider")
@@ -45,10 +48,40 @@ def test_acquisition_preserves_identity_and_restricts_runtime_access() -> None:
     assert not hasattr(first, "release")
 
 
+def test_runtime_access_correlation_pair_is_immutable() -> None:
+    access = ProviderRuntimeAccess(
+        "provider-a",
+        "runtime-A",
+        lambda prompt, **kwargs: prompt,
+    )
+
+    with pytest.raises(FrozenInstanceError):
+        access.logical_provider_identity = "provider-b"  # type: ignore[misc]
+
+    with pytest.raises(FrozenInstanceError):
+        access.runtime_instance_identity = "runtime-B"  # type: ignore[misc]
+
+    with pytest.raises(TypeError):
+        access.acquisition_metadata["logical_provider_identity"] = (  # type: ignore[index]
+            "provider-b"
+        )
+
+
+@pytest.mark.parametrize("identity", ["", "   ", None])
+def test_runtime_access_rejects_invalid_logical_identity(identity: object) -> None:
+    with pytest.raises(ValueError):
+        ProviderRuntimeAccess(
+            logical_provider_identity=identity,  # type: ignore[arg-type]
+            runtime_instance_identity="runtime-A",
+            execute_operation=lambda prompt, **kwargs: prompt,
+        )
+
+
 @pytest.mark.parametrize("identity", ["", "   ", None])
 def test_runtime_access_rejects_invalid_identity(identity: object) -> None:
     with pytest.raises(ValueError):
         ProviderRuntimeAccess(
+            logical_provider_identity="provider-a",
             runtime_instance_identity=identity,  # type: ignore[arg-type]
             execute_operation=lambda prompt, **kwargs: prompt,
         )
@@ -107,7 +140,9 @@ def test_distinct_runtimes_preserve_distinct_identities() -> None:
         is_eligible=lambda: True,
     )()
 
+    assert first_access.logical_provider_identity == "Mock"
     assert first_access.runtime_instance_identity == "runtime-A"
+    assert second_access.logical_provider_identity == "Mock"
     assert second_access.runtime_instance_identity == "runtime-B"
 
 
@@ -148,4 +183,7 @@ def test_acquisition_metadata_does_not_receive_execution_payload() -> None:
 
     assert result.endswith("synthetic-request-marker")
     assert eligibility_calls == [()]
-    assert tuple(access.acquisition_metadata) == ("runtime_instance_identity",)
+    assert dict(access.acquisition_metadata) == {
+        "logical_provider_identity": "Mock",
+        "runtime_instance_identity": "runtime-A",
+    }

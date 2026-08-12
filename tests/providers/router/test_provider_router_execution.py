@@ -72,7 +72,7 @@ def test_route_executes_acquired_access_and_returns_only_eager_result() -> None:
         execution_calls.append((prompt, kwargs))
         return {"result": "complete"}
 
-    access = ProviderRuntimeAccess("runtime-A", execute)
+    access = ProviderRuntimeAccess("provider-a", "runtime-A", execute)
     router = _router(lambda: access)
 
     result = router.route("bridge", temperature=0)
@@ -111,7 +111,7 @@ def test_route_sanitizes_execution_failure() -> None:
         raise RuntimeError("synthetic-secret-marker")
 
     router = _router(
-        lambda: ProviderRuntimeAccess("runtime-A", fail_execution),
+        lambda: ProviderRuntimeAccess("provider-a", "runtime-A", fail_execution),
     )
 
     with pytest.raises(RuntimeError) as captured:

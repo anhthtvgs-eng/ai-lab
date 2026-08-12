@@ -21,10 +21,20 @@ def _require_runtime_identity(identity: object) -> str:
     return identity
 
 
+def _require_logical_provider_identity(identity: object) -> str:
+    if not isinstance(identity, str) or not identity.strip():
+        raise ValueError(
+            "logical_provider_identity must be a non-empty string.",
+        )
+
+    return identity
+
+
 @dataclass(frozen=True, slots=True)
 class ProviderRuntimeAccess:
     """Expose identity and synchronous execution without provider ownership."""
 
+    logical_provider_identity: str
     runtime_instance_identity: str
     execute_operation: InitVar[Callable[..., Any]]
     _execute_operation: Callable[..., Any] = field(
@@ -36,6 +46,7 @@ class ProviderRuntimeAccess:
     def __post_init__(self, execute_operation: Callable[..., Any]) -> None:
         """Validate the restricted access contract."""
 
+        _require_logical_provider_identity(self.logical_provider_identity)
         _require_runtime_identity(self.runtime_instance_identity)
 
         if not callable(execute_operation):
@@ -49,6 +60,7 @@ class ProviderRuntimeAccess:
 
         return MappingProxyType(
             {
+                "logical_provider_identity": self.logical_provider_identity,
                 "runtime_instance_identity": self.runtime_instance_identity,
             },
         )
@@ -73,8 +85,9 @@ def create_provider_runtime_acquirer(
 ) -> ProviderRuntimeAcquirer:
     """Create an owner-backed acquisition boundary for one bound runtime."""
 
-    identity = _require_runtime_identity(binding.runtime_instance_identity)
     provider = binding.provider
+    logical_identity = _require_logical_provider_identity(provider.provider_name)
+    runtime_identity = _require_runtime_identity(binding.runtime_instance_identity)
 
     def acquire() -> ProviderRuntimeAccess:
         try:
@@ -86,7 +99,8 @@ def create_provider_runtime_acquirer(
             raise RuntimeError("No eligible provider runtime is available.")
 
         return ProviderRuntimeAccess(
-            runtime_instance_identity=identity,
+            logical_provider_identity=logical_identity,
+            runtime_instance_identity=runtime_identity,
             execute_operation=provider.generate,
         )
 
