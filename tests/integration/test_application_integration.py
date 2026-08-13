@@ -102,12 +102,22 @@ def test_application_owns_runtime_borrowed_by_router() -> None:
     else:
         raise AssertionError("Unstarted runtime must not be acquired")
 
+    try:
+        app.router.health()
+    except RuntimeError as exc:
+        assert str(exc) == "Provider Health acquisition failed."
+    else:
+        raise AssertionError("Unstarted runtime must not be observed")
+
     app.start()
 
     result = app.router.route("bridge")
+    health = app.router.health()
 
     assert result == "Mock Provider Response\nPrompt: bridge"
     assert result is not binding.provider
+    assert health.provider_name == binding.provider.provider_name
+    assert health.runtime_instance_identity == binding.runtime_instance_identity
 
     app.stop()
 
@@ -117,6 +127,13 @@ def test_application_owns_runtime_borrowed_by_router() -> None:
         assert str(exc) == "Provider runtime acquisition failed."
     else:
         raise AssertionError("Terminal runtime must not be acquired")
+
+    try:
+        app.router.health()
+    except RuntimeError as exc:
+        assert str(exc) == "Provider Health acquisition failed."
+    else:
+        raise AssertionError("Terminal runtime must not be observed")
 
 
 def test_application_route_records_canonical_runtime_metrics() -> None:

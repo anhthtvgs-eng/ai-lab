@@ -8,6 +8,11 @@ from ai_lab.core.providers.base_provider import BaseProvider
 from ai_lab.core.providers.failover.provider_failover_manager import (
     ProviderFailoverManager,
 )
+from ai_lab.core.providers.health.provider_health import (
+    ProviderHealth,
+    ProviderHealthOutcome,
+)
+from ai_lab.core.providers.health.provider_health_access import ProviderHealthAccess
 from ai_lab.core.providers.health.provider_health_monitor import (
     ProviderHealthMonitor,
 )
@@ -62,6 +67,16 @@ def _router(acquire_runtime: Any) -> ProviderRouter:
         load_balancer=ProviderLoadBalancer(),
         failover=ProviderFailoverManager(),
         acquire_runtime=acquire_runtime,
+        acquire_health=lambda: ProviderHealthAccess(
+            "provider-a",
+            "runtime-A",
+            lambda: ProviderHealth.create(
+                "provider-a",
+                ProviderHealthOutcome.HEALTHY,
+                0.0,
+                runtime_instance_identity="runtime-A",
+            ),
+        ),
     )
 
 

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from datetime import datetime
+from math import isfinite
 from time import perf_counter
 from typing import Any
 
@@ -12,6 +14,14 @@ from ai_lab.core.providers.analyzer.provider_performance_analyzer import (
 from ai_lab.core.providers.base_provider import BaseProvider
 from ai_lab.core.providers.failover.provider_failover_manager import (
     ProviderFailoverManager,
+)
+from ai_lab.core.providers.health.provider_health import (
+    ProviderHealth,
+    ProviderHealthOutcome,
+)
+from ai_lab.core.providers.health.provider_health_access import (
+    ProviderHealthAccess,
+    ProviderHealthAcquirer,
 )
 from ai_lab.core.providers.health.provider_health_monitor import (
     ProviderHealthMonitor,
@@ -41,6 +51,7 @@ class ProviderRouter:
         load_balancer: ProviderLoadBalancer,
         failover: ProviderFailoverManager,
         acquire_runtime: ProviderRuntimeAcquirer,
+        acquire_health: ProviderHealthAcquirer,
         clock: Callable[[], float] = perf_counter,
     ) -> None:
         """Initialize the provider router."""
@@ -51,6 +62,7 @@ class ProviderRouter:
         self._load_balancer = load_balancer
         self._failover = failover
         self._acquire_runtime = acquire_runtime
+        self._acquire_health = acquire_health
         self._clock = clock
 
     @property
@@ -205,23 +217,49 @@ class ProviderRouter:
 
         return result
 
-    def health(self) -> dict[str, bool]:
-        """Return the current health state of registered providers."""
+    def health(self) -> ProviderHealth:
+        """Return canonical Health for the exact owner-bound runtime."""
 
-        result: dict[str, bool] = {}
+        try:
+            access = self._acquire_health()
+        except Exception:
+            raise RuntimeError("Provider Health acquisition failed.") from None
 
-        for provider_name in self._registry.providers():
-            provider = self._create_provider(
-                provider_name,
-            )
+        if not isinstance(access, ProviderHealthAccess):
+            raise RuntimeError("Provider Health acquisition failed.")
 
-            health = self._health_monitor.check(
-                provider,
-            )
+        try:
+            observation = access.observe()
+        except Exception:
+            raise RuntimeError("Provider Health observation failed.") from None
 
-            result[provider_name] = health.healthy
+        if not isinstance(observation, ProviderHealth):
+            raise RuntimeError("Provider Health observation failed.")
 
-        return result
+        valid_shape = (
+            isinstance(observation.provider_name, str)
+            and bool(observation.provider_name.strip())
+            and isinstance(observation.runtime_instance_identity, str)
+            and bool(observation.runtime_instance_identity.strip())
+            and isinstance(observation.outcome, ProviderHealthOutcome)
+            and isinstance(observation.latency_ms, (int, float))
+            and not isinstance(observation.latency_ms, bool)
+            and isfinite(observation.latency_ms)
+            and observation.latency_ms >= 0
+            and isinstance(observation.checked_at, datetime)
+            and isinstance(observation.message, str)
+        )
+
+        if not valid_shape:
+            raise RuntimeError("Provider Health observation failed.")
+
+        if (
+            observation.provider_name != access.logical_provider_identity
+            or observation.runtime_instance_identity != access.runtime_instance_identity
+        ):
+            raise RuntimeError("Provider Health observation failed.")
+
+        return observation
 
     def performance(
         self,

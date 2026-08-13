@@ -14,6 +14,9 @@ from ai_lab.core.providers.failover.provider_failover_manager import (
     ProviderFailoverManager,
 )
 from ai_lab.core.providers.health import ProviderHealthMonitor
+from ai_lab.core.providers.health.provider_health_access import (
+    create_provider_health_acquirer,
+)
 from ai_lab.core.providers.load_balancer.provider_load_balancer import (
     ProviderLoadBalancer,
 )
@@ -180,9 +183,18 @@ def create_container(
         type(provider),
     )
 
+    def is_provider_eligible() -> bool:
+        return provider.state is ProviderState.RUNNING
+
     acquire_runtime = create_provider_runtime_acquirer(
         runtime_bindings[0],
-        is_eligible=lambda: provider.state is ProviderState.RUNNING,
+        is_eligible=is_provider_eligible,
+    )
+
+    acquire_health = create_provider_health_acquirer(
+        runtime_bindings[0],
+        provider_health_monitor,
+        is_eligible=is_provider_eligible,
     )
 
     provider_router = ProviderRouter(
@@ -192,6 +204,7 @@ def create_container(
         load_balancer=ProviderLoadBalancer(),
         failover=ProviderFailoverManager(),
         acquire_runtime=acquire_runtime,
+        acquire_health=acquire_health,
     )
 
     registrar.register(

@@ -10,7 +10,7 @@ import pytest
 import ai_lab.core.bootstrap.bootstrap as bootstrap_module
 from ai_lab.core.bootstrap.bootstrap import create_container
 from ai_lab.core.providers.config.provider_config import ProviderConfig
-from ai_lab.core.providers.health import ProviderHealthMonitor
+from ai_lab.core.providers.health import ProviderHealthMonitor, ProviderHealthOutcome
 from ai_lab.core.providers.mock_provider import MockProvider
 from ai_lab.core.providers.runtime.provider_runtime_binding import (
     ProviderRuntimeBinding,
@@ -140,6 +140,14 @@ def test_bootstrap_uses_runtime_builder_and_factory(
         container.resolve("provider_health_monitor"),
         ProviderHealthMonitor,
     )
+
+    provider.initialize()
+    provider.start()
+    health = container.resolve("provider_router").health()
+
+    assert health.provider_name == provider.provider_name
+    assert health.runtime_instance_identity == "opaque-runtime-A"
+    assert health.outcome is ProviderHealthOutcome.HEALTHY
 
 
 def test_bootstrap_composes_runtime_binding_before_provider_exposure(

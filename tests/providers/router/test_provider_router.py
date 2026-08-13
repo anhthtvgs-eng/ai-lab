@@ -12,6 +12,11 @@ from ai_lab.core.providers.base_provider import BaseProvider
 from ai_lab.core.providers.failover.provider_failover_manager import (
     ProviderFailoverManager,
 )
+from ai_lab.core.providers.health.provider_health import (
+    ProviderHealth,
+    ProviderHealthOutcome,
+)
+from ai_lab.core.providers.health.provider_health_access import ProviderHealthAccess
 from ai_lab.core.providers.health.provider_health_monitor import (
     ProviderHealthMonitor,
 )
@@ -146,6 +151,12 @@ def create_router(
             execute_operation=execution_provider.generate,
         )
     )
+    observation = ProviderHealth.create(
+        execution_provider.provider_name,
+        ProviderHealthOutcome.HEALTHY,
+        0.0,
+        runtime_instance_identity="router-test-runtime",
+    )
 
     return ProviderRouter(
         registry=registry,
@@ -154,6 +165,11 @@ def create_router(
         load_balancer=ProviderLoadBalancer(),
         failover=ProviderFailoverManager(),
         acquire_runtime=acquire,
+        acquire_health=lambda: ProviderHealthAccess(
+            execution_provider.provider_name,
+            "router-test-runtime",
+            lambda: observation,
+        ),
     )
 
 
@@ -172,8 +188,8 @@ def test_router_returns_eager_execution_result() -> None:
     assert result == "OpenAI: bridge"
 
 
-def test_router_health_remains_compatibility_behavior() -> None:
-    """Legacy Boolean Health remains separate from target execution."""
+def test_router_health_returns_canonical_result_with_boolean_projection() -> None:
+    """Canonical Health retains subordinate Boolean compatibility."""
 
     router = create_router(
         [
@@ -184,10 +200,9 @@ def test_router_health_remains_compatibility_behavior() -> None:
 
     health = router.health()
 
-    assert health == {
-        "openai": True,
-        "claude": False,
-    }
+    assert health.provider_name == "OpenAI"
+    assert health.runtime_instance_identity == "router-test-runtime"
+    assert health.healthy is True
 
 
 def test_router_raises_when_acquisition_fails() -> None:

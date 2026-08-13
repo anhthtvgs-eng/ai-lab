@@ -7,6 +7,11 @@ from typing import Any
 
 import pytest
 
+from ai_lab.core.providers.health.provider_health import (
+    ProviderHealth,
+    ProviderHealthOutcome,
+)
+from ai_lab.core.providers.health.provider_health_access import ProviderHealthAccess
 from ai_lab.core.providers.router.provider_router import ProviderRouter
 from ai_lab.core.providers.runtime.provider_runtime_access import ProviderRuntimeAccess
 from ai_lab.core.providers.telemetry.provider_metrics_collector import (
@@ -90,6 +95,16 @@ def _router(
         load_balancer=forbidden,  # type: ignore[arg-type]
         failover=forbidden,  # type: ignore[arg-type]
         acquire_runtime=acquire_runtime,
+        acquire_health=lambda: ProviderHealthAccess(
+            "provider-a",
+            "runtime-A",
+            lambda: ProviderHealth.create(
+                "provider-a",
+                ProviderHealthOutcome.HEALTHY,
+                0.0,
+                runtime_instance_identity="runtime-A",
+            ),
+        ),
         clock=clock,
     )
 
