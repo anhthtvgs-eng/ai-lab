@@ -179,9 +179,21 @@ Architecture decision: **D-019 — COMMITTED / AUTHORITATIVE**.
 
 Architecture incorporation: **COMPLETE**.
 
-Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+Test-Delta Design: **COMPLETE / HUMAN APPROVED**.
 
-Implementation: **NOT STARTED / NOT AUTHORIZED**.
+Test-Delta Design Review: **PASS**.
+
+Test-Delta Gate: **PASS**.
+
+Test-Delta governance incorporation: **COMPLETE**.
+
+Implementation: **NOT AUTHORIZED**.
+
+After creation of a stable Test-Delta governance checkpoint, the mandatory
+next phase is a separately Human-authorized **READ-ONLY PRE-IMPLEMENTATION /
+MINIMAL IMPLEMENTATION SURFACE REVIEW**. Direct implementation authorization
+before that review is **NOT PERMITTED**. The review does not begin
+automatically.
 
 Current direct-construction/Registry-based Router Health is compatibility-only
 and rejected as the canonical target. Existing name-keyed Boolean Health is a

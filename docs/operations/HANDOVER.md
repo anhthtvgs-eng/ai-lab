@@ -50,9 +50,15 @@ Architecture Gate: **PASS**.
 
 Architecture incorporation: **COMPLETE**.
 
-Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+Test-Delta Design: **COMPLETE / HUMAN APPROVED**.
 
-Implementation: **NOT STARTED / NOT AUTHORIZED**.
+Test-Delta Design Review: **PASS**.
+
+Test-Delta Gate: **PASS**.
+
+Test-Delta governance incorporation: **COMPLETE**.
+
+Implementation: **NOT AUTHORIZED**.
 
 Capability after **Router Canonical Health**: **KHÔNG ĐỦ DỮ LIỆU**.
 
@@ -74,8 +80,12 @@ MCP/RAG/Agents and AIOps/Self-Healing remain deferred and unapproved. D-017 and
 D-018 remain unchanged. No capability after Router Canonical Health is
 approved.
 
-Next permissible phase: **Test-Delta Design — READY FOR SEPARATE HUMAN
-AUTHORIZATION**. Test-Delta Design remains **NOT STARTED / NOT AUTHORIZED**.
+Mandatory next phase after creation of a stable Test-Delta governance
+checkpoint: **READ-ONLY PRE-IMPLEMENTATION / MINIMAL IMPLEMENTATION SURFACE
+REVIEW**, under separate Human authorization. Direct implementation
+authorization before that review is **NOT PERMITTED**. The review requires
+separate Human authorization and does not begin automatically. No implementation
+is authorized.
 
 ## PREVIOUS COMPLETED CAPABILITY DETAILS
 

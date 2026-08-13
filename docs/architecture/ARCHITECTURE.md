@@ -971,8 +971,49 @@ swap/versioning, `BaseProvider` or execution-result expansion, public
 multi-provider configuration, provider expansion, MCP/RAG/Agents and
 AIOps/Self-Healing remain deferred and unapproved.
 
-Test-Delta Design: **NOT STARTED / NOT AUTHORIZED**.
+### Approved Test-Delta
 
-Implementation: **NOT STARTED / NOT AUTHORIZED**.
+Test-Delta Design is **COMPLETE / HUMAN APPROVED**, Test-Delta Design Review is
+**PASS**, Test-Delta Gate is **PASS**, and Test-Delta governance incorporation
+is **COMPLETE**.
+
+The minimum executable contract requires new coverage for restricted Health
+observation access, owner-backed exact-runtime acquisition, Router canonical
+Health, exact-runtime/no-construction behavior, identity integrity, lifecycle
+eligibility, boundary sanitization, Bootstrap observation composition and
+same-owner-bound-runtime integration. A legacy Router Boolean Health assertion
+must migrate only where it conflicts with the canonical D-019 surface.
+
+Regression coverage preserves D-017 execution and restricted-access behavior,
+`ProviderRuntimeBinding`, D-018 Router Metrics and collector behavior,
+`ProviderHealth`, `ProviderHealthMonitor`, Application canonical readiness and
+lifecycle, Registry, Factory, lifecycle management and relevant integration and
+failure behavior. Health observation must not mutate D-018 Metrics. The
+Test-Delta introduces no provider construction, Registry or Factory fallback,
+`ProviderManager` acquisition authority, selection, Failover, Load Balancing,
+retry/recovery or ownership/capability authority through its eager result.
+
+The intended RED progression covers the restricted observation contract,
+owner-backed exact binding and eligibility, a separate Router Health acquisition
+dependency, eager canonical `ProviderHealth`, exact-runtime/no-construction,
+identity and malformed-result failures, lifecycle eligibility, sanitized
+boundary failures, absence of Metrics/selection/Failover side effects, Bootstrap
+composition, owner-bound integration and compatibility migration where needed.
+The intended GREEN progression validates targeted D-019 behavior, Router Health,
+Bootstrap and integration, then D-017, D-018, Application/Health, broader and
+full regression plus quality tools. These phases have not been executed by this
+incorporation, and no exact future test count is authoritative.
+
+After creation of a stable Test-Delta governance checkpoint, the mandatory next
+phase is a separately Human-authorized **READ-ONLY PRE-IMPLEMENTATION / MINIMAL
+IMPLEMENTATION SURFACE REVIEW**. It must determine the smallest coherent change
+surface across `ProviderRouter`, a restricted Health observation value and
+acquisition boundary, an owner-backed helper/adapter and Bootstrap wiring, and
+whether every other proposed change or abstraction can remain unnecessary or be
+reduced. No implementation filename or new abstraction is approved here. Direct
+implementation authorization before that review is **NOT PERMITTED**, and the
+review does not begin automatically.
+
+Implementation: **NOT AUTHORIZED**.
 
 Capability after **Router Canonical Health** remains **KHÔNG ĐỦ DỮ LIỆU**.
