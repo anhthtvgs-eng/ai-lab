@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.1
-updated: 2026-08-12
+document_version: 2.2
+updated: 2026-08-13
 status: Official architecture baseline
 ---
 
@@ -957,10 +957,12 @@ semantics, measured-zero distinction, fail-open behavior and Metrics privacy
 remain intact. Health performs no Metrics mutation, ranking, export or
 reinterpretation. Application canonical readiness is unchanged.
 
-Current Registry/direct-construction Router Health must migrate and is
-**COMPATIBILITY ONLY / REJECTED AS THE CANONICAL TARGET**. Existing name-keyed
-Boolean Health is a compatibility projection only. D-019 authorizes no
-production deletion, deprecation or migration implementation.
+The former Registry/direct-construction Router Health is
+**COMPATIBILITY ONLY / REJECTED AS THE CANONICAL TARGET** and is not used by
+canonical `ProviderRouter.health()`. Existing name-keyed Boolean Health is not
+the canonical result; Boolean compatibility remains available through
+`ProviderHealth.healthy`. Unrelated compatibility helpers remain outside the
+canonical Health path.
 
 Health caching/freshness/expiry/history/trends/persistence/retention,
 background polling, asynchronous Health, `DEGRADED` redesign, multi-provider
@@ -999,21 +1001,49 @@ dependency, eager canonical `ProviderHealth`, exact-runtime/no-construction,
 identity and malformed-result failures, lifecycle eligibility, sanitized
 boundary failures, absence of Metrics/selection/Failover side effects, Bootstrap
 composition, owner-bound integration and compatibility migration where needed.
-The intended GREEN progression validates targeted D-019 behavior, Router Health,
-Bootstrap and integration, then D-017, D-018, Application/Health, broader and
-full regression plus quality tools. These phases have not been executed by this
-incorporation, and no exact future test count is authoritative.
+### Implemented current state
 
-After creation of a stable Test-Delta governance checkpoint, the mandatory next
-phase is a separately Human-authorized **READ-ONLY PRE-IMPLEMENTATION / MINIMAL
-IMPLEMENTATION SURFACE REVIEW**. It must determine the smallest coherent change
-surface across `ProviderRouter`, a restricted Health observation value and
-acquisition boundary, an owner-backed helper/adapter and Bootstrap wiring, and
-whether every other proposed change or abstraction can remain unnecessary or be
-reduced. No implementation filename or new abstraction is approved here. Direct
-implementation authorization before that review is **NOT PERMITTED**, and the
-review does not begin automatically.
+D-019 implementation is **COMPLETE** at technical checkpoint
+`2b68bb2eb9d8af0137e97c1c70bc55b05193b419`.
 
-Implementation: **NOT AUTHORIZED**.
+The immutable `ProviderHealthAccess` is the restricted Health-only observation
+boundary. Owner-side acquisition derives logical identity from the exact bound
+provider, preserves runtime identity from the exact validated
+`ProviderRuntimeBinding`, checks lifecycle eligibility before issuing access and
+delegates the synchronous probe to `ProviderHealthMonitor`. Bootstrap composes
+execution and Health acquisition from the same binding and owner-side
+eligibility predicate, then injects the distinct Health acquirer into Router.
+
+Canonical `ProviderRouter.health()` acquires one restricted access, performs one
+synchronous observation, validates the canonical `ProviderHealth` structure and
+exact logical/runtime identity pair, and returns the eager observation. It does
+not enumerate Registry definitions, construct a provider, invoke Factory,
+perform lifecycle operations, mutate Metrics, select, retry, recover, Failover
+or Load Balance. Provider and binding references remain owner-side.
+
+Post-Implementation Architecture Review and Gate are **PASS**. Code Review and
+Implementation Review are **PASS**. Recorded evidence is **40 targeted, 20
+D-017 regression, 29 D-018 regression, 55 Application Health regression, 155
+relevant regression and 177 full-regression tests**, with **+32 tests and 0
+regressions** from the previous 145-test baseline. Failures, skips, xfails and
+errors were **0 / 0 / 0 / 0**. py_compile, Ruff lint/format, Black, isort,
+pre-commit and the technical commit diff check are **PASS**. Tests executed
+during this governance closure synchronization: **NONE**.
+
+D-019 architecture semantics are unchanged. D-017 ownership, execution-only
+access and borrowing remain preserved; D-018 Metrics composition remains
+preserved and Health performs no Metrics mutation.
+
+Architecture implementation status: **IMPLEMENTED / COMPLETE**.
+
+Capability authoritative closure: **CLOSED / COMPLETE**.
+
+D-020: **NONE**. No successor capability is approved.
+
+Stored `origin/main` at the technical checkpoint is
+`109652d5e01bf13b3b618d24428eeb59c98000d5`, with stored local divergence
+**4 ahead / 0 behind**.
+
+Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
 
 Capability after **Router Canonical Health** remains **KHÔNG ĐỦ DỮ LIỆU**.

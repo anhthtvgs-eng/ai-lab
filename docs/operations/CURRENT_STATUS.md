@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.9
-updated: 2026-08-12
+document_version: 3.0
+updated: 2026-08-13
 status: Official operational status
 ---
 
@@ -9,33 +9,39 @@ status: Official operational status
 
 ## CURRENT VERIFIED CHECKPOINT
 - Branch: `main`
-- Capability: **Router Canonical Metrics Composition**
+- Capability: **Router Canonical Health**
 - Capability status: **CLOSED / COMPLETE**
-- Technical checkpoint: `a5375fc9903bdd97f776880bdd49216ca2d846e6`
-- Technical commit: `feat(router): record canonical execution metrics`
-- D-018: **COMMITTED / AUTHORITATIVE**
+- Technical checkpoint: `2b68bb2eb9d8af0137e97c1c70bc55b05193b419`
+- Technical commit: `feat(router): observe canonical runtime health`
+- Architecture checkpoint: `06b8ed82e9f172e20fd281cf34c4ce009c3e328e`
+- Test-Delta governance checkpoint:
+  `7eda42b79ddcf74626feec071a1f35883832ab4e`
+- D-019: **COMMITTED / AUTHORITATIVE**
 - Architecture Gate: **PASS**
-- Test-Delta Design Gate: **PASS**
+- Test-Delta Gate: **PASS**
 - Post-Implementation Architecture Gate: **PASS**
+- Code Review: **PASS**
 - Implementation Review: **PASS**
 - Implementation: **COMPLETE**
-- Targeted tests: **33 passed**
-- D-017 regression: **51 passed**
-- Relevant regression: **144 passed**
-- Full regression: **145 passed**
+- Targeted tests: **40 passed**
+- D-017 regression: **20 passed**
+- D-018 regression: **29 passed**
+- Application Health regression: **55 passed**
+- Relevant regression: **155 passed**
+- Full regression: **177 passed**
 - Failures/skips/xfails/errors: **0 / 0 / 0 / 0**
-- Previous baseline: **123 passed**
-- Regression delta: **+22 tests, 0 regressions**
+- Previous baseline: **145 passed**
+- Regression delta: **+32 tests, 0 regressions**
 - py_compile, Ruff lint/format, Black, isort and pre-commit: **PASS**
 - `git diff HEAD^ HEAD --check`: **PASS**
 - Worktree/index at technical checkpoint: **CLEAN**
 - Untracked at technical checkpoint: **NONE**
-- Stored `origin/main`: `0332359d4d965aaf8367793ed53c87441c1eeca5`
-- Stored divergence before the current governance closure checkpoint:
-  **5 ahead / 0 behind**
+- Stored `origin/main`: `109652d5e01bf13b3b618d24428eeb59c98000d5`
+- Stored divergence at the technical checkpoint: **4 ahead / 0 behind**
 - Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**
-- Governance closure: **COMMITTED WITH THE CURRENT GOVERNANCE CLOSURE
-  CHECKPOINT**
+- Capability authoritative closure: **CLOSED / COMPLETE**
+- D-020: **NONE**
+- Tests executed during this governance closure synchronization: **NONE**
 
 ## HISTORICAL D-017 VERIFIED CHECKPOINT
 - Branch: `main`
@@ -94,11 +100,11 @@ architecture checkpoint is committed locally at `8665eec`. No fetch or live
 remote-server verification was performed during this Test-Delta governance
 incorporation; the divergence above is the stored local tracking state only.
 
-## CURRENT APPROVED CAPABILITY
+## CURRENT COMPLETED CAPABILITY
 
 **Router Canonical Health**.
 
-Governance status: **ROADMAP / GOVERNANCE APPROVED**.
+Governance status: **CLOSED / COMPLETE**.
 
 Approved sequence:
 `Router Canonical Metrics Composition — CLOSED / COMPLETE`
@@ -132,13 +138,24 @@ Test-Delta Gate: **PASS**.
 
 Test-Delta governance incorporation: **COMPLETE**.
 
-Implementation: **NOT AUTHORIZED**.
+Technical implementation: **COMPLETE** at
+`2b68bb2eb9d8af0137e97c1c70bc55b05193b419`.
 
-Mandatory next phase after creation of a stable Test-Delta governance
-checkpoint: separately Human-authorized **READ-ONLY PRE-IMPLEMENTATION /
-MINIMAL IMPLEMENTATION SURFACE REVIEW**. Direct implementation authorization
-before that review is **NOT PERMITTED**. The review does not begin
-automatically.
+Post-Implementation Architecture Gate: **PASS**.
+
+Code Review: **PASS**.
+
+Implementation Review: **PASS**.
+
+Canonical Router Health now observes the exact owner-bound runtime through a
+restricted Health-only access boundary, validates the exact logical/runtime
+identity pair and returns eager canonical `ProviderHealth`. Registry/direct
+construction is absent from canonical `health()`. D-017 execution and D-018
+Metrics remain unchanged.
+
+Capability authoritative closure: **CLOSED / COMPLETE**.
+
+Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
 
 Capability after **Router Canonical Health**:
 **KHÔNG ĐỦ DỮ LIỆU**.

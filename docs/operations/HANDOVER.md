@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.9
-updated: 2026-08-12
+document_version: 3.0
+updated: 2026-08-13
 status: Official inheritance record
 ---
 
@@ -22,6 +22,8 @@ Architecture Baseline/ADR → boundaries/direction.
 Previous completed capability: **Router Canonical Metrics Composition — CLOSED
 / COMPLETE**.
 
+Current completed capability: **Router Canonical Health — CLOSED / COMPLETE**.
+
 D-017 post-closure correlation correction is complete, conformance is
 **RESTORED**, and governance synchronization is committed at
 `0332359d4d965aaf8367793ed53c87441c1eeca5`. Router Canonical Metrics
@@ -31,9 +33,9 @@ entry, local `HEAD` and the stored `origin/main` tracking reference both resolve
 to that checkpoint with divergence **0 ahead / 0 behind**. No fetch or fresh
 live remote-server verification was performed during this incorporation.
 
-Current approved capability: **Router Canonical Health**.
+Current capability: **Router Canonical Health**.
 
-Governance status: **ROADMAP / GOVERNANCE APPROVED**.
+Governance status: **CLOSED / COMPLETE**.
 
 Approved sequence:
 `Router Canonical Metrics Composition — CLOSED / COMPLETE`
@@ -58,7 +60,41 @@ Test-Delta Gate: **PASS**.
 
 Test-Delta governance incorporation: **COMPLETE**.
 
-Implementation: **NOT AUTHORIZED**.
+Technical implementation: **COMPLETE** at
+`2b68bb2eb9d8af0137e97c1c70bc55b05193b419`.
+
+Technical commit: `feat(router): observe canonical runtime health`.
+
+Post-Implementation Architecture Review: **PASS**.
+
+Post-Implementation Architecture Gate: **PASS**.
+
+Code Review: **PASS**.
+
+Implementation Review: **PASS**.
+
+Recorded evidence: **40 targeted, 20 D-017 regression, 29 D-018 regression, 55
+Application Health regression, 155 relevant regression and 177 full-regression
+tests**, with **+32 tests and 0 regressions** from the previous 145-test
+baseline. Failures, skips, xfails and errors were **0 / 0 / 0 / 0**. py_compile,
+Ruff lint/format, Black, isort, pre-commit and the technical commit diff check
+are **PASS**.
+
+Repository state at the technical checkpoint: worktree/index **CLEAN**;
+untracked files **NONE**.
+
+Stored `origin/main` at the technical checkpoint:
+`109652d5e01bf13b3b618d24428eeb59c98000d5`.
+
+Stored local divergence at the technical checkpoint: **4 ahead / 0 behind**.
+
+Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
+
+Capability authoritative closure: **CLOSED / COMPLETE**.
+
+D-020: **NONE**. No successor capability is approved.
+
+Tests executed during this governance closure synchronization: **NONE**.
 
 Capability after **Router Canonical Health**: **KHÔNG ĐỦ DỮ LIỆU**.
 
@@ -69,8 +105,9 @@ lifecycle-eligible owner-bound runtime. `ProviderHealthMonitor` returns eager
 canonical `ProviderHealth` with the exact logical/runtime identity pair. Router
 generates neither identity, receives no provider/binding or composition
 internals, and gains no ownership, execution, lifecycle or final-release
-authority. Registry/direct-construction Health and name-keyed Boolean Health
-remain compatibility-only and are rejected as the canonical target.
+authority. The former Registry/direct-construction Health path remains
+compatibility-only and is not used by canonical `ProviderRouter.health()`.
+Boolean compatibility remains available through `ProviderHealth.healthy`.
 
 Health caching/freshness/expiry/history/persistence, polling/async Health,
 `DEGRADED` redesign, aggregation, selection, Failover, Load Balancing,
@@ -80,12 +117,10 @@ MCP/RAG/Agents and AIOps/Self-Healing remain deferred and unapproved. D-017 and
 D-018 remain unchanged. No capability after Router Canonical Health is
 approved.
 
-Mandatory next phase after creation of a stable Test-Delta governance
-checkpoint: **READ-ONLY PRE-IMPLEMENTATION / MINIMAL IMPLEMENTATION SURFACE
-REVIEW**, under separate Human authorization. Direct implementation
-authorization before that review is **NOT PERMITTED**. The review requires
-separate Human authorization and does not begin automatically. No implementation
-is authorized.
+Next permissible action after a stable local governance closure checkpoint is
+separately authorized remote synchronization, or a later post-closure Roadmap
+review only after synchronization policy is satisfied. No successor capability
+is approved.
 
 ## PREVIOUS COMPLETED CAPABILITY DETAILS
 

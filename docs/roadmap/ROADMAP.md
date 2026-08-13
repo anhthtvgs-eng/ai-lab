@@ -1,7 +1,7 @@
 ---
 project: AI Engineering Enterprise Platform
-document_version: 2.6
-updated: 2026-08-12
+document_version: 2.7
+updated: 2026-08-13
 status: Official roadmap record
 ---
 
@@ -27,12 +27,20 @@ Boundary:
 
 ## CURRENT POSITION
 
-Last completed capability: **Router Canonical Metrics Composition**.
+Current completed capability: **Router Canonical Health**.
 
 Capability status: **CLOSED / COMPLETE**.
 
-Historical closure checkpoint:
-`4fccbf7869b91494ed968aad5933459357216310`.
+Previous completed capability: **Router Canonical Metrics Composition**.
+
+Technical checkpoint:
+`2b68bb2eb9d8af0137e97c1c70bc55b05193b419`.
+
+Technical commit: `feat(router): observe canonical runtime health`.
+
+Capability authoritative closure: **CLOSED / COMPLETE**.
+
+D-020: **NONE**. No successor capability is approved.
 
 A later **D-017 TECHNICAL CONFORMANCE CORRECTION** completed locally at
 `c2fbbc90e0bbea897a30f62b62d6d9112dac1c4e` to restore the approved
@@ -134,12 +142,12 @@ other than **Router Canonical Health** remain deferred and unapproved.
 Capability after **Router Canonical Metrics Composition**:
 **Router Canonical Health**.
 
-## APPROVED SUCCESSOR — ROUTER CANONICAL HEALTH
+## CLOSED — ROUTER CANONICAL HEALTH
 
 **Router Canonical Health** is Human Governance approved as the Roadmap
 successor after **Router Canonical Metrics Composition**.
 
-Governance status: **ROADMAP / GOVERNANCE APPROVED**.
+Governance status: **CLOSED / COMPLETE**.
 
 Capability identifier: **NONE**. No OI, milestone or phase identifier is
 assigned. D-019 is an architecture decision identifier, not a capability
@@ -187,18 +195,41 @@ Test-Delta Gate: **PASS**.
 
 Test-Delta governance incorporation: **COMPLETE**.
 
-Implementation: **NOT AUTHORIZED**.
+Technical implementation: **COMPLETE** at
+`2b68bb2eb9d8af0137e97c1c70bc55b05193b419`.
 
-After creation of a stable Test-Delta governance checkpoint, the mandatory
-next phase is a separately Human-authorized **READ-ONLY PRE-IMPLEMENTATION /
-MINIMAL IMPLEMENTATION SURFACE REVIEW**. Direct implementation authorization
-before that review is **NOT PERMITTED**. The review does not begin
-automatically.
+Post-Implementation Architecture Review: **PASS**.
 
-Current direct-construction/Registry-based Router Health is compatibility-only
-and rejected as the canonical target. Existing name-keyed Boolean Health is a
-compatibility projection only. This architecture does not authorize production
-deletion, deprecation or migration work.
+Post-Implementation Architecture Gate: **PASS**.
+
+Code Review: **PASS**.
+
+Implementation Review: **PASS**.
+
+Recorded evidence: **40 targeted tests, 20 D-017 regression tests, 29 D-018
+regression tests, 55 Application Health regression tests, 155 relevant
+regression tests and 177 full-regression tests**, with **+32 tests and 0
+regressions** from the previous 145-test baseline. Failures, skips, xfails and
+errors were **0 / 0 / 0 / 0**. py_compile, Ruff lint/format, Black, isort,
+pre-commit and the technical commit diff check are **PASS**.
+
+The canonical `ProviderRouter.health()` path now uses owner-backed restricted
+Health observation access for the exact lifecycle-eligible bound runtime and
+returns eager `ProviderHealth` with the exact logical/runtime identity pair.
+The former Registry/direct-construction path is not used by canonical Health.
+Boolean compatibility remains available through `ProviderHealth.healthy`.
+D-017 execution and D-018 Metrics remain unchanged.
+
+Capability authoritative closure: **CLOSED / COMPLETE**.
+
+Tests executed during this governance closure synchronization: **NONE**.
+
+Stored `origin/main` at the technical checkpoint:
+`109652d5e01bf13b3b618d24428eeb59c98000d5`.
+
+Stored local divergence at the technical checkpoint: **4 ahead / 0 behind**.
+
+Remote synchronization: **NOT PERFORMED / NOT VERIFIED LIVE**.
 
 Health caching/freshness/expiry/history/trends/persistence/retention,
 background polling, async Health, `DEGRADED` redesign, multi-provider
