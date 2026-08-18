@@ -31,10 +31,16 @@ $Content = @(
     Get-Content $GeminiAdapter -Raw
 ) -join "`n"
 
-Set-Content `
-    -Path $GeminiOutput `
-    -Value $Content `
-    -Encoding utf8
+# Normalize generated Markdown to LF so it matches .gitattributes
+$Content = $Content -replace "`r`n", "`n"
+$Content = $Content -replace "`r", "`n"
+
+# Write UTF-8 text with LF line endings
+[System.IO.File]::WriteAllText(
+    $GeminiOutput,
+    $Content,
+    [System.Text.UTF8Encoding]::new($false)
+)
 
 Write-Host ""
 Write-Host "Build completed:"
