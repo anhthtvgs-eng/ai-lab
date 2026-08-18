@@ -35,7 +35,10 @@ $Content = @(
 $Content = $Content -replace "`r`n", "`n"
 $Content = $Content -replace "`r", "`n"
 
-# Write UTF-8 text with LF line endings
+# Ensure exactly one final LF newline
+$Content = $Content.TrimEnd("`r", "`n") + "`n"
+
+# Write UTF-8 without BOM using LF line endings
 [System.IO.File]::WriteAllText(
     $GeminiOutput,
     $Content,
